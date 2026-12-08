@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Catálogo Comercial Público</title><style>
+*{box-sizing:border-box}body{margin:0;background:#070b14;color:#f8fafc;font-family:system-ui,sans-serif;padding:12px}
+h1{font-size:1.15rem;color:#38bdf8;margin:0 0 10px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+img{width:100%;height:110px;object-fit:cover;border-radius:8px;background:#1e293b;margin-bottom:6px}
+.pr{color:#34d399;font-weight:800;font-size:1rem;margin:4px 0}
+button{width:100%;padding:8px;border:none;border-radius:8px;background:#059669;color:#fff;font-weight:700;font-size:.78rem;cursor:pointer}
+</style></head><body>
+<h1>🛍️ Catálogo Oficial de Productos</h1>
+<div id="cat" class="grid"></div>
+<script>
+async function verCat(){const r=await fetch('/api/estado_360');const d=await r.json();
+document.getElementById('cat').innerHTML=d.productos.filter(p=>p.stock_tienda>0).map(p=>`<div class="card">${p.foto_b64?`<img src="${p.foto_b64}">`:''}<div><strong>${p.nombre}</strong><div class="pr">$${p.precio}</div><small style="color:#94a3b8">Disponible: ${p.stock_tienda} und.</small></div><button style="margin-top:8px" onclick="pedirWA('${p.nombre}',${p.precio})">📲 Pedir por WhatsApp</button></div>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#94a3b8">No hay productos disponibles en vitrina aún.</p>';}
+function pedirWA(nom,pre){const m=`Hola, deseo pedir del *Catálogo Oficial*:\\n• Producto: *${nom}*\\n• Precio: *$${pre} USD*`;window.open('https://wa.me);}
+verCat();
+</script></body></html>

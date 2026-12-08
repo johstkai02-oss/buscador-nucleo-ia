@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SONAR ACÚSTICO</title>
+<style>
+body{margin:0;background:#020d0a;color:#00ffcc;font-family:monospace;padding:15px;text-align:center}
+a{color:#00ffcc;text-decoration:none;border:1px solid #00ffcc;padding:5px 10px;border-radius:6px;font-size:12px}
+canvas{display:block;margin:15px auto;border:2px solid #00ffcc;border-radius:50%;background:#001a14;box-shadow:0 0 25px rgba(0,255,204,.25)}
+button{background:#00ffcc;color:#000;border:none;padding:14px;width:100%;max-width:340px;border-radius:8px;font-weight:bold;margin-top:8px}
+</style></head><body>
+<div style="display:flex;justify-content:space-between"><a href="/app/fabrica_servicios_es/robotica/panel_robot.html">⬅ Portal 85</a><a href="/app/nucleo_ia_tech/matrix_os/index.html">💻 Matrix OS</a></div>
+<h3>📡 SONAR ACÚSTICO EN VIVO</h3>
+<canvas id="s" width="280" height="280"></canvas>
+<div id="db" style="font-size:18px;margin-bottom:8px">Nivel: 0 dB</div>
+<button id="b" onclick="go()">ENCENDER SONAR</button>
+<script>
+const c=document.getElementById('s'),x=c.getContext('2d');let ang=0;
+async function go(){
+  const st=await navigator.mediaDevices.getUserMedia({audio:true});
+  document.getElementById('b').style.display='none';
+  const ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const an=ctx.createAnalyser();an.fftSize=128;ctx.createMediaStreamSource(st).connect(an);
+  const d=new Uint8Array(an.frequencyBinCount);
+  (function loop(){
+    an.getByteFrequencyData(d);
+    let vol=Math.round(d.reduce((a,b)=>a+b)/d.length);
+    document.getElementById('db').innerText="Nivel Acústico: "+vol+" dB";
+    x.fillStyle='rgba(0,26,20,0.12)';x.fillRect(0,0,280,280);
+    x.strokeStyle='#004d3d';x.beginPath();x.arc(140,140,60,0,7);x.stroke();
+    x.beginPath();x.arc(140,140,115,0,7);x.stroke();
+    ang+=0.05;let r=Math.min(135,vol*2.2);
+    x.strokeStyle='#00ffcc';x.lineWidth=2;x.beginPath();x.moveTo(140,140);
+    x.lineTo(140+Math.cos(ang)*135,140+Math.sin(ang)*135);x.stroke();
+    if(vol>15){x.fillStyle='#ff3366';x.beginPath();x.arc(140+Math.cos(ang)*r,140+Math.sin(ang)*r,5,0,7);x.fill();}
+    requestAnimationFrame(loop);
+  })();
+}
+</script></body></html>

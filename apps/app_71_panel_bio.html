@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#07111a;color:#e2e8f0;max-width:720px;margin:auto;padding:16px}
+h1{color:#2dd4bf;text-align:center;font-size:1.3em;margin-bottom:10px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.nav a{background:#0f292e;color:#5eead4;border:1px solid #2dd4bf;padding:8px 4px;border-radius:8px;text-align:center;text-decoration:none;font-size:11px;font-weight:bold}
+.box{background:#0f212e;border:1px solid #2dd4bf;padding:14px;border-radius:12px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ebtn{background:#163245;color:#5eead4;border:1px solid #2dd4bf;padding:9px;border-radius:8px;font-size:12px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:12px;margin-bottom:10px;border-radius:8px;border:1px solid #1e3a4c;background:#07111a;color:#fff;font-family:monospace}
+button{width:100%;padding:14px;background:#2dd4bf;color:#042f2e;border:none;border-radius:10px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+.btn-off{background:#ef4444;color:#fff;padding:10px;font-size:14px}
+.btn-exp{display:block;text-align:center;background:#1e293b;color:#38bdf8;padding:10px;border-radius:10px;text-decoration:none;font-weight:bold;font-size:13px;margin-bottom:14px;border:1px solid #38bdf8}
+.card{background:#0f212e;border-left:5px solid #2dd4bf;padding:14px;border-radius:10px;margin-bottom:12px;position:relative}
+.del{position:absolute;top:12px;right:12px;color:#f87171;text-decoration:none;font-size:12px;background:#1e1b24;padding:4px 8px;border-radius:6px;border:1px solid #7f1d1d}
+.seq{font-family:monospace;font-size:12px;background:#040a10;padding:8px;border-radius:6px;word-break:break-all;color:#99f6e4}
+.prot{color:#fde047;display:block;margin-top:4px}.gwrap{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0 4px;background:#040a10}.gley{display:flex;justify-content:space-between;font-size:11px;color:#cbd5e1;margin-bottom:6px;font-family:monospace}.edu{background:#07111a;padding:8px;border-radius:6px;font-size:12px;color:#94a3b8;margin-top:8px}
+</style>
+<script>
+function ej(n,s){document.getElementById('nom').value=n;document.getElementById('adn').value=s;live();}
+function live(){
+  const s=document.getElementById('adn').value.toUpperCase().replace(/[^ATCG]/g,'');
+  document.getElementById('adn').value=s;
+  const p=document.getElementById('prev');
+  if(!s){p.style.display='none';return;}
+  const gc=(s.match(/[GC]/g)||[]).length, pct=Math.round((gc/s.length)*100);
+  p.style.display='block';
+  p.innerHTML=`Vista previa: <b>${s.length} pb</b> | GC: <b>${pct}%</b> ${pct>55?'<span style="color:#f59e0b">(Activará Relé)</span>':''}`;
+}
+function filtrar(){
+  const q=document.getElementById('bus').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none');
+}
+</script></head><body><h1>🧬 Matriz Bioinformática 2.0</h1>
+<div class="nav">
+<a href="/practica1.html">🌺 Práct. 1</a><a href="/practica2.html">🍃 Práct. 2</a>
+<a href="/practica3.html">🩸 Práct. 3</a><a href="/practica4.html">🧬 Práct. 4</a>
+</div>
+<div class="box"><b style="font-size:13px;color:#5eead4">📚 Cargar Muestra de Práctica (Clase):</b>
+<div class="grid">
+<button type="button" class="ebtn" onclick="ej('Pr1_Orquidea_AltaGC','ATGGCCGCGCGCGCGCGC')">1. Alta Estabilidad</button>
+<button type="button" class="ebtn" onclick="ej('Pr2_Guayusa_Normal','ATGAAATTTAAATTTAAA')">2. Baja Estabilidad</button>
+<button type="button" class="ebtn" onclick="ej('Pr3_SangreDrago_Prot','ATGGCTGCCGTTTAA')">3. Proteína Completa</button>
+<button type="button" class="ebtn" onclick="ej('Pr4_Mutacion_Corta','ATGGCTTAAGCCGCGCGC')">4. Mutación STOP</button>
+</div></div>
+<form class="box" action="/cgi-bin/guardar.sh" method="GET">
+<input type="text" id="nom" name="nom" placeholder="Nombre muestra o estudiante" required>
+<input type="text" id="adn" name="adn" placeholder="Cadena ADN (A,T,C,G)" oninput="live()" required>
+<div id="prev" style="display:none;font-size:12px;color:#5eead4;margin-bottom:8px"></div>
+<button type="submit">Analizar ADN, Calcular Tm y Activar Hardware</button></form>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
+<form action="/cgi-bin/apagar.sh" method="GET" style="margin:0"><button type="submit" class="btn-off" style="margin:0">🛑 Apagar Relé</button></form>
+<a href="/cgi-bin/exportar.sh" class="btn-exp" style="margin:0;padding:10px">📥 Exportar .fasta</a>
+</div>
+<input type="text" id="bus" placeholder="🔍 Buscar muestra por nombre, ID o proteína..." oninput="filtrar()">
+<div class="card" style="border-color:#f59e0b;"><a href="/cgi-bin/borrar.sh?id=BIO-003" class="del" onclick="return confirm('¿Borrar BIO-003?')">🗑️</a><small style="color:#5eead4">BIO-003</small><div style="font-weight:bold;font-size:1.1em;margin:2px 0 6px">Muestra_Control_Enzimatico_C</div><div class="seq"><b>ADN:</b> ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG<br><b>ARN:</b> AUGGCCAUUGUAAUGGGCCGCUGAAAGGGUGCCCGAUAG<span class="prot"><b>Proteína:</b> Met(Inicio)-Ala-Ile-Val-Met(Inicio)-Gly-Arg-STOP</span></div><div class="gwrap"><div style="width:23%;background:#38bdf8"></div><div style="width:20%;background:#34d399"></div><div style="width:20%;background:#f59e0b"></div><div style="width:35%;background:#f43f5e"></div></div><div class="gley"><span style="color:#38bdf8">■ A:9(23%)</span><span style="color:#34d399">■ T:8(20%)</span><span style="color:#f59e0b">■ C:8(20%)</span><span style="color:#f43f5e">■ G:14(35%)</span></div><p style="font-size:0.85em">Long: <b>39 pb</b> | GC: <b>56%</b> | Temp. Fusión (Tm): <b>122°C</b><br><b style="color:#f59e0b;">⚡ PULSO ENVIADO A HARDWARE (GC > 55%)</b></p><div class="edu">💡 Alta densidad G-C (3 puentes de hidrógeno). Mayor resistencia térmica -> Relé activado.</div></div>
+<div class="card" style="border-color:#f59e0b;"><a href="/cgi-bin/borrar.sh?id=BIO-002" class="del" onclick="return confirm('¿Borrar BIO-002?')">🗑️</a><small style="color:#5eead4">BIO-002</small><div style="font-weight:bold;font-size:1.1em;margin:2px 0 6px">Muestra_Microbioma_Suelo_B</div><div class="seq"><b>ADN:</b> GCGCGCGTATATATGCGCGCGTATATATGCGCGCGTATATATGCGCGCG<br><b>ARN:</b> GCGCGCGUAUAUAUGCGCGCGUAUAUAUGCGCGCGUAUAUAUGCGCGCG<span class="prot"><b>Proteína:</b> Ala-Arg-Val-Tyr-Met(Inicio)-Arg-Ala-Tyr-Ile-Cys-Ala-Arg-Ile-Tyr-Ala-Arg</span></div><div class="gwrap"><div style="width:18%;background:#38bdf8"></div><div style="width:24%;background:#34d399"></div><div style="width:24%;background:#f59e0b"></div><div style="width:32%;background:#f43f5e"></div></div><div class="gley"><span style="color:#38bdf8">■ A:9(18%)</span><span style="color:#34d399">■ T:12(24%)</span><span style="color:#f59e0b">■ C:12(24%)</span><span style="color:#f43f5e">■ G:16(32%)</span></div><p style="font-size:0.85em">Long: <b>49 pb</b> | GC: <b>57%</b> | Temp. Fusión (Tm): <b>154°C</b><br><b style="color:#f59e0b;">⚡ PULSO ENVIADO A HARDWARE (GC > 55%)</b></p><div class="edu">💡 Alta densidad G-C (3 puentes de hidrógeno). Mayor resistencia térmica -> Relé activado.</div></div>
+<div class="card" style="border-color:#2dd4bf;"><a href="/cgi-bin/borrar.sh?id=BIO-001" class="del" onclick="return confirm('¿Borrar BIO-001?')">🗑️</a><small style="color:#5eead4">BIO-001</small><div style="font-weight:bold;font-size:1.1em;margin:2px 0 6px">Muestra_Flora_Amazonica_A</div><div class="seq"><b>ADN:</b> ATGCGATAGCTAGCTAGCATCGATCGATCGATCGATCGTAGCTAGCTAGCATCG<br><b>ARN:</b> AUGCGAUAGCUAGCUAGCAUCGAUCGAUCGAUCGAUCGUAGCUAGCUAGCAUCG<span class="prot"><b>Proteína:</b> Met(Inicio)-Arg-STOP</span></div><div class="gwrap"><div style="width:25%;background:#38bdf8"></div><div style="width:24%;background:#34d399"></div><div style="width:24%;background:#f59e0b"></div><div style="width:25%;background:#f43f5e"></div></div><div class="gley"><span style="color:#38bdf8">■ A:14(25%)</span><span style="color:#34d399">■ T:13(24%)</span><span style="color:#f59e0b">■ C:13(24%)</span><span style="color:#f43f5e">■ G:14(25%)</span></div><p style="font-size:0.85em">Long: <b>54 pb</b> | GC: <b>50%</b> | Temp. Fusión (Tm): <b>162°C</b><br><b style="color:#2dd4bf;">Hardware en Espera (GC <= 55%)</b></p><div class="edu">💡 Predominan enlaces A-T (2 puentes de hidrógeno). No activa actuador.</div></div>
+<a href="http://127.0.0" style="display:block;text-align:center;color:#5eead4;font-size:14px;margin:14px 0">🏠 Volver al Menú Principal</a></body></html>

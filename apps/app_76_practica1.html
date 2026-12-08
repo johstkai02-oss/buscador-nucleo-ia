@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#061018;color:#e2e8f0;max-width:680px;margin:auto;padding:16px}
+h1{color:#2dd4bf;font-size:1.25em;text-align:center}.card{background:#0f212e;border:1px solid #2dd4bf;padding:14px;border-radius:12px;margin-bottom:14px}
+.bar-bg{background:#040a10;height:20px;border-radius:10px;overflow:hidden;margin:10px 0;border:1px solid #1e3a4c}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#f59e0b,#ef4444);transition:0.4s}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #1e3a4c;background:#040a10;color:#fff;font-family:monospace;font-size:15px}
+button{width:100%;padding:13px;background:#2dd4bf;color:#042f2e;border:none;border-radius:10px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+.btn-sec{background:#1e293b;color:#7dd3fc;border:1px solid #38bdf8}.btn-off{background:#ef4444;color:#fff}
+.enlaces{font-family:monospace;font-size:13px;background:#040a10;padding:10px;border-radius:8px;line-height:1.6;word-break:break-all}
+</style></head><body><h1>🌺 Práctica 1: Estabilidad Térmica (Orquídea Amazónica)</h1>
+<script>
+function simular(){
+  const s=document.getElementById('seq').value.toUpperCase().replace(/[^ATCG]/g,'');
+  if(!s)return alert('Ingresa bases A, T, C, G');
+  const gc=(s.match(/[GC]/g)||[]).length, at=s.length-gc;
+  const pct=Math.round((gc/s.length)*100), tm=(2*at)+(4*gc);
+  let mapa='';
+  for(let b of s){ mapa+=(b==='G'||b==='C')?`<span style="color:#f59e0b">${b}≡</span> `:`<span style="color:#38bdf8">${b}=</span> `; }
+  let hw='<span style="color:#38bdf8">Hardware en espera (GC ≤ 55%)</span>';
+  if(pct>55){
+    hw='<b style="color:#f59e0b">⚡ ALTA ESTABILIDAD -> Pulso enviado a Relé 1</b>';
+    fetch('/cgi-bin/guardar.sh?nom=Practica1_Orquidea&adn='+s);
+  }
+  document.getElementById('res').style.display='block';
+  document.getElementById('barra').style.width=pct+'%';
+  document.getElementById('datos').innerHTML=`Longitud: <b>${s.length} pb</b> | Contenido GC: <b>${pct}%</b><br>Temperatura de Fusión (Tm): <b>${tm}°C</b><br>Puentes de Hidrógeno totales: <b>${(gc*3)+(at*2)} enlaces</b><br>${hw}`;
+  document.getElementById('mapa').innerHTML=mapa;
+}
+</script></body></html>

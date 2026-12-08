@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgroPay — Jerarquía Territorial</title>
+<style>
+  body { background:#090d16; color:#f8fafc; font-family:-apple-system,sans-serif; padding:12px; margin:0; }
+  .card { background:#111827; border:1px solid #1e293b; border-radius:16px; padding:15px; max-width:480px; margin:auto; }
+  h2 { color:#34d399; margin:0 0 6px; font-size:18px; }
+  label { display:block; font-size:11px; color:#cbd5e1; margin:8px 0 2px; font-weight:600; }
+  input, select { width:100%; box-sizing:border-box; background:#1e293b; border:1px solid #334155; color:#fff; padding:9px; border-radius:8px; font-size:14px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .box { background:#064e3b; border:1px solid #10b981; color:#6ee7b7; padding:9px; border-radius:8px; font-size:13px; font-weight:bold; margin-top:8px; }
+  .btn { width:100%; padding:11px; border:none; border-radius:9px; font-size:14px; font-weight:bold; cursor:pointer; margin-top:10px; background:#10b981; color:#042f2e; }
+</style></head><body><div class="card">
+<h2>🛡️ Registro Territorial Jerárquico</h2>
+<div class="grid">
+  <div><label>1. País</label><input id="pais" value="Ecuador" readonly></div>
+  <div><label>2. Provincia</label><select id="prov"></select></div>
+</div>
+<div class="grid">
+  <div><label>3. Ciudad / Capital</label><input id="ciudad" placeholder="Ej. Puyo"></div>
+  <div><label>4. Cantón</label><select id="cant"></select></div>
+</div>
+<div class="grid">
+  <div><label>5. Parroquia</label><input id="parr" placeholder="Ej. Shell / Canelos"></div>
+  <div><label>6. Pueblo</label><input id="pueblo" placeholder="Ej. Shell"></div>
+</div>
+<div class="grid">
+  <div><label>7. Comunidad</label><input id="comunidad" placeholder="Ej. Pindu Yaku"></div>
+  <div><label>8. Aldea (Offline / Indígena)</label><input id="aldea" placeholder="Hasta 80 hab."></div>
+</div>
+<div class="grid">
+  <div><label>9. Nacionalidad / Etnia</label><select id="etnia"></select></div>
+  <div><label>10. Tribu (15–30 hab.)</label><input id="tribu" placeholder="Nombre de tribu"></div>
+</div>
+<div class="grid">
+  <div><label>Habitantes (Escalera 1–10)</label><input id="hab" type="number" value="5001" oninput="calcNivel()"></div>
+  <div><label>Orden Linaje Clan</label><select id="orden" onchange="calcNivel()"><option value="pm">Paterno / Materno</option><option value="mp">Materno / Paterno</option></select></div>
+</div>
+<div class="grid">
+  <div><label>Apellido 1 (Dirigente)</label><input id="ap1" value="Barona" oninput="calcNivel()"></div>
+  <div><label>Apellido 2 (Dirigente)</label><input id="ap2" value="Trujillo" oninput="calcNivel()"></div>
+</div>
+<div id="rangoBox" class="box">Nivel 6: Cantón | Clan: Barona Trujillo</div>
+<div class="grid">
+  <div><label>Latitud GPS</label><input id="lat" value="-1.4837"></div>
+  <div><label>Longitud GPS</label><input id="lon" value="-78.0026"></div>
+</div>
+<button class="btn" onclick="guardar()">💾 Guardar y Geometrizar Offline</button>
+<div id="msg" class="box" style="display:none"></div>
+</div>
+<script>
+let DATA = {};
+const NIVELES = [
+  [1,14,"Nivel 1: Clan (Familia Cabeza)"],[15,30,"Nivel 2: Tribu"],[31,80,"Nivel 3: Aldea (Offline/Indígena)"],
+  [200,2500,"Nivel 4: Pueblo"],[2501,5000,"Nivel 5: Parroquia"],[5001,49999,"Nivel 6: Cantón"],
+  [50000,499999,"Nivel 7: Ciudad"],[500000,2999999,"Nivel 8: Provincia"],[3000000,9999999,"Nivel 9: Estado de Comunidad"],[10000000,999999999,"Nivel 10: País"]
+];
+function calcNivel(){
+  const h = parseInt(document.getElementById('hab').value||1);
+  let r = h < 200 ? "Nivel 3: Aldea (En crecimiento)" : "Nivel 10: País";
+  for(const [a,b,t] of NIVELES){ if(h>=a && h<=b){ r=t; break; } }
+  const a1 = document.getElementById('ap1').value.trim(), a2 = document.getElementById('ap2').value.trim();
+  const clan = document.getElementById('orden').value==='pm' ? `${a1} ${a2}` : `${a2} ${a1}`;
+  document.getElementById('rangoBox').innerText = `${r} | Clan: ${clan.trim()}`;
+}
+async function init(){
+  const res = await fetch('/api/datos'); DATA = await res.json();
+  const pSel = document.getElementById('prov');
+  Object.keys(DATA.territorio).forEach(p=>{ let o=new Option(p,p); if(p==='Pastaza') o.selected=true; pSel.add(o); });
+  DATA.etnias.forEach(e=> document.getElementById('etnia').add(new Option(e,e)));
+  pSel.onchange = cargarCant; cargarCant(); calcNivel();
+}
+function cargarCant(){
+  const p = document.getElementById('prov').value, cSel = document.getElementById('cant');
+  cSel.innerHTML = ''; const info = DATA.territorio[p];
+  document.getElementById('ciudad').value = info.ciudad_capital || '';
+  Object.keys(info.cantones).forEach(c=> cSel.add(new Option(c,c)));
+}
+async function guardar(){
+  const body = {
+    prov:prov.value, ciudad:ciudad.value, cant:cant.value, parr:parr.value, pueblo:pueblo.value,
+    comunidad:comunidad.value, aldea:aldea.value, etnia:etnia.value, tribu:tribu.value, lat:lat.value, lon:lon.value
+  };
+  const r = await (await fetch('/api/geometrizar',{method:'POST',body:JSON.stringify(body)})).json();
+  msg.style.display='block'; msg.innerText=`✅ CP Nativo: ${r.cp} | Radio: ${r.radio}m | ${rangoBox.innerText}`;
+}
+init();
+</script></body></html>

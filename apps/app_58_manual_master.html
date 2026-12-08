@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#060b14;color:#e2e8f0;max-width:740px;margin:auto;padding:16px;line-height:1.5}
+h1{color:#38bdf8;font-size:1.3em;text-align:center}h2{color:#2dd4bf;font-size:1.1em;border-bottom:1px solid #1e3a4c;padding-bottom:4px;margin-top:18px}
+.box{background:#0f172a;border:1px solid #334155;padding:14px;border-radius:12px;margin-bottom:14px}
+.plano{background:#020617;color:#34d399;font-family:monospace;font-size:12px;padding:12px;border-radius:8px;overflow-x:auto;border:1px solid #065f46;white-space:pre}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th,td{border:1px solid #1e293b;padding:8px;text-align:left}th{background:#1e293b;color:#38bdf8}
+.tag{display:inline-block;background:#1e293b;color:#fbbf24;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:bold}
+</style></head><body><h1>📘 Manual Master: Biotecnología, Hardware & Bio-Criptoseguridad</h1>
+<div class="box"><b style="color:#fbbf24">📑 ÍNDICE GENERAL DE PROTOTIPOS E INVESTIGACIÓN</b><br>
+<small>1. Lista Completa de Materiales Hardware (BOM Ecuador)<br>
+2. Plano Esquemático de Conexión ESP32 + Relé + LEDs<br>
+3. Catálogo de Prototipos de Investigación (PR-01 a PR-04)<br>
+4. Laboratorio Master: Biotecnología & Bio-Criptoseguridad</small></div>
+<div class="box"><h2>1. Hardware Completo del Kit (BOM)</h2>
+<table><tr><th>Componente</th><th>Especificación Técnica</th><th>Uso en Prototipo</th></tr>
+<tr><td><b>Microcontrolador</b></td><td>ESP32 DevKit V1 (Wi-Fi 2.4GHz)</td><td>Servidor HTTP local (/rele1/on)</td></tr>
+<tr><td><b>Etapa Potencia</b></td><td>Módulo Relé 1 Canal 5V Optoacoplado</td><td>Activa bomba riego / cerradura / luz</td></tr>
+<tr><td><b>Señalización</b></td><td>LED Verde (GPIO 12), Rojo (GPIO 13) + 220Ω</td><td>Estado ADN estable vs Alerta</td></tr>
+<tr><td><b>Alerta Acústica</b></td><td>Buzzer Activo 5V (GPIO 14)</td><td>Confirmación de llave genética</td></tr>
+<tr><td><b>Montaje</b></td><td>Protoboard 400 pts + Jumpers + Caja</td><td>Ensamblaje portátil sin soldadura</td></tr></table>
+<h2>2. Plano de Conexión Física (Pinout ESP32)</h2>
+<div class="plano">[ESP32]  ──►  [HARDWARE EXTERNO]
+GPIO 2   ──►  IN (Señal Módulo Relé 1 / LED Azul)
+GPIO 12  ──►  Resistencia 220Ω ──► LED Verde (Acceso OK)
+GPIO 13  ──►  Resistencia 220Ω ──► LED Rojo (Acceso Denegado)
+GPIO 14  ──►  Positivo (+) Buzzer 5V (Pulso Sonoro)
+VIN (5V) ──►  VCC Módulo Relé
+GND      ──►  GND Común (Relé + LEDs + Buzzer)</div></div>
+<div class="box"><h2>3. Índice de Prototipos de Investigación</h2>
+<p><span class="tag">PR-01</span> <b>Termo-Estabilidad Orquídea:</b> Estudio de puentes H triples (G≡C) y resistencia térmica (Tm).<br>
+<span class="tag">PR-02</span> <b>Promotores A-T Guayusa:</b> Análisis de apertura temprana de doble hélice (2 puentes H).<br>
+<span class="tag">PR-03</span> <b>Dogma Central Sangre de Drago:</b> Flujo ADN ➔ ARNm ➔ Cadena Polipeptídica.<br>
+<span class="tag">PR-04</span> <b>Detección Mutación Sin Sentido:</b> Diagnóstico de codones STOP prematuros.</p>
+<h2>4. Master: Bio-Criptoseguridad (Llave Molecular IoT)</h2>
+<p style="font-size:13px"><b>Concepto de Investigación:</b> Uso de secuencias genéticas como tokens criptográficos físicos. A diferencia de una contraseña numérica tradicional, una <b>Llave Bio-Criptográfica</b> exige cumplir simultáneamente 3 reglas matemáticas y biológicas para abrir un relé de seguridad:</p>
+<ul style="font-size:13px;color:#cbd5e1">
+<li><b>Regla 1 (Integridad de Longitud):</b> Múltiplo exacto de 3 bases (marco de lectura abierto).</li>
+<li><b>Regla 2 (Firma Térmica):</b> Densidad de enlaces G≡C superior al <b>55%</b>.</li>
+<li><b>Regla 3 (Firma Proteica):</b> Debe iniciar obligatoriamente con el codón <b>ATG (Metionina)</b> y terminar en codón <b>STOP</b> sin interrupciones internas.</li>
+</ul>
+<p style="font-size:12px;color:#fbbf24">🔑 <b>Ejemplo de Llave Maestra Válida (66% GC):</b><br><code>ATGGCCGCGCGCGCGCGCTAA</code> ➔ Activa Relé de Seguridad.</p></div>
+<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:20px">
+<a href="http://127.0.0" style="color:#38bdf8">🎓 Ir al Kit Educativo</a>
+<a href="http://127.0.0" style="color:#2dd4bf">🏠 Menú Principal</a></div>
+</body></html>

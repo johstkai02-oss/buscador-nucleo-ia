@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#12080a;color:#ffe4e6;max-width:680px;margin:auto;padding:16px}
+h1{color:#fb7185;font-size:1.25em;text-align:center}.card{background:#220e12;border:1px solid #f43f5e;padding:14px;border-radius:12px;margin-bottom:14px}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #881337;background:#0a0405;color:#fff;font-family:monospace;font-size:15px}
+button{width:100%;padding:13px;background:#f43f5e;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+.btn-sec{background:#311219;color:#fda4af;border:1px solid #f43f5e}
+.paso{background:#0a0405;padding:10px;border-radius:8px;margin-top:8px;font-family:monospace;font-size:13px;word-break:break-all}
+.codon{display:inline-block;padding:4px 7px;margin:3px;border-radius:6px;background:#1e293b;color:#fde047;border:1px solid #475569}
+.start{background:#064e3b;color:#6ee7b7;border-color:#10b981}.stop{background:#7f1d1d;color:#fca5a5;border-color:#ef4444}
+</style></head><body><h1>🩸 Práctica 3: Dogma Central (Sangre de Drago)</h1>
+<div class="card"><b style="color:#fda4af">🌳 Secuencia Muestra: <i>Croton lechleri</i> (Gen Taspin - Cicatrizante)</b>
+<input type="text" id="seq" value="ATGGCTGCCGTCGGCTGCTAA">
+<button type="button" class="btn-sec" onclick="document.getElementById('seq').value='ATGGCTGCCGTCGGCTGCTAA'">Restaurar Gen Sangre de Drago</button>
+<button type="button" onclick="dogma()">🧬 Transcribir ARN y Traducir Proteína</button>
+</div>
+<div class="card" id="res" style="display:none">
+<div class="paso"><small style="color:#94a3b8">1️⃣ MOLDE ADN (Doble Hélice):</small><div id="v-adn" style="color:#38bdf8;margin-top:4px"></div></div>
+<div class="paso"><small style="color:#94a3b8">2️⃣ TRANSCRIPCIÓN A ARNm (T ➔ U):</small><div id="v-arn" style="color:#34d399;margin-top:4px"></div></div>
+<div class="paso"><small style="color:#94a3b8">3️⃣ RIBOSOMA — TRADUCCIÓN POR CODONES (3 bases):</small><div id="v-prot" style="margin-top:6px"></div></div>
+<div id="hw" style="margin-top:10px;font-size:13px"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><a href="/practica2.html" style="color:#fda4af">⬅ Práctica 2</a><a href="/panel_bio.html" style="color:#fda4af">🏠 Panel Principal</a></div>
+<script>
+const G={UUU:'Phe',UUC:'Phe',UUA:'Leu',UUG:'Leu',CUU:'Leu',CUC:'Leu',CUA:'Leu',CUG:'Leu',AUU:'Ile',AUC:'Ile',AUA:'Ile',AUG:'Met(INICIO)',GUU:'Val',GUC:'Val',GUA:'Val',GUG:'Val',UCU:'Ser',UCC:'Ser',UCA:'Ser',UCG:'Ser',CCU:'Pro',CCC:'Pro',CCA:'Pro',CCG:'Pro',ACU:'Thr',ACC:'Thr',ACA:'Thr',ACG:'Thr',GCU:'Ala',GCC:'Ala',GCA:'Ala',GCG:'Ala',UAU:'Tyr',UAC:'Tyr',UAA:'STOP',UAG:'STOP',CAU:'His',CAC:'His',CAA:'Gln',CAG:'Gln',AAU:'Asn',AAC:'Asn',AAA:'Lys',AAG:'Lys',GAU:'Asp',GAC:'Asp',GAA:'Glu',GAG:'Glu',UGU:'Cys',UGC:'Cys',UGA:'STOP',UGG:'Trp',CGU:'Arg',CGC:'Arg',CGA:'Arg',CGG:'Arg',AGU:'Ser',AGC:'Ser',AGA:'Arg',AGG:'Arg',GGU:'Gly',GGC:'Gly',GGA:'Gly',GGG:'Gly'};
+function dogma(){
+  const adn=document.getElementById('seq').value.toUpperCase().replace(/[^ATCG]/g,'');
+  if(adn.length<3)return alert('Ingresa al menos 3 bases (A,T,C,G)');
+  const arn=adn.replace(/T/g,'U'); let bloques='';
+  for(let i=0;i<=arn.length-3;i+=3){
+    const c=arn.slice(i,i+3), aa=G[c]||'???';
+    const cls=c==='AUG'?'codon start':(aa==='STOP'?'codon stop':'codon');
+    bloques+=`<span class="${cls}"><b>${c}</b> ➔ ${aa}</span>`;
+    if(aa==='STOP')break;
+  }
+  const gc=(adn.match(/[GC]/g)||[]).length, pct=Math.round((gc/adn.length)*100);
+  fetch('/cgi-bin/guardar.sh?nom=Practica3_SangreDrago&adn='+adn);
+  document.getElementById('res').style.display='block';
+  document.getElementById('v-adn').textContent=adn;
+  document.getElementById('v-arn').textContent=arn;
+  document.getElementById('v-prot').innerHTML=bloques;
+  document.getElementById('hw').innerHTML=pct>55?`<b style="color:#f59e0b">⚡ Proteína estable sintetizada (GC: ${pct}%) -> Pulso enviado a Hardware</b>`:`<span style="color:#94a3b8">GC: ${pct}% (Hardware en espera)</span>`;
+}
+</script></body></html>

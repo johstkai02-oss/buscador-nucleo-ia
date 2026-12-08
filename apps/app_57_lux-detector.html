@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>LuxSensor - Medidor Óptico y Parpadeo</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+  body{background:#070a10;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:12px}
+  .panel{width:100%;max-width:410px;background:#0f1623;border:1px solid #10b981;border-radius:16px;padding:14px}
+  h1{font-size:12px;color:#10b981;text-align:center;margin-bottom:10px}
+  .view{position:relative;width:100%;height:200px;background:#000;border-radius:10px;overflow:hidden;margin-bottom:10px;border:1px solid #1e293b}
+  video{width:100%;height:100%;object-fit:cover}
+  canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}
+  .m-box{background:#162032;padding:8px 4px;border-radius:8px;text-align:center}
+  .m-lbl{font-size:9px;color:#94a3b8;display:block;margin-bottom:2px}
+  .m-val{font-size:13px;font-weight:bold;color:#38bdf8}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button{border:none;border-radius:8px;padding:11px 6px;font-size:11px;font-weight:bold;color:#fff}
+  .b-cam{background:#059669}.b-mod{background:#2563eb}
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<div class="panel">
+  <h1>🔬 LUX-SENSOR | LUZ, PARPADEO Y CENTELLEO</h1>
+  <div class="view">
+    <video id="vid" autoplay playsinline muted></video>
+    <canvas id="cv"></canvas>
+  </div>
+  <div class="metrics">
+    <div class="m-box"><span class="m-lbl">LUZ RELATIVA</span><span class="m-val" id="vLux">0 lx</span></div>
+    <div class="m-box"><span class="m-lbl">PARPADEO</span><span class="m-val" id="vFlk">ESTABLE</span></div>
+    <div class="m-box"><span class="m-lbl">PICOS SENSOR</span><span class="m-val" id="vRad">0 cpm</span></div>
+  </div>
+  <div class="grid">
+    <button class="b-cam" id="bCam">📷 ACTIVAR SENSOR</button>
+    <button class="b-mod" id="bMod">MODO: LUX + IR</button>
+  </div>
+</div>
+<script>
+const vid=document.getElementById('vid'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const vLux=document.getElementById('vLux'),vFlk=document.getElementById('vFlk'),vRad=document.getElementById('vRad');
+const off=document.createElement('canvas'),oCtx=off.getContext('2d',{willReadFrequently:true});
+let running=false,mode=0,lastBri=0,flkCount=0,spikes=0,lastSec=Date.now();
+const modes=['LUX + IR','ALTO CONTRASTE','CENTELLEO OSCURO'];
+
+document.getElementById('bCam').onclick=async()=>{
+  if(!running){
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});
+    vid.srcObject=stream;
+    await vid.play();
+    running=true;
+    document.getElementById('bCam').textContent='⏹️ DETENER SENSOR';
+    loop();
+  }else{
+    vid.srcObject.getTracks().forEach(t=>t.stop());
+    running=false;
+    document.getElementById('bCam').textContent='📷 ACTIVAR SENSOR';
+  }
+};
+
+document.getElementById('bMod').onclick=()=>{
+  mode=(mode+1)%modes.length;
+  document.getElementById('bMod').textContent='MODO: '+modes[mode];
+};
+
+function loop(){
+  if(!running)return;
+  requestAnimationFrame(loop);
+  if(vid.readyState<2)return;
+  off.width=64;off.height=48;
+  cv.width=cv.clientWidth;cv.height=cv.clientHeight;
+  oCtx.drawImage(vid,0,0,64,48);
+  const d=oCtx.getImageData(0,0,64,48).data;
+  let sum=0,hot=0;
+  ctx.clearRect(0,0,cv.width,cv.height);
+
+  for(let i=0;i<d.length;i+=4){
+    const lum=(d[i]*0.299+d[i+1]*0.587+d[i+2]*0.114);
+    sum+=lum;
+    if((mode===1&&lum>210)||(mode===2&&lum>45)){
+      hot++;
+      const px=((i/4)%64)*(cv.width/64),py=Math.floor((i/4)/64)*(cv.height/48);
+      ctx.fillStyle=mode===2?'#ef4444':'#00ffcc';
+      ctx.fillRect(px,py,6,6);
+    }
+  }
+  const avg=sum/(d.length/4);
+  const lux=Math.round((avg/255)*1200);
+  vLux.textContent=lux+' lx';
+
+  if(Math.abs(avg-lastBri)>14)flkCount++;
+  lastBri=avg;
+  if(hot>0&&mode===2)spikes++;
+
+  if(Date.now()-lastSec>=1000){
+    vFlk.textContent=flkCount>4?'ALTO ('+flkCount+'Hz)':'ESTABLE';
+    vFlk.style.color=flkCount>4?'#f59e0b':'#10b981';
+    vRad.textContent=(spikes*60)+' cpm';
+    flkCount=0;spikes=0;lastSec=Date.now();
+  }
+}
+</script>
+</body>
+</html>

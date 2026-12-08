@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#070a12;color:#e2e8f0;max-width:680px;margin:auto;padding:16px}
+h1{color:#a78bfa;font-size:1.25em;text-align:center}.card{background:#131726;border:1px solid #8b5cf6;padding:14px;border-radius:12px;margin-bottom:14px}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #4c1d95;background:#070a12;color:#fff;font-family:monospace;font-size:15px}
+button{width:100%;padding:13px;background:#8b5cf6;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+.btn-sec{background:#1e1b4b;color:#c4b5fd;border:1px solid #7c3aed}.btn-off{background:#ef4444;color:#fff}
+.regla{padding:8px;border-radius:8px;margin-top:6px;font-size:13px;background:#070a12}
+</style></head><body><h1>🔐 Simulador Bio-Criptoseguridad (Llave Molecular)</h1>
+<div class="card"><b style="color:#c4b5fd">🧬 Ingresa Token Genético (Llave de Acceso):</b>
+<input type="text" id="llave" value="ATGGCCGCGCGCGCGCGCTAA">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+<button type="button" class="btn-sec" onclick="document.getElementById('llave').value='ATGGCCGCGCGCGCGCGCTAA'">🔑 Cargar Llave Válida</button>
+<button type="button" class="btn-sec" onclick="document.getElementById('llave').value='ATGGCTTAAGCCGCGCGC'">🚫 Cargar Intruso/Mutada</button>
+</div>
+<button type="button" onclick="verificar()">🛡️ Validar Llave y Abrir Cerradura (Relé 1)</button>
+<form action="/cgi-bin/reset.sh" method="GET"><button type="submit" class="btn-off">🔒 Cerrar Candado / Apagar Relé</button></form>
+</div>
+<div class="card" id="res" style="display:none"><div id="estado" style="font-size:1.05em;margin-bottom:8px"></div><div id="reglas"></div></div>
+<a href="http://127.0.0" style="display:block;text-align:center;color:#c4b5fd;font-size:14px">🏠 Volver al Menú Principal</a>
+<script>
+function verificar(){
+  const s=document.getElementById('llave').value.toUpperCase().replace(/[^ATCG]/g,'');
+  if(!s)return alert('Ingresa bases A, T, C, G');
+  const r1=(s.length>=9 && s.length%3===0);
+  const gc=(s.match(/[GC]/g)||[]).length, pct=Math.round((gc/s.length)*100);
+  const r2=(pct>55);
+  const inicio=s.startsWith('ATG'), fin=(s.endsWith('TAA')||s.endsWith('TAG')||s.endsWith('TGA'));
+  let stopInterno=false;
+  for(let i=3;i<s.length-3;i+=3){ const c=s.slice(i,i+3); if(c==='TAA'||c==='TAG'||c==='TGA')stopInterno=true; }
+  const r3=(inicio && fin && !stopInterno);
+  const ok=(r1 && r2 && r3);
+  document.getElementById('res').style.display='block';
+  document.getElementById('estado').innerHTML=ok?'<b style="color:#34d399">🔓 ACCESO CONCEDIDO -> Relé 1 Activado</b>':'<b style="color:#f87171">🔒 ACCESO DENEGADO -> Token Inválido</b>';
+  document.getElementById('reglas').innerHTML=`
+    <div class="regla">${r1?'✅':'❌'} <b>Regla 1 (Marco de Lectura):</b> ${s.length} bases (múltiplo de 3)</div>
+    <div class="regla">${r2?'✅':'❌'} <b>Regla 2 (Firma Térmica):</b> ${pct}% GC (requiere >55%)</div>
+    <div class="regla">${r3?'✅':'❌'} <b>Regla 3 (Proteína Íntegra):</b> Inicio ATG + Fin STOP sin cortes</div>`;
+  if(ok){ fetch('/cgi-bin/lab.sh?nom=Token_BioCripto_OK&adn='+s); } else { fetch('/cgi-bin/reset.sh'); }
+}
+</script></body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GYM VISION</title>
+<style>
+body{margin:0;background:#0a0a0a;color:#00ff88;font-family:monospace;padding:15px;text-align:center}
+a{color:#00ff88;text-decoration:none;border:1px solid #00ff88;padding:5px 10px;border-radius:6px;font-size:12px}
+video{width:100%;max-width:340px;height:200px;object-fit:cover;border:2px solid #00ff88;border-radius:12px;margin-top:12px;transform:scaleX(-1)}
+#rep{font-size:70px;font-weight:bold;color:#fff;margin:10px 0}
+button{background:#00ff88;color:#000;border:none;padding:14px;width:100%;max-width:340px;border-radius:8px;font-weight:bold;font-size:15px;margin-top:8px}
+</style></head><body>
+<div style="display:flex;justify-content:space-between"><a href="/app/fabrica_servicios_es/robotica/panel_robot.html">⬅ Portal 85</a><a href="/app/nucleo_ia_tech/matrix_os/index.html">💻 Matrix OS</a></div>
+<h3>🏋️ CONTADOR GYM</h3>
+<video id="v" autoplay playsinline></video>
+<div id="rep">0</div>
+<button id="b" onclick="go()">INICIAR CONTEO</button>
+<button style="background:#333;color:#fff" onclick="r=0;document.getElementById('rep').innerText=0">REINICIAR A 0</button>
+<canvas id="c" width="64" height="48" style="display:none"></canvas>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true});
+let prev=null,act=false,r=0,cool=false;
+const voz=t=>{window.speechSynthesis.cancel();let m=new SpeechSynthesisUtterance(t);m.lang='es-ES';window.speechSynthesis.speak(m);};
+async function go(){
+  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:320,height:240}});
+  act=true;document.getElementById('b').style.display='none';voz("Listo. Empieza tus repeticiones.");loop();
+}
+function loop(){
+  if(!act)return;x.drawImage(v,0,0,64,48);const cur=x.getImageData(0,0,64,48).data;
+  if(prev&&!cool){
+    let mov=0;for(let i=0;i<cur.length;i+=4)if(Math.abs(cur[i]-prev[i])+Math.abs(cur[i+1]-prev[i+1])>80)mov++;
+    if(mov>350){cool=true;r++;document.getElementById('rep').innerText=r;voz(r.toString());setTimeout(()=>cool=false,1200);}
+  }
+  prev=new Uint8ClampedArray(cur);requestAnimationFrame(loop);
+}
+</script></body></html>

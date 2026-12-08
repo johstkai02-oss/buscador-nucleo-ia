@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RADAR INTRUSO</title>
+<style>
+body{margin:0;background:#120505;color:#ff3b3b;font-family:monospace;padding:15px;text-align:center}
+a{color:#ff3b3b;text-decoration:none;border:1px solid #ff3b3b;padding:5px 10px;border-radius:6px;font-size:12px}
+video{width:100%;max-width:340px;height:190px;object-fit:cover;border:2px solid #ff3b3b;border-radius:12px;margin-top:12px}
+button{background:#ff3b3b;color:#fff;border:none;padding:14px;width:100%;max-width:340px;border-radius:8px;font-weight:bold;margin-top:8px}
+#log{background:#000;border:1px solid #550000;padding:10px;margin:12px auto;max-width:340px;min-height:70px;text-align:left;font-size:12px}
+</style></head><body>
+<div style="display:flex;justify-content:space-between"><a href="/app/fabrica_servicios_es/robotica/panel_robot.html">⬅ Portal 85</a><a href="/app/nucleo_ia_tech/matrix_os/index.html">💻 Matrix OS</a></div>
+<h3>🚨 RADAR ÓPTICO DE PUERTA</h3>
+<video id="v" autoplay playsinline></video>
+<button id="b" onclick="armar()">ARMAR VIGILANCIA (5s)</button>
+<button style="background:#333" onclick="parar()">DESARMAR / SILENCIAR</button>
+<div id="log">> Sistema desarmado.</div>
+<canvas id="c" width="64" height="48" style="display:none"></canvas>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true});
+let prev=null,act=false,ctx,osc;
+const log=m=>document.getElementById('log').innerHTML+=`<br>${m}`;
+async function armar(){
+  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment",width:320,height:240}});
+  log("> Tienes 5 seg para salir del cuadro...");
+  setTimeout(()=>{act=true;prev=null;log("> 🛡️ VIGILANCIA ACTIVA.");loop();},5000);
+}
+function loop(){
+  if(!act)return;x.drawImage(v,0,0,64,48);const cur=x.getImageData(0,0,64,48).data;
+  if(prev){
+    let mov=0;for(let i=0;i<cur.length;i+=4)if(Math.abs(cur[i]-prev[i])+Math.abs(cur[i+1]-prev[i+1])>75)mov++;
+    if(mov>250){act=false;log("⚠️ INTRUSO A LAS "+new Date().toLocaleTimeString());sirena();return;}
+  }
+  prev=new Uint8ClampedArray(cur);requestAnimationFrame(loop);
+}
+function sirena(){ctx=new(window.AudioContext||window.webkitAudioContext)();osc=ctx.createOscillator();osc.type='sawtooth';osc.frequency.value=950;osc.connect(ctx.destination);osc.start();}
+function parar(){act=false;if(osc){osc.stop();osc=null;}log("> Sistema detenido.");}
+</script></body></html>

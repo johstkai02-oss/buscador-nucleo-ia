@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DePIN Wingbits ADS-B Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: monospace; user-select: none; }
+    body { background: #060812; color: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 12px; }
+    .app { background: #0f1626; border: 2px solid #8b5cf6; border-radius: 16px; padding: 16px; width: 100%; max-width: 410px; }
+    .top { display: flex; justify-content: space-between; font-size: 11px; color: #a78bfa; font-weight: bold; margin-bottom: 10px; }
+    select, button, a { width: 100%; padding: 10px; border-radius: 8px; border: none; font-weight: bold; font-size: 11px; margin-bottom: 8px; display: block; text-align: center; text-decoration: none; }
+    select { background: #1e293b; color: #fff; border: 1px solid #334155; text-align: left; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; }
+    .box { background: #090e1a; padding: 8px 4px; border-radius: 8px; border: 1px solid #1e293b; font-size: 10px; }
+    .box b { font-size: 12px; color: #38bdf8; display: block; margin-top: 2px; }
+    .card { background: #172033; border-left: 4px solid #8b5cf6; padding: 9px; border-radius: 8px; font-size: 10px; color: #cbd5e1; margin-bottom: 8px; }
+    .b-map { background: #7c3aed; color: #fff; }
+    .b-hw { background: #0284c7; color: #fff; }
+    .b-sav { background: #16a34a; color: #fff; }
+    .logs { background: #060911; border: 1px dashed #334155; padding: 8px; border-radius: 8px; max-height: 75px; overflow-y: auto; font-size: 10px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <div class="app">
+    <div class="top"><span>🪙 DEPIN WINGBITS ($WINGS)</span><span id="gpsDepin">-1.50, -78.06</span></div>
+    <select id="selHex" onchange="calcDepin()">
+      <option value="1">🥇 Hexágono Exclusivo (100% Recompensa Zona)</option>
+      <option value="2">🥈 2 Estaciones en Zona (50% Reparto Datos)</option>
+      <option value="4">🥉 Zona Saturada (25% Reparto Datos)</option>
+    </select>
+    <select id="selAero" onchange="calcDepin()">
+      <option value="24">✈️ Cerca de Aeropuerto (< 6,000 ft Bono Extra)</option>
+      <option value="0">🛫 Solo Ruta Comercial en Altura</option>
+    </select>
+    <div class="grid">
+      <div class="box">HEX BASE<b id="vBase">24 WINGS/d</b></div>
+      <div class="box">EST. MENSUAL<b id="vMes">1,440 WINGS</b></div>
+      <div class="box">FRECUENCIA<b id="vFreq">1090 MHz</b></div>
+    </div>
+    <div class="card">
+      <b>REQUISITO REAL DE HARDWARE (NO ES GRATIS):</b><br>
+      Debes adquirir una estación compatible (<b>HYFIX WB200</b> o <b>MGW310</b>) con antena exterior 1090 MHz y GPS activo 24/7.
+    </div>
+    <a class="b-map" href="https://wingbits.com" target="_blank">🗺️ VER HEXÁGONOS LIBRES EN PUYO (MAPA)</a>
+    <a class="b-hw" href="https://wingbits.com" target="_blank">🛒 VER HARDWARE OFICIAL WINGBITS</a>
+    <button class="b-sav" onclick="guardarPlan()">💾 GUARDAR PROYECCIÓN DE NODO</button>
+    <div class="logs" id="logsDepin"></div>
+  </div>
+  <script>
+    const KEY_DEP = 'depin_wingbits_v1';
+    let coords = '-1.4995, -78.0618';
+    let planes = JSON.parse(localStorage.getItem(KEY_DEP)) || [];
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => {
+        coords = `${p.coords.latitude.toFixed(4)}, ${p.coords.longitude.toFixed(4)}`;
+        document.getElementById('gpsDepin').innerText = coords;
+      });
+    }
+
+    function calcDepin() {
+      const div = parseInt(document.getElementById('selHex').value);
+      const bonoAero = parseInt(document.getElementById('selAero').value);
+      const diario = Math.round((24 + bonoAero) / div);
+      const mensual = diario * 30;
+      document.getElementById('vBase').innerText = `${diario} WINGS/d`;
+      document.getElementById('vMes').innerText = `${mensual.toLocaleString()} WINGS`;
+    }
+    function guardarPlan() {
+      const d = document.getElementById('vBase').innerText;
+      const m = document.getElementById('vMes').innerText;
+      planes.unshift(`${new Date().toLocaleTimeString()} | GPS:${coords} | ${d} (${m})`);
+      localStorage.setItem(KEY_DEP, JSON.stringify(planes));
+      render();
+    }
+    function render() {
+      document.getElementById('logsDepin').innerHTML = planes.map(p => `<div>🪙 ${p}</div>`).join('') || 'Sin proyecciones guardadas...';
+    }
+    calcDepin(); render();
+  </script>
+</body>
+</html>

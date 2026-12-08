@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BeatMP3 Player</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+  body{background:#050814;color:#fff;overflow:hidden;width:100vw;height:100vh}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+  .hud{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:92%;max-width:410px;background:rgba(10,15,28,0.92);border:1px solid #38bdf8;border-radius:14px;padding:12px;z-index:10}
+  h1{font-size:12px;color:#38bdf8;text-align:center;margin-bottom:8px}
+  .file-btn{display:block;background:#0284c7;color:#fff;text-align:center;padding:10px;border-radius:8px;font-size:11px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+  input[type=file]{display:none}
+  audio{width:100%;height:32px;margin-bottom:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  button{border:none;border-radius:8px;padding:9px;font-size:11px;font-weight:bold;color:#fff}
+  .b-mod{background:#7c3aed}.b-col{background:#059669}
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<canvas id="cv"></canvas>
+<div class="hud">
+  <h1 id="trackName">BEAT MP3 | AUDIO DIRECTO</h1>
+  <label class="file-btn">📂 ELEGIR CANCIÓN (MP3 / WAV)<input type="file" id="fIn" accept="audio/*"></label>
+  <audio id="player" controls></audio>
+  <div class="grid">
+    <button class="b-mod" id="bMod">ESTILO: BARRAS</button>
+    <button class="b-col" id="bCol">COLOR: AZUL</button>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const player=document.getElementById('player'),fIn=document.getElementById('fIn'),tName=document.getElementById('trackName');
+let w,h,audioCtx,analyser,dataArray,srcNode,mode=0,palette=0;
+const palettes=[['#38bdf8','#818cf8','#00ffcc'],['#f43f5e','#fb923c','#fde047'],['#a855f7','#ec4899','#22d3ee']];
+const palNames=['AZUL','FUEGO','NEÓN'];
+const modes=['BARRAS','ONDA','ANILLO'];
+
+function resize(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+
+fIn.onchange=(e)=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  tName.textContent='🎵 '+file.name.slice(0,28);
+  player.src=URL.createObjectURL(file);
+  if(!audioCtx){
+    audioCtx=new AudioContext();
+    analyser=audioCtx.createAnalyser();
+    analyser.fftSize=256;
+    srcNode=audioCtx.createMediaElementSource(player);
+    srcNode.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    dataArray=new Uint8Array(analyser.frequencyBinCount);
+  }
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  player.play();
+};
+
+document.getElementById('bMod').onclick=()=>{mode=(mode+1)%modes.length;document.getElementById('bMod').textContent='ESTILO: '+modes[mode];};
+document.getElementById('bCol').onclick=()=>{palette=(palette+1)%palettes.length;document.getElementById('bCol').textContent='COLOR: '+palNames[palette];};
+
+function draw(){
+  requestAnimationFrame(draw);
+  ctx.fillStyle='rgba(5,8,20,0.25)';ctx.fillRect(0,0,w,h);
+  if(!analyser)return;
+  analyser.getByteFrequencyData(dataArray);
+  const cols=palettes[palette],cx=w/2,cy=h/2;
+  if(mode===0){
+    const bars=48,bw=w/bars;
+    for(let i=0;i<bars;i++){const bh=(dataArray[i]/255)*(h*0.65);ctx.fillStyle=cols[i%cols.length];ctx.fillRect(i*bw,h-bh,bw-2,bh);}
+  }else if(mode===1){
+    ctx.beginPath();ctx.strokeStyle=cols[0];ctx.lineWidth=4;
+    for(let i=0;i<dataArray.length;i++){const x=(i/dataArray.length)*w,y=cy+((dataArray[i]-128)*1.5);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();
+  }else{
+    let bass=0;for(let i=0;i<10;i++)bass+=dataArray[i];bass=bass/10;
+    ctx.beginPath();ctx.arc(cx,cy,50+bass*0.8,0,Math.PI*2);ctx.strokeStyle=cols[0];ctx.lineWidth=6;ctx.stroke();
+  }
+}
+draw();
+</script>
+</body>
+</html>

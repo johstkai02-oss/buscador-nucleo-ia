@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgroPay & Kiosco Universal</title>
+<style>
+body{font-family:system-ui;background:#0f172a;color:#fff;padding:16px;max-width:480px;margin:auto}
+.card{background:#1e293b;padding:18px;border-radius:14px;border:1px solid #334155}
+h2{color:#10b981;margin:0 0 6px 0;font-size:1.25rem}
+p{color:#94a3b8;font-size:.82rem;margin:0 0 12px 0}
+label{display:block;font-size:.85rem;color:#cbd5e1;margin-top:10px}
+select,input{width:100%;padding:12px;margin-top:4px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem;box-sizing:border-box}
+button,.btn{width:100%;padding:14px;margin-top:14px;border:none;border-radius:10px;background:#10b981;color:#064e3b;font-weight:bold;font-size:1rem;cursor:pointer;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn-sec{background:#334155;color:#fff}
+.ok{background:#064e3b;color:#6ee7b7;padding:10px;border-radius:8px;margin-bottom:12px;text-align:center;font-weight:bold}
+</style></head><body><div class="card">
+<h2>AgroPay & Kiosco Universal</h2>
+<p>Conectado a agropay_local.db • 5 Paquetes sin fallas</p>
+<div id="msg"></div>
+<form method="GET" action="/guardar_agropay">
+<label>1. Paquete Comercial</label>
+<select name="mod">
+<option>1. Kiosco Mercado Universal ($35)</option>
+<option>2. AgroPay Acopio QR ($160)</option>
+<option>3. Red Malla LoRa 915MHz ($260)</option>
+<option>4. Turismo y Rutas Pastaza</option>
+<option>5. Asistente IA Local</option>
+</select>
+<label>2. Área / Parroquia Actual</label>
+<select name="area" id="area" onchange="ponerGPS()">
+<option value="Shell" data-gps="-1.4975,-78.0619">Shell (Pastaza)</option>
+<option value="Puyo" data-gps="-1.4837,-77.9974">Puyo (Pastaza)</option>
+<option value="Tarqui" data-gps="-1.5250,-78.0125">Tarqui</option>
+<option value="Mera" data-gps="-1.4608,-78.1117">Mera</option>
+<option value="Fatima" data-gps="-1.4167,-78.0000">Fátima</option>
+<option value="Canelos" data-gps="-1.5833,-77.7500">Canelos</option>
+</select>
+<label>3. Telemetría Satelital (GPS)</label>
+<input name="gps" id="gps" value="-1.4975,-78.0619" readonly>
+<button type="button" class="btn-sec" onclick="gpsReal()">Detectar GPS Satelital Real</button>
+<label>4. Producto / Socio / N° Lote</label>
+<input name="det" required placeholder="Ej: Quintal Cacao / Venta Kiosco">
+<label>5. Cantidad / Peso</label>
+<input name="cant" type="number" step="0.01" min="0.01" required value="1">
+<label>6. Precio Unitario ($ USD)</label>
+<input name="prec" type="number" step="0.01" min="0.01" required placeholder="0.00">
+<button type="submit">GUARDAR EN BASE OFICIAL</button>
+</form>
+<a href="/excel_unificado" class="btn btn-sec">Descargar Reporte Excel (.CSV)</a>
+<a href="/agropay" class="btn btn-sec">Volver a Tarjetas AgroPay</a>
+</div>
+<script>
+function ponerGPS(){let s=document.getElementById("area");document.getElementById("gps").value=s.options[s.selectedIndex].dataset.gps;}
+function gpsReal(){navigator.geolocation.getCurrentPosition(p=>{document.getElementById("gps").value=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);},()=>alert("Manteniendo GPS satelital de Shell"));}
+let p=new URLSearchParams(location.search);if(p.get("ok"))document.getElementById("msg").innerHTML="<div class='ok'>Guardado en AgroPay/Kiosco: "+p.get("ok")+"</div>";
+</script></body></html>

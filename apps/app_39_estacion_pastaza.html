@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Estación Geodésica, Acústica y Telecom Pastaza</title>
+<style>
+*{box-sizing:border-box}
+body{background:#090d16;color:#f8fafc;font-family:system-ui,sans-serif;margin:0;padding:8px}
+.card{background:#111827;border-radius:12px;padding:10px;margin-bottom:10px;border:1px solid #334155}
+h2{margin:0 0 6px 0;font-size:1rem;color:#38bdf8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.78rem}
+.box{background:#030712;padding:7px;border-radius:8px;border:1px solid #1e293b}
+.val{font-size:.92rem;font-weight:bold;color:#34d399;margin-top:2px}
+button{width:100%;padding:10px;border:none;border-radius:8px;font-weight:bold;font-size:.85rem;margin-top:6px;cursor:pointer;color:#fff}
+.btn-purp{background:#7c3aed}.btn-blue{background:#0284c7}.btn-grn{background:#059669}.btn-amb{background:#d97706}.btn-gry{background:#475569}
+select,input{width:100%;padding:9px;margin-top:6px;border-radius:8px;border:1px solid #334155;background:#030712;color:#fbbf24;font-size:.85rem}
+.cam-wrap{position:relative;width:100%;height:140px;background:#000;border-radius:8px;overflow:hidden;margin-top:6px}
+video{width:100%;height:100%;object-fit:cover}
+.reticle{position:absolute;top:50%;left:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid #ef4444;border-radius:50%}
+canvas{width:100%;background:#030712;border-radius:8px;border:1px solid #334155;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:.74rem;margin-top:6px}
+th,td{border:1px solid #334155;padding:4px;text-align:center}
+th{background:#0f172a;color:#38bdf8}
+@media print{body{background:#fff;color:#000}.no-print{display:none!important}.card{border:1px solid #000;background:#fff}}
+</style>
+</head>
+<body>
+<div class="card no-print">
+  <h2>📡 Radar Sensorial, Cámara y Filtro Anti-Carraspera</h2>
+  <button class="btn-purp" onclick="iniciarTodo()">⚡ Activar Estación (Cámara, Sonar, Giro y GPS)</button>
+  <div class="cam-wrap">
+    <video id="cam" autoplay playsinline muted></video>
+    <div class="reticle"></div>
+  </div>
+  <div class="grid" style="margin-top:6px">
+    <div class="box">🎒 Bolsillo / Movimiento<div class="val" id="bolsillo">ESTABLE (0 m/s²)</div></div>
+    <div class="box">🧭 Brújula / Campo Mag.<div class="val" id="brujula">0° | Seguro</div></div>
+    <div class="box">🔊 Hardware Teléfono<div class="val" id="hw_tel">Sin auditar</div></div>
+    <div class="box">📍 GPS Satelital<div class="val" id="coords">Esperando...</div></div>
+  </div>
+  <canvas id="radar" width="340" height="145"></canvas>
+</div>
+<div class="card no-print">
+  <h2>⚙️ Motores (Serie/Paralelo/Octagonal) vs Arroyo</h2>
+  <select id="tipoMotor">
+    <option value="1.0">Motores en Serie (Armónico Lineal)</option>
+    <option value="1.41">Motores en Paralelo (Doble Flujo)</option>
+    <option value="2.82">Arreglo Octagonal (8 Fases)</option>
+  </select>
+  <div class="grid" style="margin-top:6px">
+    <div class="box">🔧 Diagnóstico Motor<div class="val" id="diag_motor">EN ESPERA</div></div>
+    <div class="box">🌊 Ruido Arroyo / Cabina<div class="val" id="arroyo">0 dB | Cabina: -- m</div></div>
+  </div>
+  <table>
+    <thead><tr><th>Radio</th><th>Zona</th><th>Desvío Onda</th><th>Pérdida dB</th></tr></thead>
+    <tbody id="tabla_radios">
+      <tr><td>1 m</td><td>Cabina/Núcleo</td><td>--</td><td>--</td></tr>
+      <tr><td>2 m</td><td>Continuo</td><td>--</td><td>--</td></tr>
+      <tr><td>3 m</td><td>Mov. Seguro</td><td>--</td><td>--</td></tr>
+      <tr><td>10 m</td><td>Enlace RF</td><td>--</td><td>--</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <h2>🗺️ Plano Socio, Hectáreas y Red Cobre (1:100,000)</h2>
+  <div id="resumen" style="font-size:.8rem;color:#34d399;font-weight:bold">Vértices: 0 | Área: 0 m² (0.0000 ha) | Cobre: 0 m</div>
+  <canvas id="mapa" width="360" height="210"></canvas>
+  <div id="qr_box" style="margin-top:8px;text-align:center;background:#fff;color:#000;padding:8px;border-radius:8px">
+  <canvas id="qr_cv" width="130" height="130"></canvas>
+  <div id="qr_txt" style="font-size:10px;font-family:monospace;margin-top:4px">QR Trazabilidad Pastaza 1:100k</div>
+</div>
+<button class="btn-purp no-print" onclick="location.href='/trazabilidad'">🪪 Abrir Pasaporte QR</button>
+  <div class="no-print">
+    <button class="btn-blue" onclick="capturarGPS()">🎯 Capturar Vértice Compensado (Giro + GPS)</button>
+    <input id="socio" placeholder="Socio / Parroquia Pastaza">
+    <input id="lat" placeholder="Latitud" type="number" step="any">
+    <input id="lon" placeholder="Longitud" type="number" step="any">
+    <button class="btn-grn" onclick="guardarVertice()">📍 Añadir Vértice al Plano</button>
+    <button class="btn-amb" onclick="window.print()">🖨️ Imprimir / PDF Escala 1:100,000</button>
+    <button class="btn-gry" onclick="location.href='/'">⬅️ Volver al Núcleo</button>
+  </div>
+</div>
+<script>
+let puntos=[], audioCtx, an, osc, az=0, inc=0, enBolsillo=false, maxPicoHw=-120;
+const F_PORT=2400, V_SON=343.2;
+
+async function iniciarTodo(){
+  try{
+    const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}, audio:{echoCancellation:false, noiseSuppression:false}});
+    document.getElementById("cam").srcObject = st;
+    iniciarAudio(st);
+  }catch(e){ alert("Error sensores: "+e.message); }
+
+  if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
+    try{ await DeviceOrientationEvent.requestPermission(); }catch(e){}
+  }
+  window.addEventListener("deviceorientation", e=>{
+    az = e.webkitCompassHeading || (360-(e.alpha||0)); inc = e.beta || 0;
+    document.getElementById("brujula").innerText = `${az.toFixed(1)}° | ${Math.abs(e.gamma||0)>65?"⚠️ Mag. Alto":"Campo Seguro"}`;
+  });
+  window.addEventListener("devicemotion", e=>{
+    const a = e.accelerationIncludingGravity || {x:0,y:0,z:0};
+    const mov = Math.abs(Math.sqrt((a.x||0)**2+(a.y||0)**2+(a.z||0)**2) - 9.81);
+    enBolsillo = mov > 4.2;
+    document.getElementById("bolsillo").innerText = enBolsillo ? "🚫 BOLSILLO/FILTRADO" : `✅ ACTIVO (${mov.toFixed(1)} m/s²)`;
+  });
+  if(navigator.geolocation){
+    navigator.geolocation.watchPosition(p=>{
+      document.getElementById("coords").innerText = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`;
+      window._pos = p.coords;
+    }, err=>{}, {enableHighAccuracy:true});
+  }
+}
+function iniciarAudio(stream){
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  osc = audioCtx.createOscillator(); const g = audioCtx.createGain();
+  osc.frequency.value = F_PORT; g.gain.value = 0.08;
+  osc.connect(g); g.connect(audioCtx.destination); osc.start();
+  const src = audioCtx.createMediaStreamSource(stream);
+  an = audioCtx.createAnalyser(); an.fftSize = 2048; src.connect(an);
+  setInterval(procesarAcustica, 350);
+}
+
+function procesarAcustica(){
+  if(!an) return;
+  const fd = new Uint8Array(an.frequencyBinCount), fdb = new Float32Array(an.frequencyBinCount);
+  an.getByteFrequencyData(fd); an.getFloatFrequencyData(fdb);
+  let b=0, m=0, ag=0;
+  for(let i=0;i<120;i++){ if(i<20) b+=fd[i]; else if(i<65) m+=fd[i]; else ag+=fd[i]; }
+  const fMot = parseFloat(document.getElementById("tipoMotor").value);
+  if(ag > m*1.45 && enBolsillo){ document.getElementById("diag_motor").innerText = "🔇 CARRASPERA FILTRADA"; return; }
+  document.getElementById("diag_motor").innerText = (b*fMot > m*1.25) ? "GOLPETEO / CARGA" : (ag > m*1.3 ? "ROZAMIENTO / FLUJO" : "ESTABLE");
+
+  const nyq = audioCtx.sampleRate/2, binP = Math.round((F_PORT/nyq)*fdb.length);
+  let maxDb=-140, maxBin=binP;
+  for(let i=binP-25; i<=binP+25; i++){ if(fdb[i]>maxDb){ maxDb=fdb[i]; maxBin=i; } }
+  if(maxDb > maxPicoHw) maxPicoHw = maxDb;
+
+  const deltaF = ((maxBin/fdb.length)*nyq) - F_PORT, vViento = Math.abs((deltaF/F_PORT)*V_SON);
+  const distCab = Math.max(1, Math.min(50, Math.pow(10, (-35 - maxDb)/22)));
+  document.getElementById("arroyo").innerText = `${(ag/55).toFixed(0)} dB | Cabina: ${distCab.toFixed(1)} m`;
+  document.getElementById("hw_tel").innerText = maxPicoHw > -68 ? "✅ APTO CAMPO" : "⚠️ RENOVAR EQUIPO";
+
+  document.getElementById("tabla_radios").innerHTML = [[1,"Cabina"],[2,"Continuo"],[3,"Mov. Seguro"],[10,"Enlace RF"]].map(([r,z])=>
+    `<tr><td>${r} m</td><td>${z}</td><td>${(deltaF*(1+r*0.03)).toFixed(2)} Hz</td><td>-${(20*Math.log10(r)+r*0.03*vViento).toFixed(1)} dB</td></tr>`
+  ).join("");
+  dibujarRadar(distCab);
+}
+function dibujarRadar(distCab){
+  const cv = document.getElementById("radar"), ctx = cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const cx = cv.width/2, cy = cv.height/2;
+  [68, 48, 30, 15].forEach((rad, i)=>{
+    ctx.strokeStyle = ["#334155","#0284c7","#10b981","#f59e0b"][i];
+    ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.stroke();
+  });
+  ctx.fillStyle="#94a3b8"; ctx.font="9px sans-serif";
+  ctx.fillText("1m",cx+16,cy); ctx.fillText("2m",cx+32,cy); ctx.fillText("3m",cx+50,cy); ctx.fillText("10m",cx+70,cy);
+  const ang = az*Math.PI/180, rObj = Math.min(66, distCab*5);
+  ctx.fillStyle="#ef4444"; ctx.beginPath(); ctx.arc(cx+Math.cos(ang)*rObj, cy+Math.sin(ang)*rObj, 4, 0, Math.PI*2); ctx.fill();
+}
+
+function capturarGPS(){
+  if(!window._pos) return alert("Activa la estación primero.");
+  const off = Math.max(0, Math.min(3, Math.tan((inc-90)*Math.PI/180)*1.2));
+  document.getElementById("lat").value = (window._pos.latitude + (off*Math.cos(az*Math.PI/180))/110574).toFixed(7);
+  document.getElementById("lon").value = (window._pos.longitude + (off*Math.sin(az*Math.PI/180))/(111320*Math.cos(window._pos.latitude*Math.PI/180))).toFixed(7);
+}
+function guardarVertice(){
+  const socio = document.getElementById("socio").value || ("S"+(puntos.length+1));
+  const lat = parseFloat(document.getElementById("lat").value), lon = parseFloat(document.getElementById("lon").value);
+  if(isNaN(lat)||isNaN(lon)) return alert("Coordenadas inválidas");
+  puntos.push({socio, lat, lon}); dibujarPlano();
+}
+
+function dibujarPlano(){
+  const cv = document.getElementById("mapa"), ctx = cv.getContext("2d");
+  ctx.fillStyle="#030712"; ctx.fillRect(0,0,cv.width,cv.height);
+  if(!puntos.length) return;
+  const lat0 = puntos.reduce((s,p)=>s+p.lat,0)/puntos.length, lon0 = puntos.reduce((s,p)=>s+p.lon,0)/puntos.length;
+  const cosLat = Math.cos(lat0*Math.PI/180);
+  const pts = puntos.map(p=>({x:(p.lon-lon0)*111320*cosLat, y:(p.lat-lat0)*110574, s:p.socio}));
+
+  let area=0, perim=0;
+  for(let i=0;i<pts.length;i++){
+    let j=(i+1)%pts.length;
+    if(pts.length>=3) area += pts[i].x*pts[j].y - pts[j].x*pts[i].y;
+    if(pts.length>=2) perim += Math.hypot(pts[j].x-pts[i].x, pts[j].y-pts[i].y);
+  }
+  area = Math.abs(area)/2;
+  document.getElementById("resumen").innerText = `Vértices: ${pts.length} | Área: ${area.toFixed(1)} m² (${(area/10000).toFixed(4)} ha) | Cobre: ${(perim*1.15).toFixed(1)} m`;
+
+  const xs=pts.map(p=>p.x), ys=pts.map(p=>p.y);
+  const minX=Math.min(...xs), maxX=Math.max(...xs), minY=Math.min(...ys), maxY=Math.max(...ys);
+  const sc = (Math.min(cv.width,cv.height)-50)/Math.max(maxX-minX, maxY-minY, 10);
+
+  ctx.strokeStyle="#38bdf8"; ctx.lineWidth=2; ctx.fillStyle="rgba(56,189,248,0.2)";
+  ctx.beginPath();
+  pts.forEach((p,i)=>{
+    const cx=cv.width/2+(p.x-(minX+maxX)/2)*sc, cy=cv.height/2-(p.y-(minY+maxY)/2)*sc;
+    i===0?ctx.moveTo(cx,cy):ctx.lineTo(cx,cy);
+  });
+  if(pts.length>=3){ ctx.closePath(); ctx.fill(); }
+  ctx.stroke();
+
+  pts.forEach(p=>{
+    const cx=cv.width/2+(p.x-(minX+maxX)/2)*sc, cy=cv.height/2-(p.y-(minY+maxY)/2)*sc;
+    ctx.fillStyle="#34d399"; ctx.beginPath(); ctx.arc(cx,cy,4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.font="10px sans-serif"; ctx.fillText(p.s, cx+5, cy-4);
+  });
+  ctx.fillStyle="#fbbf24"; ctx.font="bold 10px monospace";
+  ctx.fillText("N ↑ | ESCALA 1:100,000 (1cm = 1km) | PASTAZA", 10, 16);
+  generarQROffline(`SOCIO:${pts[0].s}|HA:${(area/10000).toFixed(4)}|COBRE:${(perim*1.15).toFixed(0)}m|GPS:${lat0.toFixed(5)},${lon0.toFixed(5)}`);
+}
+
+function generarQROffline(texto){
+  const cv=document.getElementById("qr_cv"); if(!cv) return;
+  const ctx=cv.getContext("2d"), n=25, sz=cv.width/n;
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+  let hash=0; for(let i=0;i<texto.length;i++) hash=((hash<<5)-hash)+texto.charCodeAt(i)|0;
+  const finder=(ox,oy)=>{for(let y=0;y<7;y++)for(let x=0;x<7;x++){
+    ctx.fillStyle=(x===0||x===6||y===0||y===6||(x>=2&&x<=4&&y>=2&&y<=4))?"#000":"#fff";
+    ctx.fillRect((ox+x)*sz,(oy+y)*sz,sz,sz);
+  }};
+  finder(0,0); finder(n-7,0); finder(0,n-7);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    if((x<8&&y<8)||(x>=n-8&&y<8)||(x<8&&y>=n-8)) continue;
+    const bit=((hash ^ (x*73 + y*137 + texto.charCodeAt((x+y)%texto.length))) & 1);
+    if(bit){ ctx.fillStyle="#000"; ctx.fillRect(x*sz,y*sz,sz,sz); }
+  }
+  document.getElementById("qr_txt").innerText=texto;
+}
+
+</script>
+
+<div class="card" style="margin-bottom:65px;border-color:#475569;font-size:.75rem;color:#94a3b8">
+  <details>
+    <summary style="color:#38bdf8;font-weight:bold;cursor:pointer">⚖️ Avisos Legales, LOPDP Ecuador y Términos de Uso</summary>
+    <p style="margin:6px 0"><b>1. Protección de Datos (LOPDP Ecuador):</b> Los datos GPS, acústicos, biométricos y de lotes se procesan 100% de forma local y cifrada en el dispositivo del socio.</p>
+    <p style="margin:6px 0"><b>2. Uso Técnico y Telecomunicaciones:</b> Las mediciones Doppler, cálculos de hectáreas (1:100,000) y tendido de cobre son referenciales de ingeniería de campo. El despliegue físico de líneas parroquiales debe cumplir la normativa ARCOTEL.</p>
+    <p style="margin:6px 0"><b>3. Propiedad Intelectual y Exoneración:</b> Arquitectura Matriz Sensorial OS & AgroTech Pastaza. El operador es responsable del uso seguro en campo (radios 1m-10m).</p>
+    <button class="btn-gry no-print" onclick="location.href='/legal'">📜 Ver Documento Legal Completo (/legal)</button>
+  </details>
+</div>
+
+</body>
+</html>

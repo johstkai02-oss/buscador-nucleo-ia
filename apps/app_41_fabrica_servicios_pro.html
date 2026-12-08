@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Fábrica de Servicios</title>
+<style>
+  body { background:#080c14; color:#e2e8f0; font-family:system-ui,sans-serif; margin:0; padding:14px; padding-top:48px; }
+  .card { background:#131c2e; border-radius:12px; padding:12px; margin-bottom:10px; border:1px solid #263552; }
+  .row { display:flex; justify-content:space-between; margin:5px 0; font-size:0.85rem; }
+  input, select { background:#090f1d; color:#fff; border:1px solid #334155; padding:9px; border-radius:6px; width:100%; box-sizing:border-box; margin-top:5px; }
+  button { background:#0284c7; color:#fff; border:none; padding:11px; border-radius:8px; width:100%; font-weight:bold; margin-top:8px; }
+  .tabs { display:flex; gap:5px; margin-bottom:10px; }
+  .tab { flex:1; background:#1e293b; padding:9px; text-align:center; border-radius:8px; font-size:0.8rem; font-weight:bold; }
+  .tab.active { background:#059669; }
+  .log { background:#020617; padding:9px; border-radius:8px; font-family:monospace; font-size:0.74rem; height:110px; overflow-y:auto; color:#94a3b8; }
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <h2>🏭 Fábrica de Servicios & Contratos</h2>
+  <div class="tabs">
+    <div class="tab active" onclick="verTab('fact',this)">🧾 Facturas</div>
+    <div class="tab" onclick="verTab('roles',this)">👥 Roles</div>
+    <div class="tab" onclick="verTab('pack',this)">📦 Paquetes HTML</div>
+  </div>
+  <div id="sec-fact" class="card">
+    <strong>Emitir Documento:</strong>
+    <select id="tipoDoc"><option>Factura Comercial</option><option>Recibo Diario</option><option>Contrato Colaborador</option></select>
+    <input id="cliente" placeholder="Nombre del Comercio">
+    <input id="monto" type="number" value="30">
+    <button onclick="emitirDoc()">✅ Generar Documento</button>
+  </div>
+  <div id="sec-roles" class="card" style="display:none">
+    <strong>Reparto de Ingresos:</strong>
+    <div class="row"><span>👑 Admin:</span><strong>50%</strong></div>
+    <div class="row"><span>🤝 Colaborador:</span><strong>25%</strong></div>
+    <div class="row"><span>✍️ Autor:</span><strong>15%</strong></div>
+    <div class="row"><span>📢 Editor:</span><strong>10%</strong></div>
+    <button style="background:#059669" onclick="liquidar()">💰 Calcular Liquidación</button>
+  </div>
+  <div id="sec-pack" class="card" style="display:none">
+    <strong>Descargar App en 1 Solo Archivo (.html):</strong>
+    <select id="progSel">
+<option value='SUBIR_A_GITHUB'>SUBIR_A_GITHUB.html</option>
+<option value='agropay'>agropay.html</option>
+<option value='agropay_admin_pro'>agropay_admin_pro.html</option>
+<option value='agropay_pastaza_repo'>agropay_pastaza_repo.html</option>
+<option value='alcance-vhf-uhf'>alcance-vhf-uhf.html</option>
+<option value='analizador-rf-pro'>analizador-rf-pro.html</option>
+<option value='app_venta'>app_venta.html</option>
+<option value='beat-hub'>beat-hub.html</option>
+<option value='beat-monitor'>beat-monitor.html</option>
+<option value='beat-mp3'>beat-mp3.html</option>
+<option value='beat-reels'>beat-reels.html</option>
+<option value='beat-synth'>beat-synth.html</option>
+<option value='beat_plasma'>beat_plasma.html</option>
+<option value='calibrador-lnb'>calibrador-lnb.html</option>
+<option value='comparador-hardware-depin'>comparador-hardware-depin.html</option>
+<option value='depin-wingbits-adsb'>depin-wingbits-adsb.html</option>
+<option value='detector-interferencias'>detector-interferencias.html</option>
+<option value='estudio_vocal'>estudio_vocal.html</option>
+<option value='fabrica_servicios_pro'>fabrica_servicios_pro.html</option>
+<option value='fintech_offline'>fintech_offline.html</option>
+<option value='fintech_rural_offline'>fintech_rural_offline.html</option>
+<option value='geopolitica_estructural'>geopolitica_estructural.html</option>
+<option value='gestor-hosts-adsb'>gestor-hosts-adsb.html</option>
+<option value='github_tienda'>github_tienda.html</option>
+<option value='juego8d_aislado'>juego8d_aislado.html</option>
+<option value='kiosco-pastaza'>kiosco-pastaza.html</option>
+<option value='lux-detector'>lux-detector.html</option>
+<option value='medidor_ruido'>medidor_ruido.html</option>
+<option value='monitor-lorawan-iot'>monitor-lorawan-iot.html</option>
+<option value='motor_check'>motor_check.html</option>
+<option value='nucleo_ia_tech'>nucleo_ia_tech.html</option>
+<option value='orientador-antenas'>orientador-antenas.html</option>
+<option value='panel'>panel.html</option>
+<option value='radar-adsb-1090'>radar-adsb-1090.html</option>
+<option value='respaldo_ordenado'>respaldo_ordenado.html</option>
+<option value='super_admin_maestro'>super_admin_maestro.html</option>
+<option value='teleimagen'>teleimagen.html</option>
+<option value='teletransmisor'>teletransmisor.html</option>
+<option value='televideo'>televideo.html</option>
+<option value='telomisor-multi'>telomisor-multi.html</option>
+<option value='viaje-warp'>viaje-warp.html</option>
+<option value='visor_barona'>visor_barona.html</option>
+<option value='vivero_amazonico'>vivero_amazonico.html</option>
+    </select>
+    <button onclick="descargarApp()">⬇️ Descargar App Lista para Enviar</button>
+  </div>
+  <div class="card"><strong>Registro:</strong><div class="log" id="reg">Listo.<br></div></div>
+<script>
+let docs = JSON.parse(localStorage.getItem("f_docs") || "[]");
+function verTab(id, el) {
+  ["fact","roles","pack"].forEach(s => document.getElementById("sec-"+s).style.display = (s===id?"block":"none"));
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+}
+function log(m) {
+  const r = document.getElementById("reg");
+  r.innerHTML = "[" + new Date().toLocaleTimeString() + "] " + m + "<br>" + r.innerHTML;
+}
+function emitirDoc() {
+  const c = document.getElementById("cliente").value || "Cliente", v = parseFloat(document.getElementById("monto").value || 0);
+  docs.unshift({c,v}); localStorage.setItem("f_docs", JSON.stringify(docs));
+  log("🧾 " + document.getElementById("tipoDoc").value + " | " + c + " | $" + v);
+}
+function liquidar() {
+  const t = docs.reduce((s,d) => s + d.v, 0);
+  log("💰 Total: $" + t + " | Admin:$" + (t*0.5) + " | Colab:$" + (t*0.25));
+}
+function descargarApp() {
+  const p = document.getElementById("progSel").value, a = document.createElement("a");
+  a.href = "/app/apps_autocontenidas/" + p + ".html"; a.download = p + ".html"; a.click();
+  log("⬇️ Descargando " + p + ".html (listo para WhatsApp/AirDrop).");
+}
+</script></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>MotorCheck Pro - Diagnóstico Mecánico</title><style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+body{background:#090d16;color:#f8fafc;display:flex;justify-content:center;padding:12px}
+.box{width:100%;max-width:440px;background:#111827;border:2px solid #f59e0b;border-radius:14px;padding:14px}
+h1{font-size:14px;color:#fbbf24;text-align:center;margin-bottom:8px}
+canvas{width:100%;height:145px;background:#030712;border:1px solid #d97706;border-radius:8px;margin-bottom:8px}
+.diag{text-align:center;font-size:16px;font-weight:bold;color:#fbbf24;background:#030712;padding:10px;border-radius:8px;margin-bottom:8px;border:1px solid #78350f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+button{background:#b45309;color:#fff;border:none;border-radius:6px;padding:10px;font-size:11px;font-weight:bold}
+.b-mic{background:#dc2626}.b-rec{background:#0284c7}.b-sav{background:#059669}.b-exp{background:#475569}
+label{font-size:11px;color:#94a3b8;display:block;margin-bottom:2px}
+input[type=range]{width:100%;height:26px;margin-bottom:8px}
+input[type=text]{width:100%;background:#030712;color:#fbbf24;border:1px solid #374151;padding:8px;border-radius:6px;margin-bottom:6px;font-size:12px}
+.log{max-height:95px;overflow-y:auto;font-size:11px;color:#cbd5e1;margin-top:8px;border-top:1px solid #1f2937;padding-top:6px}
+</style></head><body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script><div class="box">
+<h1>MOTORCHECK PRO | ESTETOSCOPIO MECÁNICO</h1>
+<div class="diag" id="diagBox">ESTADO: EN ESPERA DE MOTOR</div>
+<canvas id="cv" width="400" height="145"></canvas>
+<div class="grid">
+<button class="b-mic" id="bMic">🎙 ESCUCHAR MOTOR</button>
+<button class="b-rec" id="bRec">● GRABAR FALLO</button>
+</div>
+<label id="lblAmp">AMPLIFICACIÓN ESTETOSCOPIO: 2.0x</label>
+<input type="range" id="rGain" min="1" max="10" step="0.5" value="2">
+<div id="player"></div>
+<input type="text" id="txtNota" placeholder="Ej. Compresor aire, rodamiento, bomba...">
+<div class="grid">
+<button class="b-sav" id="bSav">GUARDAR REPORTE</button>
+<button class="b-exp" id="bExp">EXPORTAR .TXT</button>
+</div>
+<div class="log" id="logBox"></div></div>
+<script>
+var ctx=new(window.AudioContext||window.webkitAudioContext)(),micOn=false,stream=null,rec=null,chunks=[],amp=2,estado="NORMAL";
+var an=ctx.createAnalyser();an.fftSize=512;var dest=ctx.createMediaStreamDestination();var gainNode=ctx.createGain();gainNode.gain.value=2;
+document.getElementById("rGain").oninput=function(){amp=parseFloat(this.value);gainNode.gain.value=amp;document.getElementById("lblAmp").textContent="AMPLIFICACIÓN ESTETOSCOPIO: "+amp.toFixed(1)+"x";};
+document.getElementById("bMic").onclick=async function(){
+if(ctx.state==="suspended")ctx.resume();
+if(micOn){stream.getTracks().forEach(t=>t.stop());micOn=false;this.textContent="🎙 ESCUCHAR MOTOR";document.getElementById("diagBox").textContent="ESTADO: DETENIDO";return;}
+stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false}});
+var src=ctx.createMediaStreamSource(stream);src.connect(gainNode);gainNode.connect(an);gainNode.connect(dest);
+micOn=true;this.textContent="⏹ PARAR ESCUCHA";};
+document.getElementById("bRec").onclick=function(){
+if(!micOn)return alert("Primero pulsa ESCUCHAR MOTOR");
+if(rec&&rec.state==="recording"){rec.stop();this.textContent="● GRABAR FALLO";return;}
+chunks=[];var m=MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":"audio/webm";
+rec=new MediaRecorder(dest.stream,{mimeType:m});rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
+rec.onstop=()=>{document.getElementById("player").innerHTML='<audio controls playsinline src="'+URL.createObjectURL(new Blob(chunks,{type:m}))+'" style="width:100%;margin-bottom:8px"></audio>';};
+rec.start();this.textContent="■ DETENER GRAB.";};
+function render(){var a=JSON.parse(localStorage.getItem("motorcheck_pro")||"[]");document.getElementById("logBox").innerHTML=a.map(x=>"<div style='margin-bottom:3px'>• "+x+"</div>").join("");}
+render();
+document.getElementById("bSav").onclick=function(){
+var n=document.getElementById("txtNota").value.trim()||"Inspección mecánica";
+var a=JSON.parse(localStorage.getItem("motorcheck_pro")||"[]");
+a.unshift("["+new Date().toLocaleTimeString()+" | "+estado+" | "+amp+"x] "+n);
+localStorage.setItem("motorcheck_pro",JSON.stringify(a.slice(0,50)));document.getElementById("txtNota").value="";render();};
+document.getElementById("bExp").onclick=function(){
+var a=JSON.parse(localStorage.getItem("motorcheck_pro")||"[]"),l=document.createElement("a");
+l.href=URL.createObjectURL(new Blob([a.join("\n")||"Sin reportes"],{type:"text/plain"}));l.download="diagnostico_motorcheck.txt";l.click();};
+var cv=document.getElementById("cv"),c2=cv.getContext("2d");
+(function loop(){requestAnimationFrame(loop);c2.fillStyle="rgba(3,7,18,0.35)";c2.fillRect(0,0,400,145);
+if(micOn){var fd=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(fd);var b=0,m=0,ag=0;
+for(var i=0;i<64;i++){if(i<12)b+=fd[i];else if(i<35)m+=fd[i];else ag+=fd[i];var h=(fd[i]/255)*130;c2.fillStyle=i<12?"#ef4444":(i<35?"#f59e0b":"#38bdf8");c2.fillRect(i*6.2,145-h,4.5,h);}
+estado=b>m*1.2?"GOLPETEO / BAJA FREC.":(ag>m?"ROZAMIENTO / ALTA FREC.":"FUNCIONAMIENTO ESTABLE");
+document.getElementById("diagBox").textContent=estado;}})();
+</script></body></html>

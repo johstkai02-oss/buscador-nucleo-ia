@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Ecosistema Cotidiano 360</title><style>
+*{box-sizing:border-box}body{margin:0;background:#070b14;color:#f8fafc;font-family:system-ui,sans-serif;padding-bottom:68px}
+header{background:#0f172a;padding:10px 12px;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.pill{background:#064e3b;color:#34d399;padding:3px 9px;border-radius:99px;font-size:.75rem;font-weight:700}
+.sec{display:none;padding:12px}.sec.act{display:block}
+.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
+h2{margin:0 0 8px;font-size:.95rem;color:#38bdf8}
+input,select,button{width:100%;padding:9px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:.85rem;margin-bottom:7px}
+button{font-weight:700;border:none;cursor:pointer}.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.b-grn{background:#059669}.b-blu{background:#0284c7}.b-amb{background:#d97706}.b-red{background:#dc2626}.b-pur{background:#7c3aed}
+.p-item{display:flex;gap:10px;background:#0f172a;padding:9px;border-radius:10px;border:1px solid #1e293b;margin-bottom:8px;align-items:center}
+.p-img{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#1e293b;flex-shrink:0}
+.btns4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.btns4 button{padding:6px 2px;font-size:.72rem;margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f172a;border-top:1px solid #1e293b;display:grid;grid-template-columns:repeat(4,1fr);height:58px;z-index:30}
+nav button{background:none;margin:0;padding:4px;color:#94a3b8;font-size:.68rem;border-radius:0}nav button.act{color:#38bdf8;border-top:2px solid #38bdf8}
+</style></head><body>
+<header><strong>🌐 Ecosistema 360</strong><span id="h_fondo" class="pill">Fondo 2%: $0.00</span></header>
+<section id="s1" class="sec act"><div class="card"><h2>🏪 Alta de Producto + Foto</h2>
+<input id="p_nom" placeholder="Nombre del producto o servicio">
+<div class="g2"><input id="p_cos" type="number" step="any" placeholder="Costo ($)"><input id="p_pre" type="number" step="any" placeholder="Precio Venta ($)"></div>
+<div class="g2"><input id="p_bod" type="number" placeholder="Stock Bodega"><input id="p_tie" type="number" placeholder="Stock Tienda"></div>
+<input type="file" accept="image/*" onchange="leerFoto(this)">
+<button class="b-grn" onclick="guardarProd()">➕ Guardar en Bodega / Tienda</button></div>
+<div class="card"><h2>📦 Inventario Activo <a href="/catalogo" style="float:right;background:#059669;color:#fff;padding:4px 9px;border-radius:6px;text-decoration:none;font-size:.75rem">🛍️ Ver Catálogo Público</a></h2><div id="lista_prods"></div></div></section>
+
+<section id="s2" class="sec"><div class="card"><h2>💼 Paquetes Comerciales (Gana Dinero Hoy)</h2>
+<p style="font-size:.8rem;color:#cbd5e1">• <b>Plan Emprendedor ($15/mes o $80 único):</b> Tienda + Bodega + Fotos + WhatsApp.<br>• <b>Kit Finca / Acopio ($180 único):</b> Trazabilidad QR + AgroPay Offline.<br>• <b>Kit Cooperativa ($320 único):</b> Multiusuario + Red Malla LoRa.<br>• <b>Piloto GAD / Parroquia ($2,450):</b> 5 Estaciones Solares + Alerta Ríos.</p>
+<a href="/socio" style="display:block;text-align:center;background:#0284c7;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:700">👤 Registrar Nuevo Socio / Cliente Verificado</a></div>
+<div class="card"><h2>✅ Socios Activos Verificados en Red</h2><div id="lista_socios"></div></div></section>
+
+<section id="s3" class="sec"><div class="card"><h2>🗺️ Mapa Real Nativo de Cobertura</h2>
+<canvas id="mapa_cv" width="340" height="220" style="width:100%;background:#020617;border-radius:10px;border:1px solid #334155"></canvas>
+<div id="lista_pts" style="margin-top:8px;font-size:.78rem"></div>
+<a href="/mapa" style="display:block;text-align:center;background:#059669;color:#fff;padding:9px;border-radius:8px;text-decoration:none;font-weight:700;margin-top:8px">📐 Abrir Medidor GPS de Hectáreas</a></div></section>
+
+<section id="s4" class="sec"><div class="card"><h2>🛡️ Bio-Ciberseguridad & Mediación SHA-256</h2>
+<p style="font-size:.78rem;color:#94a3b8">Cada venta, surtido, anulación o acuerdo entre socio y cliente queda sellado con firma criptográfica local inmutable.</p>
+<div id="lista_med"></div></div></section>
+
+<nav><button class="act" onclick="verTab('s1',this)">🏪<br>Tienda</button><button onclick="verTab('s2',this)">🤝<br>Socios/Planes</button><button onclick="verTab('s3',this)">🗺️<br>Mapa Real</button><button onclick="verTab('s4',this)">🛡️<br>Mediación</button></nav>
+<script>
+let FOTO_TMP="";
+function verTab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('act'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('act'));document.getElementById(id).classList.add('act');b.classList.add('act');}
+function leerFoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=90;c.height=90;c.getContext('2d').drawImage(img,0,0,90,90);FOTO_TMP=c.toDataURL('image/jpeg',0.6);};img.src=e.target.result;};r.readAsDataURL(f);}
+async function api360(d){const r=await fetch('/api/accion_360',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();alert(j.msg);function waRecibo(tx,det,sha,fec){const txt=`*COMPROBANTE OFICIAL ECOSISTEMA 360*\nRef: ${tx}\nDetalle: ${det}\nFecha: ${fec}\nSello SHA-256: ${sha}\n_Verificado Offline - Ecuador_`;window.open("https://wa.me"+encodeURIComponent(txt));}
+cargar360();}
+function guardarProd(){const nombre=document.getElementById('p_nom').value.trim(),precio=document.getElementById('p_pre').value;if(!nombre||!precio)return alert('Completa nombre y precio');api360({accion:'nuevo_prod',nombre,costo:document.getElementById('p_cos').value||0,precio,bodega:document.getElementById('p_bod').value||0,tienda:document.getElementById('p_tie').value||0,foto:FOTO_TMP});FOTO_TMP='';}
+async function cargar360(){const r=await fetch('/api/estado_360');const d=await r.json();document.getElementById('h_fondo').innerText='Fondo 2%: $'+d.fondo.toFixed(2);
+document.getElementById('lista_prods').innerHTML=d.productos.map(p=>`<div class="p-item">${p.foto_b64?`<img src="${p.foto_b64}" class="p-img">`:'<div class="p-img"></div>'}<div style="flex:1"><strong>${p.nombre}</strong> — <span style="color:#34d399">$${p.precio}</span><br><small style="color:#94a3b8">Bodega: ${p.stock_bodega} | Tienda: ${p.stock_tienda} | Vend: ${p.vendidos}</small><div class="btns4"><button class="b-blu" onclick="api360({accion:'mov_stock',id:${p.id},tipo:'abastecer',cant:5})">+5 Bod</button><button class="b-amb" onclick="api360({accion:'mov_stock',id:${p.id},tipo:'surtir',cant:2})">Surtir 2</button><button class="b-grn" onclick="api360({accion:'mov_stock',id:${p.id},tipo:'vender',cant:1})">Vender</button><button class="b-red" onclick="api360({accion:'mov_stock',id:${p.id},tipo:'anular',cant:1})">Anular</button></div></div></div>`).join('')||'<small>Sin productos aún</small>';
+document.getElementById('lista_socios').innerHTML=d.socios.map(s=>`<div style="padding:6px;border-bottom:1px solid #1e293b;font-size:.8rem"><b>${s.nombre||s.id_usuario||'Socio'}</b> • <span style="color:#38bdf8">${s.sector||s.rol||'Activo'}</span></div>`).join('')||'<small>Sin socios registrados</small>';
+document.getElementById('lista_med').innerHTML=d.mediaciones.map(m=>`<div style="padding:6px;border-bottom:1px solid #1e293b;font-size:.75rem"><b>[${m.tipo_evento}]</b> ${m.detalle}<br><span style="color:#34d399">SHA-256: ${m.hash_sha256}</span> • ${m.fecha}<br><button class="b-grn" style="margin-top:5px;padding:6px" onclick="waRecibo('${m.tx_ref}','${m.detalle}','${m.hash_sha256}','${m.fecha}')">📲 Compartir Recibo Oficial por WhatsApp</button></div>`).join('')||'<small>Sin registros en bóveda</small>';
+const cv=document.getElementById('mapa_cv'),ctx=cv.getContext('2d');ctx.clearRect(0,0,340,220);ctx.strokeStyle='#1e293b';for(let i=0;i<340;i+=34){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,220);ctx.stroke();}for(let j=0;j<220;j+=22){ctx.beginPath();ctx.moveTo(0,j);ctx.lineTo(340,j);ctx.stroke();}
+d.pts.forEach((p,i)=>{const x=40+(i*47)%260,y=35+(i*39)%150;ctx.fillStyle='#10b981';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px sans-serif';ctx.fillText(p.nombre||('Nodo '+(i+1)),x+8,y+3);});}
+function waRecibo(tx,det,sha,fec){const txt=`*COMPROBANTE OFICIAL ECOSISTEMA 360*\nRef: ${tx}\nDetalle: ${det}\nFecha: ${fec}\nSello SHA-256: ${sha}\n_Verificado Offline - Ecuador_`;window.open("https://wa.me"+encodeURIComponent(txt));}
+cargar360();
+</script></body></html>

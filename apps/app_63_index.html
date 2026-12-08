@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>MATRIX OS</title>
+<style>
+body{margin:0;background:#000;color:#00ff41;font-family:monospace;overflow:hidden}
+canvas{position:fixed;top:0;left:0;z-index:1;opacity:.3}
+.ui{position:relative;z-index:2;padding:12px;display:flex;flex-direction:column;height:82vh;box-sizing:border-box}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #00ff41;padding-bottom:8px;margin-bottom:8px}
+a.back{color:#00ff41;text-decoration:none;border:1px solid #00ff41;padding:4px 8px;font-size:12px}
+.bar{display:flex;border:1px solid #00ff41;padding:6px;background:#001a00;margin-bottom:8px}
+input{flex:1;background:transparent;border:none;color:#ffffff;font-family:monospace;font-size:16px;outline:none}
+button{background:#00ff41;color:#000;border:none;font-weight:bold;padding:6px 12px;margin-left:4px;border-radius:4px}
+.quick{display:flex;gap:6px;margin-bottom:8px}
+.quick button{flex:1;background:#003300;color:#00ff41;border:1px solid #00ff41;font-size:12px;padding:8px 4px}
+#logs{flex:1;overflow-y:auto;font-size:13px;background:rgba(0,10,0,0.7);padding:8px;border:1px solid #004d00}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui">
+  <div class="top">
+    <a href="/app/fabrica_servicios_es/robotica/panel_robot.html" class="back">⬅ Portal 85</a>
+    <span id="clk">00:00:00</span>
+  </div>
+  <div class="bar">
+    <input id="in" type="search" autocomplete="off" placeholder="Escribe aqui...">
+    <button onclick="run()">OK</button>
+  </div>
+  <div class="quick">
+    <button onclick="exec('sistema')">SISTEMA</button>
+    <button onclick="exec('clave')">CLAVE</button>
+    <button onclick="exec('limpiar')">LIMPIAR</button>
+  </div>
+  <div class="quick"><button onclick="location.href=x27/app/nucleo_ia_tech/gym_vision/index.htmlx27">GYM</button><button onclick="location.href=x27/app/nucleo_ia_tech/crono_aire/index.htmlx27">CRONO</button><button onclick="location.href=x27/app/nucleo_ia_tech/radar_intruso/index.htmlx27">RADAR</button><button onclick="location.href=x27/app/nucleo_ia_tech/nexo_vision/index.htmlx27">NEXO</button></div><div class="quick"><button onclick="location.href=x27/app/nucleo_ia_tech/brujula_hud/index.htmlx27">HUD</button><button onclick="location.href=x27/app/nucleo_ia_tech/sonar_audio/index.htmlx27">SONAR</button><button onclick="location.href=x27/centinela/index.htmlx27">CENTINELA</button></div><div id="logs">> MATRIX_OS v2 listo.<br>> Escribe arriba o toca un boton.<br></div>
+</div>

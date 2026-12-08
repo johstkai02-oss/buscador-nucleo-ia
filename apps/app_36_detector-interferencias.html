@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detector de Interferencias Wi-Fi y Radio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: monospace; user-select: none; }
+    body { background: #07090f; color: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 12px; }
+    .app { background: #111625; border: 2px solid #a855f7; border-radius: 16px; padding: 16px; width: 100%; max-width: 400px; }
+    .top { display: flex; justify-content: space-between; font-size: 12px; color: #c084fc; font-weight: bold; margin-bottom: 10px; }
+    .pantalla { background: #030508; border: 1px solid #1e293b; border-radius: 8px; height: 150px; margin-bottom: 10px; position: relative; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .estado-alerta { position: absolute; top: 6px; left: 8px; font-size: 10px; padding: 3px 7px; border-radius: 4px; background: #1e293b; color: #4ade80; font-weight: bold; }
+    .peligro { background: #7f1d1d !important; color: #fca5a5 !important; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; }
+    .box { background: #0f172a; padding: 8px 4px; border-radius: 8px; border: 1px solid #1e293b; font-size: 10px; }
+    .box b { font-size: 13px; color: #fff; display: block; margin-top: 2px; }
+    button { width: 100%; padding: 11px; border-radius: 8px; border: none; font-weight: bold; font-size: 11px; margin-bottom: 8px; color: #fff; cursor: pointer; }
+    .b-wifi { background: #7e22ce; } .b-off { background: #334155; }
+    .b-mic { background: #0284c7; } .b-sav { background: #16a34a; }
+    .logs { background: #030508; border: 1px dashed #334155; padding: 8px; border-radius: 8px; max-height: 75px; overflow-y: auto; font-size: 10px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <div class="app">
+    <div class="top"><span>📶 DETECTOR INTERFERENCIAS</span><span id="redTipo">WI-FI REAL</span></div>
+    <div class="pantalla">
+      <div class="estado-alerta" id="badgeEstado">EN ESPERA</div>
+      <canvas id="cvInt"></canvas>
+    </div>
+    <div class="grid">
+      <div class="box">LATENCIA<b id="vPing">-- ms</b></div>
+      <div class="box">INESTABILIDAD<b id="vJitter">-- ms</b></div>
+      <div class="box">CANAL SUG.<b id="vCanal">CH 1 / 6</b></div>
+    </div>
+    <button class="b-wifi" id="btnScan" onclick="toggleWifi()">📡 INICIAR TEST REAL DE WI-FI</button>
+    <button class="b-mic" id="btnMic" onclick="activarMic()">🎙️ DETECTAR RUIDO ELÉCTRICO / RF (MIC)</button>
+    <button class="b-sav" onclick="guardarDiag()">💾 GUARDAR DIAGNÓSTICO DE ZONA</button>
+    <div class="logs" id="logsInt"></div>
+  </div>
+  <script>
+    const KEY_INT = 'detector_interf_v1';
+    let activo = false, timer = null, historialPing = [], ultimoPing = 0, jitter = 0;
+    let diagLogs = JSON.parse(localStorage.getItem(KEY_INT)) || [];
+    let micActivo = false, analyser = null, dataArray = null;
+
+    async function medirPulso() {
+      const t0 = performance.now();
+      try {
+        await fetch('https://google.com?' + Date.now(), { mode: 'no-cors', cache: 'no-store' });
+        const ms = Math.round(performance.now() - t0);
+        jitter = ultimoPing ? Math.abs(ms - ultimoPing) : 0;
+        ultimoPing = ms;
+        historialPing.push(ms);
+        if (historialPing.length > 40) historialPing.shift();
+        evaluarCalidad(ms, jitter);
+      } catch (e) {
+        historialPing.push(300);
+        evaluarCalidad(999, 150);
+      }
+    }
+    function evaluarCalidad(ms, jit) {
+      const badge = document.getElementById('badgeEstado');
+      document.getElementById('vPing').innerText = ms >= 999 ? 'CORTE' : ms + ' ms';
+      document.getElementById('vJitter').innerText = jit + ' ms';
+      if (ms >= 999 || jit > 45 || ms > 160) {
+        badge.innerText = '⚠️ INTERFERENCIA ALTA / SATURACIÓN';
+        badge.className = 'estado-alerta peligro';
+        document.getElementById('vCanal').innerText = 'USAR 5 GHz';
+      } else if (jit > 18 || ms > 85) {
+        badge.innerText = '⚡ RUIDO MODERADO EN BANDA';
+        badge.className = 'estado-alerta';
+        document.getElementById('vCanal').innerText = 'CH 11 (2.4G)';
+      } else {
+        badge.innerText = '✅ SEÑAL LIMPIA Y ESTABLE';
+        badge.className = 'estado-alerta';
+        document.getElementById('vCanal').innerText = 'CH 1 / 6 OK';
+      }
+    }
+    async function activarMic() {
+      if (micActivo) return;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = ctx.createMediaStreamSource(stream);
+      analyser = ctx.createAnalyser(); analyser.fftSize = 64;
+      src.connect(analyser);
+      dataArray = new Uint8Array(analyser.frequencyBinCount);
+      micActivo = true;
+      document.getElementById('btnMic').innerText = '🎙️ MICRÓFONO RF ACTIVO';
+    }
+    function toggleWifi() {
+      activo = !activo;
+      const btn = document.getElementById('btnScan');
+      if (activo) {
+        btn.innerText = '⏹ DETENER ESCANEO WI-FI';
+        btn.className = 'b-off';
+        medirPulso();
+        timer = setInterval(medirPulso, 900);
+      } else {
+        clearInterval(timer);
+        btn.innerText = '📡 INICIAR TEST REAL DE WI-FI';
+        btn.className = 'b-wifi';
+      }
+    }
+    function guardarDiag() {
+      const est = document.getElementById('badgeEstado').innerText;
+      diagLogs.unshift(`${new Date().toLocaleTimeString()} | ${ultimoPing}ms (Jit:${jitter}ms) | ${est}`);
+      localStorage.setItem(KEY_INT, JSON.stringify(diagLogs));
+      renderLogs();
+    }
+    function renderLogs() { document.getElementById('logsInt').innerHTML = diagLogs.map(l => `<div>${l}</div>`).join('') || 'Sin diagnósticos...'; }
+    const cv = document.getElementById('cvInt'), c = cv.getContext('2d');
+    function dibujar() {
+      cv.width = cv.offsetWidth; cv.height = cv.offsetHeight;
+      c.fillStyle = '#030508'; c.fillRect(0, 0, cv.width, cv.height);
+      if (historialPing.length > 1) {
+        c.beginPath(); c.strokeStyle = jitter > 35 ? '#ef4444' : '#a855f7'; c.lineWidth = 2;
+        historialPing.forEach((p, i) => {
+          const x = (i / 39) * cv.width;
+          const y = cv.height - Math.min(cv.height - 25, (p / 250) * (cv.height - 30)) - 10;
+          i === 0 ? c.moveTo(x, y) : c.lineTo(x, y);
+        });
+        c.stroke();
+      }
+      if (micActivo && analyser) {
+        analyser.getByteFrequencyData(dataArray);
+        c.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        dataArray.forEach((v, i) => {
+          const w = cv.width / dataArray.length;
+          c.fillRect(i * w, cv.height - (v / 255) * 60, w - 2, (v / 255) * 60);
+        });
+      }
+      requestAnimationFrame(dibujar);
+    }
+    renderLogs(); dibujar();
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Lab ESP32 1-10</title>
+<style>
+  body { margin: 0; background: #07111a; color: #38bdf8; font-family: monospace; overflow: hidden; touch-action: none; }
+  #top { position: fixed; top: 10px; left: 10px; right: 95px; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; z-index: 10; }
+  button { background: #0f2942; border: 1px solid #38bdf8; color: #e0f2fe; padding: 5px 6px; border-radius: 6px; font-family: monospace; font-size: 10.5px; cursor: pointer; }
+  button.act { background: #10b981; border-color: #10b981; color: #030508; font-weight: bold; }
+  button.stop { background: #7f1d1d; border-color: #ef4444; color: #fecaca; font-weight: bold; }
+  #sBox { display: flex; align-items: center; gap: 4px; background: #0f2942; border: 1px solid #38bdf8; padding: 3px 6px; border-radius: 6px; font-size: 10.5px; }
+  input[type=range] { width: 75px; accent-color: #10b981; }
+  #guia { position: fixed; bottom: 10px; left: 10px; right: 10px; background: rgba(7,17,26,0.95); padding: 10px; border: 1px solid #10b981; border-radius: 8px; font-size: 11px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div id="top">
+  <button onclick="ver(1)" id="b1" class="act">1. Riego</button>
+  <button onclick="ver(2)" id="b2">2. Bio-Relé</button>
+  <button onclick="ver(3)" id="b3">3. Robótica</button>
+  <button onclick="ver(4)" id="b4">4. LoRa</button>
+  <button onclick="ver(5)" id="b5">5. Solar+OLED</button>
+  <button onclick="ver(6)" id="b6">6. Guayusa</button>
+  <button onclick="ver(7)" id="b7">7. Sangre Drago</button>
+  <button onclick="ver(8)" id="b8">8. Mutación</button>
+  <button onclick="ver(9)" id="b9">9. BeatPlasma</button>
+  <button onclick="ver(10)" id="b10">10. WiFi IoT</button><button onclick="ver(11)" id="b11">11. Radar Sonar</button>
+  <button onclick="sim()">⚡ Probar</button>
+  <button onclick="purgar()">🧼 Purgar</button>
+  <button onclick="releToggle()" id="bRele">🔌 Relé OFF</button>
+  <button onclick="paradaStop()" class="stop">🛑 STOP</button>
+  <div id="sBox">🦾 <input type="range" id="sAng" min="0" max="180" value="0" oninput="moverServo(this.value)"><span id="vAng">0°</span></div>
+  <button onclick="verLista()">🛒 Lista</button>
+  <button onclick="ino()">💾 .INO</button>
+</div>
+<div id="guia">Cargando plano...</div>
+<canvas id="c"></canvas>
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d'), guia = document.getElementById('guia');
+const P = 24; let w, h, act = 1, on = false, purg = false, rele = false, estop = false, ang = 0, t = 0, iv = null;
+
+const DATA = {
+  1: { nom: 'Riego_Agro_ESP32', mod: 'Suelo + Relé', pines: ['VCC','GND','D0'], txt: '<b>1. RIEGO INTELIGENTE:</b> Rojo 3V3->VCC, Gris GND->GND, Azul D4->D0. Lee humedad y activa bomba segura.', code: '#define SUELO 4\n#define RELE 5\nvoid setup(){Serial.begin(115200);pinMode(SUELO,INPUT);pinMode(RELE,OUTPUT);}\nvoid loop(){digitalWrite(RELE,digitalRead(SUELO));delay(1000);}' },
+  2: { nom: 'Bio_Rele_ADN_ESP32', mod: 'Relé Bio-Lab', pines: ['3V3','GND','IN1'], txt: '<b>2. BIOINFORMÁTICA + RELÉ:</b> Rojo 3V3->3V3, Gris GND->GND, Azul D4->IN1. Activa luz/agitador si GC > 55%.', code: '#define RELE 4\nvoid setup(){Serial.begin(115200);pinMode(RELE,OUTPUT);}\nvoid loop(){if(Serial.available())digitalWrite(RELE,Serial.read()==\'1\'?HIGH:LOW);}' },
+  3: { nom: 'Robotica_Servo_ESP32', mod: 'Servomotor', pines: ['5V*','GND','PWM'], txt: '<b>3. ROBÓTICA SERVO:</b> ¡SEGURIDAD! Usa fuente externa 5V para motor, une GND común y mueve el deslizador 0°-180°.', code: '#include <ESP32Servo.h>\nServo s;void setup(){s.attach(4);}\nvoid loop(){if(Serial.available())s.write(Serial.parseInt());}' },
+  4: { nom: 'Antena_LoRa_ESP32', mod: 'LoRa SX1278', pines: ['3.3V','GND','NSS'], txt: '<b>4. ANTENA LORA:</b> ¡NUNCA ENCIENDAS SIN ANTENA! Usa 3.3V estricto (5V quema el chip LoRa).', code: '#include <SPI.h>\n#include <LoRa.h>\nvoid setup(){Serial.begin(115200);LoRa.setPins(5,14,2);if(!LoRa.begin(915E6))while(1);}\nvoid loop(){LoRa.beginPacket();LoRa.print("BIO-LORA OK");LoRa.endPacket();delay(2000);}' },
+  5: { nom: 'Solar_OLED_ESP32', mod: 'Solar + OLED', pines: ['3.3V','GND','SDA'], txt: '<b>5. SOLAR + MONITOR OLED:</b> Panel 6V -> TP4056 -> Batería 18650 -> Regulador 3.3V. Pantalla OLED en D4 (SDA).', code: '#include <Wire.h>\n#include <Adafruit_SSD1306.h>\nvoid setup(){Serial.begin(115200);esp_sleep_enable_timer_wakeup(60*1000000ULL);}\nvoid loop(){Serial.println("Bateria OK - Modo Ahorro");esp_deep_sleep_start();}' },
+  6: { nom: 'Frio_Guayusa_ESP32', mod: 'Temp + Peltier', pines: ['3.3V','GND','DQ'], txt: '<b>6. CÁMARA FRÍA GUAYUSA (A-T):</b> Sensor DS18B20 en D4 (DQ) + Relé Peltier. Mantiene muestra Ilex guayusa fría (<15°C).', code: '#include <OneWire.h>\n#include <DallasTemperature.h>\n#define PIN_TEMP 4\n#define PIN_PELTIER 5\nOneWire ow(PIN_TEMP); DallasTemperature sens(&ow);\nvoid setup(){Serial.begin(115200);sens.begin();pinMode(PIN_PELTIER,OUTPUT);}\nvoid loop(){sens.requestTemperatures();float c=sens.getTempCByIndex(0);digitalWrite(PIN_PELTIER,c>15.0?HIGH:LOW);delay(2000);}' },
+  7: { nom: 'Dosificador_SangreDrago', mod: 'Bomba Gotas', pines: ['3.3V','GND','PUMP'], txt: '<b>7. DOSIFICADOR SANGRE DE DRAGO:</b> Dosis calibrada a 500ms (1 gota = 0.05ml). Usa Purgar (3s) con agua limpia al terminar.', code: '#define BOMBA_PIN 4\n#define MS_GOTA 500\n#define MS_PURGA 3000\nvoid setup(){Serial.begin(115200);pinMode(BOMBA_PIN,OUTPUT);}\nvoid activarBomba(int ms){digitalWrite(BOMBA_PIN,HIGH);delay(ms);digitalWrite(BOMBA_PIN,LOW);}\nvoid loop(){if(Serial.available()){char c=Serial.read();if(c==\'D\'){activarBomba(MS_GOTA);Serial.println("1 Gota (0.05ml) OK");}if(c==\'P\'){activarBomba(MS_PURGA);Serial.println("Purga manguera OK");}}}' },
+  8: { nom: 'Clasificador_Mutacion', mod: 'Servo + Buzzer', pines: ['5V*','GND','SORT'], txt: '<b>8. CLASIFICADOR DE MUTACIONES (STOP):</b> Conecta a Práctica 4. Si ADN sano (CAA) pasa directo; si muta a STOP (TAA), gira brazo 90° a descarte y suena alarma.', code: '#include <ESP32Servo.h>\n#define BUZZER 5\nServo brazo;\nvoid setup(){Serial.begin(115200);brazo.attach(4);pinMode(BUZZER,OUTPUT);brazo.write(0);}\nvoid loop(){if(Serial.available()){char r=Serial.read();if(r==\'M\'){digitalWrite(BUZZER,HIGH);brazo.write(90);delay(1500);digitalWrite(BUZZER,LOW);brazo.write(0);}else if(r==\'S\'){brazo.write(0);}}}' },
+  9: { nom: 'BeatPlasma_LED_Audio', mod: 'NeoPixel VJ', pines: ['5V*','GND','DIN'], txt: '<b>9. BEATPLASMA VJ + LED AUDIORÍTMICO:</b> Conecta a BeatPlasma VJ. El micrófono analiza los bajos (Bass) y el ESP32 ilumina tiras LED WS2812B en D4 al ritmo de la música o sonidos de selva.', code: '#include <Adafruit_NeoPixel.h>\n#define PIN_LED 4\n#define NUM_LEDS 30\nAdafruit_NeoPixel tira(NUM_LEDS, PIN_LED, NEO_GRB + NEO_KHZ800);\nvoid setup(){Serial.begin(115200);tira.begin();tira.show();}\nvoid loop(){if(Serial.available()){int bass=Serial.parseInt();int enc=map(constrain(bass,0,255),0,255,0,NUM_LEDS);for(int i=0;i<NUM_LEDS;i++){tira.setPixelColor(i,i<enc?tira.Color(236,72,153):0);}tira.show();}}' },
+  11: { nom: 'Centinela_Radar_ESP32', mod: 'Sonar + Servo', pines: ['5V*','GND','D4/5'], txt: '<b>11. CENTINELA RADAR SONAR (MATRIX_OS):</b> Sensor HC-SR04 sobre servo en D4/D5. Barre 0°-180° y alerta si detecta intrusos a menos de 50cm.', code: '#include <ESP32Servo.h>\n#define TRIG 5\n#define ECHO 18\nServo rad;\nvoid setup(){Serial.begin(115200);rad.attach(4);pinMode(TRIG,OUTPUT);pinMode(ECHO,INPUT);}\nvoid loop(){for(int a=0;a<=180;a+=15){rad.write(a);digitalWrite(TRIG,LOW);delayMicroseconds(2);digitalWrite(TRIG,HIGH);delayMicroseconds(10);digitalWrite(TRIG,LOW);long d=pulseIn(ECHO,HIGH)*0.034/2;Serial.print(a);Serial.print(",");Serial.println(d);delay(200);}}' },
+  10: { nom: 'Control_WiFi_Stop_IoT', mod: 'WiFi + Stop', pines: ['5V*','GND','D4/5'], txt: '<b>10. CONTROL Wi-Fi + PARADA DE EMERGENCIA:</b> Usa Relé ON/OFF, el deslizador Servo (0°-180°) y STOP arriba para probar tu panel remoto.', code: '#include <WiFi.h>\n#include <WebServer.h>\n#include <ESP32Servo.h>\nWebServer srv(80); Servo brazo;\nvoid setup(){Serial.begin(115200);pinMode(5,OUTPUT);brazo.attach(4);WiFi.begin("TU_WIFI","TU_CLAVE");while(WiFi.status()!=WL_CONNECTED)delay(500);srv.on("/on",[](){digitalWrite(5,HIGH);srv.send(200,"text/plain","ON");});srv.on("/off",[](){digitalWrite(5,LOW);srv.send(200,"text/plain","OFF");});srv.on("/stop",[](){digitalWrite(5,LOW);brazo.write(0);srv.send(200,"text/plain","STOP");});srv.begin();}\nvoid loop(){srv.handleClient();}' }
+};
+const LISTAS = {
+  1: '<b>🛒 LISTA PROYECTO 1 (Riego Agro):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Sensor humedad suelo (~$3)<br>• 1x Módulo Relé 1 canal (~$2.50)<br>• Protoboard + Cables Jumper (~$5)<br><b>TOTAL ESTIMADO: ~$20.50 USD</b>',
+  2: '<b>🛒 LISTA PROYECTO 2 (Bio-Relé ADN):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Módulo Relé 3.3V/5V (~$2.50)<br>• 1x Diodo LED + Resistencia 220Ω (~$0.50)<br>• Protoboard + Cables Jumper (~$5)<br><b>TOTAL ESTIMADO: ~$18.00 USD</b>',
+  3: '<b>🛒 LISTA PROYECTO 3 (Robótica Servo):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Servo motor SG90/MG90S (~$4)<br>• 1x Fuente externa 5V 2A (~$4)<br>• Protoboard + Cables Jumper (~$5)<br><b>TOTAL ESTIMADO: ~$23.00 USD</b>',
+  4: '<b>🛒 LISTA PROYECTO 4 (Antena LoRa):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Módulo LoRa SX1278/RFM95 (~$8)<br>• 1x Antena SMA 915MHz/433MHz (~$4)<br>• Protoboard + Cables Jumper (~$5)<br><b>TOTAL ESTIMADO: ~$27.00 USD</b>',
+  5: '<b>🛒 LISTA PROYECTO 5 (Solar + OLED):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Mini Panel Solar 6V + Cargador TP4056 (~$5)<br>• 1x Batería 18650 + Portapilas + Regulador 3.3V (~$6)<br>• 1x Pantalla OLED 0.96" I2C (~$5)<br><b>TOTAL ESTIMADO: ~$26.00 USD</b>',
+  6: '<b>🛒 LISTA PROYECTO 6 (Frío Guayusa A-T):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Sensor Temp DS18B20 (~$3)<br>• 1x Celda Peltier + Disipador (~$7)<br>• 1x Relé + Fuente 12V (~$8)<br><b>TOTAL ESTIMADO: ~$28.00 USD</b>',
+  7: '<b>🛒 LISTA PROYECTO 7 (Sangre de Drago):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Mini Bomba Peristáltica 5V (~$7)<br>• 1x Módulo Relé + Fuente 5V (~$6)<br>• Manguera Silicona + Cables (~$5)<br><b>TOTAL ESTIMADO: ~$28.00 USD</b>',
+  8: '<b>🛒 LISTA PROYECTO 8 (Clasificador Mutación):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Servo SG90 (Brazo separador) (~$4)<br>• 1x Zumbador Activo 3.3V + LED Rojo (~$1.50)<br>• Fuente 5V + Protoboard (~$7)<br><b>TOTAL ESTIMADO: ~$22.50 USD</b>',
+  9: '<b>🛒 LISTA PROYECTO 9 (BeatPlasma LED):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Tira LED NeoPixel WS2812B (1m) (~$6)<br>• 1x Fuente 5V + Resistencia 330Ω (~$5)<br><b>TOTAL ESTIMADO: ~$21.00 USD</b>',
+  11: '<b>🛒 LISTA PROYECTO 11 (Centinela Radar):</b><br>• 1x Placa ESP32 DevKit (~$10)<br>• 1x Sensor Ultrasónico HC-SR04 (~$2.50)<br>• 1x Servo SG90 + Zumbador (~$5.50)<br><b>TOTAL ESTIMADO: ~$18.00 USD</b>',
+  10: '<b>🛒 LISTA PROYECTO 10 (Control Wi-Fi IoT):</b><br>• 1x Placa ESP32 DevKit Wi-Fi (~$10)<br>• 1x Módulo Relé Industrial + Servo MG995 (~$9)<br>• 1x Fuente 5V 3A + Pulsador Stop (~$6)<br><b>TOTAL ESTIMADO: ~$25.00 USD</b>'
+};
+function resize(){ w = c.width = window.innerWidth; h = c.height = window.innerHeight; draw(); }
+window.addEventListener('resize', resize);
+
+function ver(n){
+  act = n; on = false; purg = false; estop = false; clearInterval(iv);
+  document.querySelectorAll('#top button').forEach(b=>b.classList.remove('act'));
+  document.getElementById('b'+n).classList.add('act');
+  guia.innerHTML = DATA[n].txt; draw();
+}
+
+function verLista(){ on = false; purg = false; estop = false; clearInterval(iv); draw(); guia.innerHTML = LISTAS[act]; }
+
+function sim(){
+  on = !on; purg = false; estop = false; clearInterval(iv);
+  if(!on){ guia.innerHTML = DATA[act].txt; draw(); return; }
+  iv = setInterval(()=>{ t=(t+1)%10; draw(); }, 300);
+}
+
+function purgar(){
+  on = false; purg = true; estop = false; t = 0; clearInterval(iv);
+  iv = setInterval(()=>{
+    t++; draw();
+    if(t>=12){ purg = false; clearInterval(iv); guia.innerHTML = '<b>✅ PURGA COMPLETA:</b> Manguera limpia y sin residuos.'; draw(); }
+  }, 250);
+}
+
+function releToggle(){
+  on = false; purg = false; estop = false; clearInterval(iv);
+  rele = !rele;
+  const br = document.getElementById('bRele');
+  br.textContent = rele ? '🔌 Relé ON' : '🔌 Relé OFF';
+  br.classList.toggle('act', rele);
+  guia.innerHTML = rele ? '<b>🔌 RELÉ ENCENDIDO (ON):</b> Pin D5 activo (HIGH). Corriente pasando al equipo.' : '<b>🔌 RELÉ APAGADO (OFF):</b> Pin D5 cortado (LOW). Equipo sin corriente.';
+  draw();
+}
+
+function paradaStop(){
+  on = false; purg = false; rele = false; estop = true; ang = 0; clearInterval(iv);
+  document.getElementById('sAng').value = 0; document.getElementById('vAng').textContent = '0°';
+  const br = document.getElementById('bRele');
+  br.textContent = '🔌 Relé OFF'; br.classList.remove('act');
+  guia.innerHTML = '<b>🛑 PARADA DE EMERGENCIA ACTIVADA:</b> Corte total de energía (Relé OFF | Servo 0° | Sistema bloqueado).';
+  draw();
+}
+
+function moverServo(val){
+  on = false; purg = false; estop = false; clearInterval(iv);
+  ang = parseInt(val);
+  document.getElementById('vAng').textContent = ang + '°';
+  guia.innerHTML = `<b>🦾 SERVOMOTOR POSICIONADO:</b> Ángulo PWM en pin D4 ajustado a <b>${ang}°</b>.`;
+  draw();
+}
+
+function ino(){
+  const d = DATA[act], a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([d.code],{type:'text/plain'}));
+  a.download = d.nom+'.ino'; a.click();
+  guia.innerHTML = '<b>💾 DESCARGADO:</b> '+d.nom+'.ino listo.';
+}
+function draw(){
+  ctx.fillStyle = '#07111a'; ctx.fillRect(0,0,w,h); ctx.strokeStyle = '#11263c';
+  for(let x=0;x<w;x+=P){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+  for(let y=0;y<h;y+=P){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+  const x0 = Math.round((w*0.12)/P)*P, y0 = Math.round((h*0.32)/P)*P, x1 = x0 + P*7;
+  ['#ef4444','#94a3b8','#38bdf8'].forEach((col,i)=>{
+    ctx.strokeStyle=col; ctx.lineWidth=3; ctx.beginPath();
+    ctx.moveTo(x0+P*4,y0+P*(i+1)); ctx.lineTo(x1,y0+P*(i+2)); ctx.stroke();
+  });
+  ctx.fillStyle='#0f2942'; ctx.fillRect(x0,y0,P*4,P*5); ctx.strokeStyle='#10b981'; ctx.strokeRect(x0,y0,P*4,P*5);
+  ctx.fillStyle='#fff'; ctx.font='bold 10px monospace'; ctx.fillText('ESP32',x0+6,y0+14);
+  ['3V3','GND','D4'].forEach((p,i)=>{ ctx.fillStyle='#cbd5e1'; ctx.fillText(p,x0+P*4-24,y0+P*(i+1)+3); });
+  const m = DATA[act];
+  ctx.fillStyle='#0f2942'; ctx.fillRect(x1,y0+P,P*4,P*4);
+  ctx.strokeStyle=estop?'#ef4444':(rele?'#10b981':(purg?'#38bdf8':(act===10?'#ef4444':(act===9?'#ec4899':(act===8?'#eab308':(act===7?'#f43f5e':(act===6?'#38bdf8':'#f59e0b')))))));
+  ctx.strokeRect(x1,y0+P,P*4,P*4);
+  ctx.fillStyle='#fff'; ctx.fillText(m.mod,x1+6,y0+P+14);
+  m.pines.forEach((p,i)=>{ ctx.fillStyle='#cbd5e1'; ctx.fillText(p,x1+6,y0+P*(i+2)+3); });
+  if(act===3 || act===8 || act===10 || act===11){
+    const rad = (ang * Math.PI) / 180;
+    ctx.strokeStyle = estop ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 4; ctx.beginPath();
+    ctx.moveTo(x1+P*2, y0+P); ctx.lineTo(x1+P*2 - Math.cos(rad)*28, y0+P - Math.sin(rad)*28); ctx.stroke();
+  }
+  if(act===4){ ctx.strokeStyle='#f59e0b'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x1+P*2,y0+P); ctx.lineTo(x1+P*2,y0-P); ctx.stroke(); }
+  if(act===5){ ctx.fillStyle='#1e3a8a'; ctx.fillRect(x1+6,y0-P,P*3,P-4); ctx.strokeStyle='#60a5fa'; ctx.strokeRect(x1+6,y0-P,P*3,P-4); }
+  if(act===6){ ctx.fillStyle='#0284c7'; ctx.fillRect(x1+6,y0-P,P*3,P-4); ctx.strokeStyle='#7dd3fc'; ctx.strokeRect(x1+6,y0-P,P*3,P-4); }
+  if(act===7){ ctx.fillStyle=purg?'#38bdf8':'#be123c'; ctx.beginPath(); ctx.arc(x1+P*2,y0-10,10,0,Math.PI*2); ctx.fill(); }
+  if(act===9){
+    const cols = ['#ec4899','#a855f7','#10b981','#eab308','#38bdf8'];
+    for(let i=0;i<5;i++){ ctx.fillStyle = (on && i <= (t%5)) ? cols[i] : '#1e293b'; ctx.fillRect(x1+6+(i*17), y0-16, 13, 10); }
+  }
+  if(estop){
+    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(x1+P*4-12,y0+P+12,6,0,Math.PI*2); ctx.fill();
+  } else if(rele){
+    ctx.fillStyle='#10b981'; ctx.beginPath(); ctx.arc(x1+P*4-12,y0+P+12,6,0,Math.PI*2); ctx.fill();
+  } else if(purg){
+    ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(x1+P*4-12,y0+P+12,5,0,Math.PI*2); ctx.fill();
+    guia.innerHTML = `<b>🧼 PURGANDO MANGUERA:</b> Pasando agua limpia (${(t*0.25).toFixed(1)}s / 3.0s)...`;
+  } else if(on){
+    const stop = act===10 && t>=7;
+    const mut = act===8 && t%2===1;
+    ctx.fillStyle = stop ? '#ef4444' : (act===9 ? '#ec4899' : (mut ? '#ef4444' : (t%2===0 ? '#10b981' : '#064e3b')));
+    ctx.beginPath(); ctx.arc(x1+P*4-12,y0+P+12,5,0,Math.PI*2); ctx.fill();
+    guia.innerHTML = act===10 ? (stop ? `<b>🛑 PARADA DE EMERGENCIA:</b> Relé OFF | Servo 0°` : `<b>📡 Wi-Fi ACTIVO:</b> Relé ON | Servo: ${(t*20)%180}°`) :
+      (act===9 ? `<b>🎵 BEATPLASMA:</b> Pulso ${(t+1)*25}/255 | NeoPixel ON` :
+      (act===8 ? (mut ? `<b>🚨 MUTACIÓN STOP:</b> Brazo 90° -> Descarte` : `<b>🧬 GEN SANO:</b> Brazo 0° -> Aprobado`) :
+      (act===7 ? `<b>🩸 SANGRE DE DRAGO:</b> Gota #${t+1} (${((t+1)*0.05).toFixed(2)} ml)` :
+      (act===6 ? `<b>❄️ GUAYUSA:</b> ${(16.5-t*0.3).toFixed(1)}°C | Peltier ON` :
+      (act===5 ? `<b>☀️ SOLAR:</b> Batería ${88+t}% | 5.${t}V` :
+      (act===4 ? `<b>📡 LORA:</b> Paquete #${t+1} | -6${t} dBm` :
+      `<b>⚡ PROYECTO ${act}:</b> Pulso D4: ${t*10}%`))))));
+  }
+}
+
+ver(1); resize();
+</script>
+</body></html>

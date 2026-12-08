@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BRÚJULA HUD</title>
+<style>
+body{margin:0;background:#030b06;color:#00ff66;font-family:monospace;padding:15px;text-align:center;user-select:none}
+a{color:#00ff66;text-decoration:none;border:1px solid #00ff66;padding:5px 10px;border-radius:6px;font-size:12px}
+.hud{position:relative;width:260px;height:260px;margin:20px auto;border:2px solid #00ff66;border-radius:50%;box-shadow:0 0 20px rgba(0,255,102,.2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#horizonte{width:300px;height:2px;background:#00ff66;transition:transform .08s}
+.mira{position:absolute;width:20px;height:20px;border:2px solid #ff3333;border-radius:50%}
+.datos{display:flex;justify-content:space-around;max-width:340px;margin:10px auto;background:#071a0e;padding:12px;border:1px solid #00ff66;border-radius:10px}
+button{background:#00ff66;color:#000;border:none;padding:14px;width:100%;max-width:340px;border-radius:8px;font-weight:bold;margin-top:10px}
+</style></head><body>
+<div style="display:flex;justify-content:space-between"><a href="/app/fabrica_servicios_es/robotica/panel_robot.html">⬅ Portal 85</a><a href="/app/nucleo_ia_tech/matrix_os/index.html">💻 Matrix OS</a></div>
+<h3>🧭 TELEMETRÍA HUD // GIROSCOPIO</h3>
+<div class="hud"><div id="horizonte"></div><div class="mira"></div></div>
+<div class="datos">
+  <div>RUMBO<br><b id="az" style="font-size:20px">0°</b></div>
+  <div>INCLINACIÓN<br><b id="inc" style="font-size:20px">0°</b></div>
+</div>
+<button id="b" onclick="activar()">ACTIVAR SENSORES IPHONE</button>
+<script>
+function activar(){
+  if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(r=>{if(r=='granted')iniciar();else alert('Permiso denegado');});
+  }else iniciar();
+}
+function iniciar(){
+  document.getElementById('b').style.display='none';
+  window.addEventListener('deviceorientation',e=>{
+    let rumbo=Math.round(e.webkitCompassHeading||(360-(e.alpha||0)));
+    let incl=Math.round(e.beta||0);
+    let giro=Math.round(e.gamma||0);
+    document.getElementById('az').innerText=rumbo+'°';
+    document.getElementById('inc').innerText=incl+'°';
+    document.getElementById('horizonte').style.transform=`rotate(${-giro}deg) translateY(${incl}px)`;
+  });
+}
+</script></body></html>

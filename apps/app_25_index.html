@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centinela</title>
+<style>
+body{background:#0d1117;color:#fff;font-family:sans-serif;padding:20px;text-align:center}
+a{color:#58a6ff;text-decoration:none;display:block;text-align:left;margin-bottom:15px}
+button{width:100%;padding:16px;margin:8px 0;border:none;border-radius:10px;font-size:16px;font-weight:bold;color:#fff}
+.on{background:#238636}.off{background:#30363d}.panic{background:#da3633}
+#log{background:#000;color:#3fb950;padding:10px;border-radius:8px;font-family:monospace;margin-top:15px;min-height:60px}
+</style>
+</head>
+<body>
+<a href="/app/fabrica_servicios_es/robotica/panel_robot.html">⬅ Volver a Portal 85</a>
+<h2>🛡️ Centinela Audio</h2>
+<button class="on" onclick="vigilar()">Activar Sensor Ruido</button>
+<button class="panic" onclick="sirena()">🚨 SIRENA</button>
+<button class="off" onclick="parar()">Detener</button>
+<div id="log">Listo.</div>
+<script>
+let ctx,osc,st,act=false;
+const log=m=>document.getElementById('log').innerText=m;
+async function vigilar(){
+  st=await navigator.mediaDevices.getUserMedia({audio:true});
+  ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const an=ctx.createAnalyser();an.fftSize=128;
+  ctx.createMediaStreamSource(st).connect(an);
+  act=true;log("Escuchando entorno...");
+  const d=new Uint8Array(an.frequencyBinCount);
+  (function loop(){
+    if(!act)return;an.getByteFrequencyData(d);
+    let avg=d.reduce((a,b)=>a+b)/d.length;
+    if(avg>45){log("⚠️ ¡RUIDO DETECTADO!");sirena();act=false;return;}
+    requestAnimationFrame(loop);
+  })();
+}
+function sirena(){
+  if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+  if(osc)return;osc=ctx.createOscillator();osc.type='sawtooth';
+  osc.frequency.value=880;osc.connect(ctx.destination);osc.start();log("🚨 ALARMA SONANDO");
+}
+function parar(){
+  act=false;if(osc){osc.stop();osc=null;}
+  if(st)st.getTracks().forEach(t=>t.stop());log("Detenido.");
+}
+</script></body></html>

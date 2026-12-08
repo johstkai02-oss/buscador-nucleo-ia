@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Presentación Comercial | Núcleo IA-Tech</title>
+<style>
+body{font-family:system-ui;background:#090d16;color:#fff;margin:0;padding:14px;display:flex;flex-direction:column;align-items:center}
+.player{width:100%;max-width:450px;background:#111827;border:2px solid #10b981;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.7)}
+.top{background:#064e3b;padding:10px 14px;display:flex;justify-content:space-between;font-size:.78rem;font-weight:bold;color:#6ee7b7}
+.config{background:#0f172a;padding:10px 14px;border-bottom:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+select{width:100%;background:#1e293b;color:#fff;border:1px solid #334155;padding:7px;border-radius:8px;font-size:.82rem;font-weight:bold}
+.screen{padding:20px 16px;min-height:265px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.badge{background:#f59e0b;color:#000;padding:4px 10px;border-radius:99px;font-size:.72rem;font-weight:bold;margin-bottom:8px;text-transform:uppercase}
+.icon{font-size:3.2rem;margin-bottom:8px}
+.titulo{font-size:1.18rem;font-weight:bold;color:#10b981;margin-bottom:8px}
+.desc{font-size:.92rem;color:#e2e8f0;line-height:1.45;margin-bottom:12px}
+.caja{background:#0f172a;border:1px solid #10b981;padding:10px;border-radius:10px;font-family:monospace;font-size:.82rem;color:#6ee7b7;width:92%}
+.bar-bg{width:100%;height:8px;background:#1e293b}.bar{height:100%;width:0%;background:#10b981;transition:width .4s}
+.controls{padding:12px;display:flex;gap:8px;background:#0f172a}
+button,a{flex:1;padding:12px 6px;border:none;border-radius:10px;font-weight:bold;font-size:.88rem;text-align:center;text-decoration:none;cursor:pointer}
+.play{background:#10b981;color:#022c22}.sec{background:#334155;color:#fff}
+</style></head><body>
+<div class="player">
+<div class="top"><span>💼 PRESENTACIÓN COMERCIAL</span><span id="reloj">Listo</span></div>
+<div class="config">
+<select id="perfil" onchange="cambiarPerfil()">
+<option value="tienda">🏪 Tienda / Minimarket</option>
+<option value="farmacia">💊 Farmacia / Botica</option>
+<option value="ferreteria">🛠️ Ferretería / Taller</option>
+<option value="restaurante">🍽️ Restaurante / Comedor</option>
+<option value="acopio">🌱 Asociación / Acopio</option>
+<option value="finca">📡 Finca / GAD Sin Señal</option>
+<option value="turismo">🛶 Paquete 4: Turismo ($85)</option>
+<option value="ia">🧠 Paquete 5: Asistente IA ($50)</option>
+<option value="cacao">🍫 Producto: Quintal Cacao ($135)</option>
+<option value="abono">🌱 Producto: Abono 45kg ($18.50)</option>
+<option value="canasta">🧺 Producto: Canasta Víveres</option>
+</select>
+<select id="listaVoces"></select>
+</div>
+<div class="screen" id="escena"></div>
+<div class="bar-bg"><div class="bar" id="barra"></div></div>
+<div class="controls">
+<button class="play" onclick="iniciar(0)">▶ Vender Ahora</button>
+<button class="sec" onclick="detener()">⏹ Parar</button>
+<a href="/socio" class="sec">+ Afiliar</a>
+</div></div>
+<script>
+const MERCADOS={
+tienda:[
+{b:"EL PROBLEMA DIARIO",i:"💸",ti:"¿Pierde dinero por cuentas mal sumadas?",d:"Anotar en cuaderno cuando se va el internet genera errores de suma, pérdidas de inventario y fugas de dinero cada semana.",c:"Fuga promedio: $15 a $40 semanales"},
+{b:"LA SOLUCIÓN DE RAÍZ",i:"📱",ti:"Caja y Catálogo Visual 100% Sin Internet",d:"Usted toca la foto del producto, el sistema calcula solo al centavo y controla su inventario dentro de su propio celular.",c:"Instalación en Shell y Puyo • Cero fallas"},
+{b:"CIERRE DE INVERSIÓN",i:"🏆",ti:"Pago único de $35 USD: Es suyo para siempre",d:"Sin mensualidades obligatorias. Se lo dejamos instalado hoy mismo con sus productos y listo para descargar Excel.",c:"Paquete 1: $35 USD • Propiedad suya"}
+],
+acopio:[
+{b:"EL PROBLEMA EN ACOPIO",i:"⚠️",ti:"Manejar efectivo en campo es riesgoso",d:"Pagar cosechas con billetes sueltos y llevar planillas a mano frena su asociación y genera desconfianza entre socios.",c:"Riesgo de efectivo + Errores de pago"},
+{b:"LA SOLUCIÓN DE RAÍZ",i:"💳",ti:"AgroPay Offline + Pasaporte QR con GPS",d:"Afilie socios con cédula, acredite entregas con sello GPS de Shell o Puyo y deje que compren insumos con saldo QR sin bancos.",c:"Billetera Comunal + Trazabilidad QR"},
+{b:"CIERRE DE INVERSIÓN",i:"🏆",ti:"Adquiéralo de raíz por $160 USD",d:"Base de socios ilimitada, etiquetas QR cifradas y reportes listos para auditoría. Dejamos su directiva operando hoy mismo.",c:"Paquete 2: $160 USD Pago Único"}
+],
+finca:[
+{b:"EL PROBLEMA RURAL",i:"📵",ti:"Sin señal celular pierde control de su finca",d:"En zonas rurales de Pastaza sin cobertura usted no sabe qué pasa en estanques, galpones o linderos hasta que es tarde.",c:"Cero cobertura = Cero control"},
+{b:"LA SOLUCIÓN DE RAÍZ",i:"📡",ti:"Red Malla LoRa 915 MHz + GPS Satelital",d:"Antenas autónomas transmiten alertas, ubicación GPS y reportes de campo a kilómetros sin pagar internet ni chips.",c:"Largo alcance • Energía solar opcional"},
+{b:"CIERRE DE INVERSIÓN",i:"🏆",ti:"Kit Autónomo desde $260 USD",d:"Equipos propios sin rentas mensuales a operadoras. Ideal para fincas, granjas y GAD parroquiales con soberanía tecnológica.",c:"Paquete 3: $260 - $320 USD • Suyo"}
+],
+turismo:[
+{b:"EL PROBLEMA TURÍSTICO",i:"🧭",ti:"Turistas sin señal y cobros desordenados",d:"En cascadas y cabañas de Pastaza no hay internet para cobrar ni registrar visitantes, perdiendo ventas de tours y artesanías.",c:"Ventas perdidas por falta de red"},
+{b:"LA SOLUCIÓN DE RAÍZ",i:"🛶",ti:"Punto de Venta Offline + Rutas QR",d:"Cobre tours, hospedaje y artesanías desde el celular con catálogo visual y entregue comprobantes QR profesionales.",c:"Funciona en selva • Reportes al instante"},
+{b:"CIERRE DE INVERSIÓN",i:"🏆",ti:"Implementación por $85 USD Pago Único",d:"Modernice su emprendimiento hoy mismo sin pagar comisiones por venta ni mensualidades. Listo en 15 minutos.",c:"Paquete 4: $85 USD • Sin ataduras"}
+]};
+MERCADOS.ia=[
+{b:"EL PROBLEMA DE DATOS",i:"📂",ti:"Información desordenada y sin respuestas rápidas",d:"Buscar precios, recetas técnicas o registros en papeles sueltos quita tiempo valioso todos los días.",c:"Pérdida de horas en tareas repetitivas"},
+{b:"LA SOLUCIÓN DE RAÍZ",i:"🧠",ti:"Asistente IA Local 100% Privado y Sin Internet",d:"Consulte precios, diagnósticos de cultivos y redacte reportes al instante dentro de su propio dispositivo sin pagar suscripciones.",c:"Privacidad total • Funciona en Shell y Puyo"},
+{b:"CIERRE DE INVERSIÓN",i:"🏆",ti:"Instalación Completa por $50 USD Pago Único",d:"Su propio cerebro digital entrenado con los datos de su negocio, listo para usar de por vida.",c:"Paquete 5: $50 USD • Sin mensualidades"}
+];
+MERCADOS.cacao=[
+{b:"ACOPIO COMERCIO JUSTO",i:"🍫",ti:"Quintal de Cacao Seco ($135.00 USD)",d:"Pesaje exacto, sello GPS de la finca en Pastaza y acreditación inmediata en la billetera AgroPay del socio.",c:"Precio Base: $135.00 USD | Trazabilidad QR"},
+{b:"BENEFICIO AL PRODUCTOR",i:"💳",ti:"Cobro Seguro Sin Manejo de Efectivo",d:"El agricultor recibe su saldo garantizado al instante y puede retirar insumos o víveres cuando lo necesite.",c:"Cero descuentos injustos • Registro auditado"}
+];
+MERCADOS.abono=[
+{b:"INSUMOS AGRÍCOLAS",i:"🌱",ti:"Abono Orgánico 45kg ($18.50 USD)",d:"Adquiera abono certificado directamente con el saldo de sus entregas de cosecha o en efectivo en el punto de venta.",c:"Precio Socio: $18.50 USD | Stock Controlado"},
+{b:"RENDIMIENTO EN FINCA",i:"📈",ti:"Mejora la producción de cacao, guayusa y pitahaya",d:"Cada saco entregado queda registrado en el historial técnico de la finca para certificación orgánica.",c:"Descuento automático en Kiosco AgroPay"}
+];
+MERCADOS.canasta=[
+{b:"ABASTECIMIENTO FAMILIAR",i:"🧺",ti:"Canasta de Víveres Básicos",d:"Canjee parte de su saldo AgroPay por productos de primera necesidad a precios justos en la tienda comunitaria.",c:"Compra rápida con tarjeta o código QR"},
+{b:"ECONOMÍA CIRCULAR",i:"🤝",ti:"El dinero circula dentro de la misma comunidad",d:"Apoya al productor local y abastece a su familia sin viajar lejos ni pagar comisiones bancarias.",c:"Disponible en Shell, Puyo y parroquias"}
+];
+MERCADOS.farmacia=[
+{b:"CONTROL EN FARMACIA",i:"💊",ti:"Caja Rápida y Control de Lotes Sin Internet",d:"Atienda recetas y ventas de mostrador al instante sin depender de señal celular ni colgarse por sistemas lentos.",c:"Búsqueda rápida • Cero errores de cobro"},
+{b:"INVENTARIO SEGURO",i:"📋",ti:"Evite pérdidas por medicamentos caducados",d:"Controle existencias, precios exactos y cierre diario en Excel listo para su contador por un pago único de $35 dólares.",c:"Paquete Comercio: $35 USD Pago Único"}
+];
+MERCADOS.ferreteria=[
+{b:"FERRETERÍA Y TALLER",i:"🛠️",ti:"Catálogo Visual de Herramientas y Repuestos",d:"Encuentre precios al instante tocando la foto del artículo, sin buscar en listas de papel ni perder ventas en horas pico.",c:"Ideal para ferreterías de Shell y Puyo"},
+{b:"CUADRE EXACTO",i:"💰",ti:"Controle cada centavo sin mensualidades",d:"Sistema instalado directo en su celular o tablet por $35 dólares pago único, con respaldo seguro en WhatsApp.",c:"Su negocio ordenado desde el primer día"}
+];
+MERCADOS.restaurante=[
+{b:"RESTAURANTES Y CAFÉS",i:"🍽️",ti:"Toma de Pedidos y Cobro en Segundos",d:"Toque los platos y bebidas en pantalla, sume mesas sin errores y entregue cuentas claras al cliente aunque no haya internet.",c:"Atención más rápida • Cero cuentas mal sumadas"},
+{b:"CIERRE DE CAJA FÁCIL",i:"📊",ti:"Sepa exactamente cuánto ganó hoy",d:"Descargue su resumen diario en Excel con un botón. Adquiéralo de raíz por $35 dólares sin rentas mensuales.",c:"Paquete Comercio: $35 USD • Suyo para siempre"}
+];
+let activo=false;
+function cargarVoces(){
+let sel=document.getElementById("listaVoces");
+let vs=window.speechSynthesis.getVoices().filter(v=>v.lang.includes("es"));
+sel.innerHTML="";
+vs.forEach(v=>{let o=document.createElement("option");o.value=v.name;o.text=v.name;sel.appendChild(o);});
+}
+window.speechSynthesis.onvoiceschanged=cargarVoces;cargarVoces();
+function cambiarPerfil(){detener();mostrar(0);}
+function mostrar(idx){
+let arr=MERCADOS[document.getElementById("perfil").value];
+let p=arr[idx];
+document.getElementById("reloj").innerText=(idx+1)+" / "+arr.length;
+document.getElementById("barra").style.width=((idx+1)/arr.length*100)+"%";
+document.getElementById("escena").innerHTML=`<div class="badge">${p.b}</div><div class="icon">${p.i}</div><div class="titulo">${p.ti}</div><div class="desc">${p.d}</div><div class="caja">${p.c}</div>`;
+}
+function detener(){activo=false;window.speechSynthesis.cancel();}
+function iniciar(idx){
+let arr=MERCADOS[document.getElementById("perfil").value];
+if(idx>=arr.length){activo=false;return;}
+activo=true;mostrar(idx);
+let p=arr[idx];
+window.speechSynthesis.cancel();
+let u=new SpeechSynthesisUtterance(p.ti+". "+p.d+". "+p.c);
+let v=window.speechSynthesis.getVoices().find(x=>x.name===document.getElementById("listaVoces").value);
+if(v)u.voice=v;u.lang="es-MX";u.rate=0.85;
+u.onend=()=>{if(activo)setTimeout(()=>iniciar(idx+1),1200);};
+window.speechSynthesis.speak(u);
+}
+mostrar(0);
+</script></body></html>

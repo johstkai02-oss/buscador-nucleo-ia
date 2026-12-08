@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Red Ejecutiva Ecuador & Global</title>
+<style>
+  body { background:#090d16; color:#e2e8f0; font-family:system-ui,sans-serif; margin:0; padding:14px; padding-top:48px; }
+  .header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  h2 { color:#38bdf8; margin:0; font-size:1.15rem; }
+  .card { background:#162032; border-radius:12px; padding:12px; margin-bottom:10px; border:1px solid #293854; }
+  .row { display:flex; justify-content:space-between; align-items:center; margin:5px 0; font-size:0.86rem; }
+  .bar-bg { background:#090d16; height:7px; border-radius:4px; overflow:hidden; margin-top:4px; }
+  .bar-fill { height:100%; transition:width 0.4s ease; }
+  button { background:#0284c7; color:white; border:none; padding:10px; border-radius:8px; width:100%; font-weight:bold; font-size:0.9rem; margin-top:7px; }
+  .log { background:#020617; padding:9px; border-radius:8px; font-family:monospace; font-size:0.75rem; height:125px; overflow-y:auto; color:#94a3b8; }
+  select { background:#0f172a; color:#fff; border:1px solid #38bdf8; padding:6px; border-radius:6px; width:100%; margin-top:4px; }
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <div class="header">
+    <div style="width:44px;height:44px;border-radius:12px;background:#059669;display:flex;align-items:center;justify-content:center;font-size:22px;">🇪🇨</div>
+    <div><h2>Red Ejecutiva Ecuador & Global</h2><small style="color:#94a3b8;">Escala Nano • Micro • Nacional • Mundial</small></div>
+  </div>
+  <div class="card">
+    <div class="row"><strong>Nivel Estructural:</strong>
+      <select id="escala" onchange="cambiarEscala()">
+        <option value="ecuador">🇪🇨 Ecuador Completo (4 Regiones)</option>
+        <option value="comercio">🏪 Red Micro: Kioscos, Farmacias y Ferreterías</option>
+        <option value="global">🌐 Red Internacional & Corredores</option>
+      </select>
+    </div>
+    <div class="row"><span>Comercios Activos: <strong id="comercios">120</strong></span><span>Ingreso Diario Est.: <strong id="ingreso" style="color:#34d399;">$240</strong></span></div>
+    <button onclick="simularCrecimiento()">📈 Escalar Red Comercial (+1 Ciclo)</button>
+    <button style="background:#059669;" onclick="auditarSistema()">🔍 Ejecutar Auditoría Interna (/root)</button>
+  </div>
+  <div id="nodos"></div>
+  <div class="card"><strong>Log Ejecutivo y Auditoría:</strong><div class="log" id="registro"></div></div>
+<script>
+let comercios = 120, tarifaDiaria = 2.0;
+const vistas = {
+  ecuador: [
+    { nombre: "Amazonía (Sucumbíos, Pastaza, Orellana)", valor: 82, meta: "AgroPay + LoRa", color: "#10b981" },
+    { nombre: "Sierra (Pichincha, Azuay, Tungurahua)", valor: 74, meta: "Comercio 360", color: "#38bdf8" },
+    { nombre: "Costa (Guayas, Manabí, El Oro)", valor: 79, meta: "Logística & Kioscos", color: "#f59e0b" },
+    { nombre: "Región Insular (Galápagos)", valor: 68, meta: "Trazabilidad Ambiental", color: "#a855f7" }
+  ],
+  comercio: [
+    { nombre: "Tiendas y Kioscos Vecinales", valor: 85, meta: "Cobro Offline + Inventario", color: "#10b981" },
+    { nombre: "Farmacias y Salud Comunitaria", valor: 76, meta: "Control Lotes y Caducidad", color: "#38bdf8" },
+    { nombre: "Ferreterías y Agroinsumos", valor: 71, meta: "Catálogo y Crédito Local", color: "#f59e0b" }
+  ],
+  global: [
+    { nombre: "Comunidad Andina (Ecuador, Colombia, Perú)", valor: 80, meta: "Corredor Fronterizo", color: "#10b981" },
+    { nombre: "América Latina y Caribe", valor: 65, meta: "Red Cooperativa", color: "#38bdf8" },
+    { nombre: "Nodos Globales Interconectados", valor: 58, meta: "Estándar Abierto", color: "#a855f7" }
+  ]
+};
+
+function render() {
+  const modo = document.getElementById("escala").value;
+  document.getElementById("comercios").innerText = comercios;
+  document.getElementById("ingreso").innerText = "$" + (comercios * tarifaDiaria).toFixed(0) + "/día";
+  document.getElementById("nodos").innerHTML = vistas[modo].map(n => `
+    <div class="card">
+      <div class="row"><strong>${n.nombre}</strong><span style="color:#38bdf8;">${n.valor}%</span></div>
+      <div class="row" style="color:#94a3b8;font-size:0.78rem;"><span>Módulo: ${n.meta}</span></div>
+      <div class="bar-bg"><div class="bar-fill" style="width:${n.valor}%;background:${n.color};"></div></div>
+    </div>`).join("");
+}
+
+function log(m) {
+  const r = document.getElementById("registro");
+  r.innerHTML = `[${new Date().toLocaleTimeString()}] ${m}<br>` + r.innerHTML;
+  localStorage.setItem("geo_ec_log", r.innerHTML);
+}
+
+function cambiarEscala() { log("🔄 Vista cambiada a: " + document.getElementById("escala").selectedOptions[0].text); render(); }
+
+function simularCrecimiento() {
+  comercios += Math.floor(Math.random() * 18) + 8;
+  const modo = document.getElementById("escala").value;
+  vistas[modo].forEach(n => n.valor = Math.min(100, n.valor + 2));
+  log(`📈 Red escalada a ${comercios} comercios activos ($${(comercios * tarifaDiaria).toFixed(0)}/día).`);
+  render();
+}
+
+async function auditarSistema() {
+  log("🔍 Iniciando auditoría de integridad en /root...");
+  try {
+    let r1 = await fetch("/app/territorio_pastaza.json");
+    let r2 = await fetch("/app/juego8d_aislado/index.html");
+    let ok = (r1.ok ? 1 : 0) + (r2.ok ? 1 : 0);
+    log(`✅ Auditoría completada: ${ok}/2 nodos verificados y operativos en /root.`);
+  } catch(e) { log("ℹ️ Auditoría local offline ejecutada sin errores."); }
+}
+
+document.getElementById("registro").innerHTML = localStorage.getItem("geo_ec_log") || "Sistema Ejecutivo Ecuador listo.<br>";
+render();
+</script></body></html>

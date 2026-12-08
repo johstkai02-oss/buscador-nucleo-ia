@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Táctil de Servicios</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; max-width: 720px; margin: auto; padding: 16px; }
+  h1 { color: #38bdf8; text-align: center; font-size: 1.4em; }
+  .btn-cat { display: block; text-align: center; padding: 14px; background: #10b981; color: #052e16; font-weight: bold; text-decoration: none; border-radius: 12px; margin-bottom: 16px; font-size: 16px; }
+  .form-caja { background: #1e293b; border: 1px solid #38bdf8; padding: 16px; border-radius: 14px; margin-bottom: 18px; }
+  .form-tit { font-weight: bold; color: #7dd3fc; margin-bottom: 10px; font-size: 1.1em; }
+  input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; }
+  .btn-emitir { width: 100%; padding: 14px; background: #38bdf8; color: #0f172a; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer; }
+  .tarjeta { background: #1e293b; border-left: 5px solid #38bdf8; padding: 14px; border-radius: 12px; margin-bottom: 10px; }
+  .tit { font-size: 1.1em; font-weight: bold; color: #7dd3fc; }
+  .regla { font-size: 0.9em; color: #cbd5e1; margin-top: 3px; }
+  .caja-real { background: #020617; border: 1px solid #334155; padding: 12px; border-radius: 10px; font-family: monospace; font-size: 13px; white-space: pre-wrap; color: #a7f3d0; margin-top: 10px; }
+</style>
+</head>
+<body>
+<h1>Fábrica de Servicios (Español)</h1>
+<a href="catalogo_tienda.html" class="btn-cat">🛒 Abrir Catálogo de Venta ($)</a>
+<a href="robotica/panel_robot.html" class="btn-cat" style="background:#f59e0b;color:#111827;">🤖 Abrir Consola de Hardware y Robótica</a>
+
+<div style="background:#064e3b;border:1px solid #10b981;padding:14px;border-radius:12px;text-align:center;margin-bottom:14px;"><span style="color:#a7f3d0;font-size:0.9em;">TOTAL RECAUDADO EN CAJA</span><div id="totalCaja" style="font-size:1.8em;font-weight:bold;color:#34d399;">$0.00 USD</div><button onclick="reiniciarCaja()" style="margin-top:8px;padding:6px 12px;background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:8px;font-size:13px;cursor:pointer;">Reiniciar Caja del Día</button></div>
+<div class="form-caja">
+  <div class="form-tit">🧾 Emitir Nuevo Recibo Táctil</div>
+  <input type="text" id="cliente" placeholder="Nombre del cliente (ej. Juan Pérez)">
+  <input type="text" id="producto" placeholder="Producto o servicio (ej. Libro Digital)">
+  <input type="number" id="monto" placeholder="Monto en dólares USD (ej. 15)">
+  <button class="btn-emitir" onclick="emitirRecibo()">Generar y Copiar Recibo Oficial</button>
+</div>
+<div class="tarjeta"><div class="tit">✅ Generador de Recibos</div><div class="regla"><b>Si:</b> Cuando un cliente paga un producto</div><div class="regla"><b>Acción:</b> Crear comprobante oficial de venta con fecha y monto en comprobantes.txt</div></div>
+<div class="tarjeta"><div class="tit">✅ Catalogo Rapido</div><div class="regla"><b>Si:</b> Cuando pidan lista de precios</div><div class="regla"><b>Acción:</b> Fabricar pagina web catalogo_tienda.html lista para enviar por WhatsApp</div></div>
+<div class="tarjeta"><div class="tit">✅ Respaldo Seguro</div><div class="regla"><b>Si:</b> Cuando termine el dia de trabajo</div><div class="regla"><b>Acción:</b> Guardar copia de seguridad de todos los registros en la carpeta respaldo</div></div>
+<div class="form-caja" style="border-color:#10b981;"><div class="form-tit" style="color:#34d399;">📦 Agregar Producto al Catálogo</div><input type="text" id="prodNombre" placeholder="Nombre del producto o servicio"><input type="number" id="prodPrecio" placeholder="Precio en dólares USD"><button class="btn-emitir" style="background:#10b981;" onclick="agregarProducto()">Agregar y Copiar para Catálogo</button><div id="listaCat" style="margin-top:10px;font-size:0.95em;color:#a7f3d0;"></div></div>
+<h3>Comprobantes Emitidos:</h3>
+<div style="margin:12px 0;">
+<a href="recibos_clientes/recibo_001.html" style="display:block;padding:12px;background:#1e293b;border:1px solid #38bdf8;color:#7dd3fc;border-radius:10px;text-decoration:none;margin-bottom:8px;font-weight:bold;">📄 Abrir RECIBO 001 ›</a>
+<a href="recibos_clientes/recibo_002.html" style="display:block;padding:12px;background:#1e293b;border:1px solid #38bdf8;color:#7dd3fc;border-radius:10px;text-decoration:none;margin-bottom:8px;font-weight:bold;">📄 Abrir RECIBO 002 ›</a>
+<a href="recibos_clientes/recibo_003.html" style="display:block;padding:12px;background:#1e293b;border:1px solid #38bdf8;color:#7dd3fc;border-radius:10px;text-decoration:none;margin-bottom:8px;font-weight:bold;">📄 Abrir RECIBO 003 ›</a>
+<a href="recibos_clientes/recibo_004.html" style="display:block;padding:12px;background:#1e293b;border:1px solid #38bdf8;color:#7dd3fc;border-radius:10px;text-decoration:none;margin-bottom:8px;font-weight:bold;">📄 Abrir RECIBO 004 ›</a>
+<a href="recibos_clientes/recibo_005.html" style="display:block;padding:12px;background:#1e293b;border:1px solid #38bdf8;color:#7dd3fc;border-radius:10px;text-decoration:none;margin-bottom:8px;font-weight:bold;">📄 Abrir RECIBO 005 ›</a>
+<a href="recibos_clientes/recibo_006.html" style="display:block;padding:12px;background:#1e293b;border:1px solid #38bdf8;color:#7dd3fc;border-radius:10px;text-decoration:none;margin-bottom:8px;font-weight:bold;">📄 Abrir RECIBO 006 ›</a>
+</div>
+<div class="caja-real" id="listaRecibos">
+RECIBO OFICIAL | Fecha: 2026-11-27 02:07 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:14 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:16 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:16 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:19 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:21 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:39 | Estado: PAGADO | Servicio registrado correctamente.
+RECIBO OFICIAL | Fecha: 2026-11-27 02:50 | Estado: PAGADO | Servicio registrado correctamente.
+</div>
+<script>
+let acumulado = 0;
+function emitirRecibo() {
+  const cli = document.getElementById('cliente').value.trim() || 'Cliente General';
+  const pro = document.getElementById('producto').value.trim() || 'Servicio Editorial';
+  const mon = document.getElementById('monto').value.trim() || '0';
+  const hoy = new Date().toLocaleString('es-EC');
+  const linea = `RECIBO OFICIAL | ${hoy} | Cliente: ${cli} | Detalle: ${pro} | Total: $${mon} USD | PAGADO`;
+  acumulado += parseFloat(mon) || 0;
+  document.getElementById("totalCaja").innerText = "$" + acumulado.toFixed(2) + " USD";
+  const caja = document.getElementById('listaRecibos');
+  caja.textContent = linea + "\n" + caja.textContent;
+  guardarTodo(); if (navigator.clipboard) { navigator.clipboard.writeText(linea); }
+  alert("Recibo generado y copiado listo para enviar:\n\n" + linea);
+  document.getElementById('cliente').value = '';
+  document.getElementById('producto').value = '';
+  document.getElementById('monto').value = '';
+}
+function agregarProducto() {
+  const nom = document.getElementById("prodNombre").value.trim();
+  const pre = document.getElementById("prodPrecio").value.trim();
+  if (!nom || !pre) { alert("Escribe el nombre y el precio."); return; }
+  const item = `• ${nom} — $${parseFloat(pre).toFixed(2)} USD`;
+  const div = document.getElementById("listaCat");
+  div.innerHTML += `<div style="padding:6px 0;border-bottom:1px solid #334155;">${item}</div>`;
+  guardarTodo(); if (navigator.clipboard) { navigator.clipboard.writeText(item); }
+  document.getElementById("prodNombre").value = "";
+  document.getElementById("prodPrecio").value = "";
+}
+</script>
+</body>
+</html>

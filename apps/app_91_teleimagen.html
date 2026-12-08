@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeleImagen SSTV Acústico</title>
+<style>
+  body { background: #070b12; color: #e2e8f0; font-family: monospace; display: flex; justify-content: center; padding: 15px; margin: 0; }
+  .panel { border: 1.5px solid #f59e0b; border-radius: 16px; padding: 16px; width: 100%; max-width: 420px; background: #0d131f; }
+  h2 { color: #fbbf24; text-align: center; font-size: 15px; margin-top: 0; }
+  .screens { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .box { background: #05080e; border: 1px solid #1e293b; border-radius: 8px; padding: 6px; text-align: center; font-size: 10px; color: #94a3b8; }
+  canvas { width: 100%; aspect-ratio: 1; background: #000; border-radius: 4px; display: block; margin-top: 4px; image-rendering: pixelated; }
+  input[type="file"] { width: 100%; margin-bottom: 12px; font-size: 12px; color: #cbd5e1; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  button { padding: 12px; border: none; border-radius: 8px; font-weight: bold; font-size: 12px; color: #fff; cursor: pointer; }
+  .btn-tx { background: #d97706; }
+  .btn-rx { background: #7c3aed; }
+  .log { background: #05080e; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; font-size: 11px; color: #fde68a; }
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<div class="panel">
+  <h2>📸 TELEIMAGEN SSTV (SONIDO)</h2>
+  <div class="screens">
+    <div class="box">IMAGEN A ENVIAR<canvas id="txCanvas" width="48" height="48"></canvas></div>
+    <div class="box">IMAGEN RECIBIDA<canvas id="rxCanvas" width="48" height="48"></canvas></div>
+  </div>
+  <input type="file" id="imgInput" accept="image/*" onchange="cargarFoto(event)">
+  <div class="grid">
+    <button class="btn-tx" onclick="transmitirImagen()">📡 EMITIR FOTO</button>
+    <button class="btn-rx" id="btnRx" onclick="toggleReceptor()">🎧 RECIBIR FOTO</button>
+  </div>
+  <div class="log" id="logBox">> Selecciona una imagen para enviar o activa el receptor.</div>
+</div>
+<script>
+const SIZE = 48, PIXEL_MS = 18;
+const txCanvas = document.getElementById('txCanvas'), txCtx = txCanvas.getContext('2d');
+const rxCanvas = document.getElementById('rxCanvas'), rxCtx = rxCanvas.getContext('2d');
+let audioCtx, analyser, micStream, listening = false, fotoLista = false;
+const log = (t) => document.getElementById('logBox').innerHTML = `> ${t}`;
+
+function cargarFoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    txCtx.drawImage(img, 0, 0, SIZE, SIZE);
+    const d = txCtx.getImageData(0, 0, SIZE, SIZE);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const g = (d.data[i] + d.data[i+1] + d.data[i+2]) / 3;
+      d.data[i] = d.data[i+1] = d.data[i+2] = g;
+    }
+    txCtx.putImageData(d, 0, 0);
+    fotoLista = true;
+    log("Foto lista (48x48 px). Tarda ~42 seg en transmitirse.");
+  };
+  img.src = URL.createObjectURL(file);
+}
+
+async function transmitirImagen() {
+  if (!fotoLista) return log("Primero selecciona una foto arriba.");
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+  const data = txCtx.getImageData(0, 0, SIZE, SIZE).data;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = 'sine'; osc.connect(gain); gain.connect(audioCtx.destination);
+
+  let now = audioCtx.currentTime;
+  const dt = PIXEL_MS / 1000;
+  osc.frequency.setValueAtTime(1200, now); now += 0.35;
+
+  for (let i = 0; i < data.length; i += 4) {
+    const brillo = data[i];
+    const freq = 1500 + (brillo / 255) * 800;
+    osc.frequency.setValueAtTime(freq, now);
+    now += dt;
+  }
+  osc.start(); osc.stop(now);
+  log("Transmitiendo imagen línea por línea... No muevas el teléfono.");
+  osc.onended = () => log("Transmisión de imagen finalizada.");
+}
+async function toggleReceptor() {
+  if (listening) {
+    listening = false;
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    document.getElementById('btnRx').textContent = "🎧 RECIBIR FOTO";
+    return;
+  }
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const src = audioCtx.createMediaStreamSource(micStream);
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 2048; src.connect(analyser);
+    listening = true;
+    rxCtx.fillStyle = '#000'; rxCtx.fillRect(0, 0, SIZE, SIZE);
+    document.getElementById('btnRx').textContent = "⏹ PARAR";
+    log("Esperando tono inicial (1200 Hz)...");
+    recibirLoop();
+  } catch (e) { log("Error: Permite el acceso al micrófono."); }
+}
+
+function recibirLoop() {
+  const buf = new Uint8Array(analyser.frequencyBinCount), sr = audioCtx.sampleRate;
+  let iniciado = false, pixelIdx = 0, lastTick = 0;
+
+  function loop(now) {
+    if (!listening) return;
+    requestAnimationFrame(loop);
+    analyser.getByteFrequencyData(buf);
+    let maxV = 0, maxI = 0;
+    for (let i = 0; i < buf.length; i++) if (buf[i] > maxV) { maxV = buf[i]; maxI = i; }
+    const freq = maxI * sr / analyser.fftSize;
+
+    if (!iniciado) {
+      if (maxV > 120 && Math.abs(freq - 1200) < 90) {
+        iniciado = true; pixelIdx = 0; lastTick = now + 350;
+        log("¡Sincronizado! Dibujando imagen...");
+      }
+      return;
+    }
+
+    if (now - lastTick >= PIXEL_MS && pixelIdx < SIZE * SIZE) {
+      lastTick += PIXEL_MS;
+      let brillo = Math.round(((freq - 1500) / 800) * 255);
+      brillo = Math.max(0, Math.min(255, brillo));
+      const x = pixelIdx % SIZE, y = Math.floor(pixelIdx / SIZE);
+      rxCtx.fillStyle = `rgb(${brillo},${brillo},${brillo})`;
+      rxCtx.fillRect(x, y, 1, 1);
+      pixelIdx++;
+      if (pixelIdx >= SIZE * SIZE) {
+        iniciado = false;
+        log("¡Imagen recibida por completo!");
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

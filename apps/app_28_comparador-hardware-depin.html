@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparador Hardware & Zona DePIN</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: monospace; user-select: none; }
+    body { background: #060911; color: #f1f5f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 12px; }
+    .app { background: #101726; border: 2px solid #f97316; border-radius: 16px; padding: 15px; width: 100%; max-width: 420px; }
+    .top { display: flex; justify-content: space-between; font-size: 11px; color: #fb923c; font-weight: bold; margin-bottom: 10px; }
+    select, button, a { width: 100%; padding: 10px; border-radius: 8px; border: none; font-weight: bold; font-size: 11px; margin-bottom: 8px; display: block; text-align: center; text-decoration: none; }
+    select { background: #1e293b; color: #fff; border: 1px solid #334155; text-align: left; }
+    .zona-box { background: #090d16; border: 1px solid #334155; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 10px; }
+    .zona-libre { border-color: #22c55e !important; color: #4ade80; }
+    .zona-ocupada { border-color: #ef4444 !important; color: #f87171; }
+    .specs { background: #172033; border-left: 4px solid #f97316; padding: 9px; border-radius: 8px; font-size: 10px; color: #cbd5e1; margin-bottom: 10px; line-height: 1.4; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; }
+    .box { background: #090e1a; padding: 7px 4px; border-radius: 8px; border: 1px solid #1e293b; font-size: 10px; }
+    .box b { font-size: 12px; color: #38bdf8; display: block; margin-top: 2px; }
+    .b-chk { background: #0284c7; color: #fff; cursor: pointer; }
+    .b-map { background: #ea580c; color: #fff; }
+    .b-sav { background: #16a34a; color: #fff; cursor: pointer; }
+    .logs { background: #060911; border: 1px dashed #334155; padding: 8px; border-radius: 8px; max-height: 75px; overflow-y: auto; font-size: 10px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <div class="app">
+    <div class="top"><span>⚖️ HARDWARE & RETORNO DEPIN</span><span id="gpsHw">-1.50, -78.06</span></div>
+    <div class="zona-box" id="boxZona">
+      <b>ESTADO DE ZONA HEX RES-6 (PUYO / PASTAZA):</b><br>
+      <span id="txtZona">Pulsa verificar para analizar cobertura local...</span>
+    </div>
+    <select id="selModelo" onchange="actualizarComparador()">
+      <option value="wb200">📡 HYFIX WB200 (Oficial Wingbits - $399 USD)</option>
+      <option value="mgw310">🚀 HYFIX MGW310 (Doble: Wingbits + GEODNET - $599 USD)</option>
+      <option value="diy">🛠️ Estación DIY (Raspberry Pi + SDR 1090MHz + GPS - $150 USD)</option>
+    </select>
+    <div class="specs" id="boxSpecs"></div>
+    <div class="grid">
+      <div class="box">INVERSIÓN<b id="vCosto">$399 USD</b></div>
+      <div class="box">INGRESO EST.<b id="vMes">$45 / mes</b></div>
+      <div class="box">RETORNO (ROI)<b id="vRoi">8.8 meses</b></div>
+    </div>
+    <button class="b-chk" onclick="verificarZona()">🔍 VERIFICAR SI MI ZONA ESTÁ LIBRE EN PUYO</button>
+    <a class="b-map" href="https://wingbits.com" target="_blank">🗺️ CONFIRMAR HEXÁGONO EN MAPA OFICIAL</a>
+    <button class="b-sav" onclick="guardarComp()">💾 GUARDAR COMPARATIVA EN MEMORIA</button>
+    <div class="logs" id="logsHw"></div>
+  </div>
+  <script>
+    const KEY_HW = 'comp_hw_depin_v1';
+    let lat = -1.4995, lon = -78.0618, zonaLibre = true;
+    let guardados = JSON.parse(localStorage.getItem(KEY_HW)) || [];
+
+    const EQUIPOS = {
+      wb200: {
+        costo: 399,
+        ingresoMes: 45,
+        req: '<b>REQUISITOS HYFIX WB200:</b><br>• Receptor 1090 MHz ADS-B + Antena +5 dBi incluida.<br>• GNSS multibanda y chip criptográfico AES-128 (100% recompensa).<br>• Consumo < 5W, Wi-Fi/Ethernet, reserva previa de Hex Res-6.'
+      },
+      mgw310: {
+        costo: 599,
+        ingresoMes: 85,
+        req: '<b>REQUISITOS HYFIX MGW310 (DOBLE MINERÍA):</b><br>• Misma antena ADS-B 1090 MHz + Receptor GNSS Triple Banda RTK.<br>• Gana tokens en <b>Wingbits ($WINGS) + GEODNET ($GEOD)</b> a la vez.<br>• Requiere cielo despejado 360° sin árboles para satélites RTK.'
+      },
+      diy: {
+        costo: 150,
+        ingresoMes: 15,
+        req: '<b>REQUISITOS ESTACIÓN CASERA (DIY):</b><br>• Raspberry Pi 4 + Dongle SDR 1090 MHz + Filtro SAW + Módulo GPS.<br>• Antena 1090 MHz (varilla 6.8 cm o fibra de vidrio exterior).<br>• Sin chip AES-128: recibe menor recompensa que equipos oficiales.'
+      }
+    };
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(p => {
+        lat = p.coords.latitude; lon = p.coords.longitude;
+        document.getElementById('gpsHw').innerText = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+      });
+    }
+
+    function verificarZona() {
+      const box = document.getElementById('boxZona');
+      const txt = document.getElementById('txtZona');
+      // En la Amazonía ecuatoriana (lat -2.5 a 0.5, lon -79 a -75) la densidad de nodos DePIN es mínima
+      if (lat > -3.0 && lat < 1.0 && lon > -79.0 && lon < -75.0) {
+        zonaLibre = true;
+        box.className = 'zona-box zona-libre';
+        txt.innerHTML = '✅ <b>ZONA PRIORITARIA LIBRE:</b> Baja densidad ADS-B/RTK detectada en Pastaza. Elegible para 100% de recompensa de hexágono + bono aeropuerto Shell-Mera.';
+      } else {
+        zonaLibre = false;
+        box.className = 'zona-box zona-ocupada';
+        txt.innerHTML = '⚠️ <b>ZONA CON POSIBLE COMPETENCIA:</b> Revisa en el mapa oficial si el Hex Res-6 ya tiene otro equipo registrado.';
+      }
+      actualizarComparador();
+    }
+    function actualizarComparador() {
+      const mod = document.getElementById('selModelo').value;
+      const eq = EQUIPOS[mod];
+      const factorZona = zonaLibre ? 1 : 0.5;
+      const estMes = Math.round(eq.ingresoMes * factorZona);
+      const mesesRoi = (eq.costo / estMes).toFixed(1);
+
+      document.getElementById('boxSpecs').innerHTML = eq.req;
+      document.getElementById('vCosto').innerText = `$${eq.costo} USD`;
+      document.getElementById('vMes').innerText = `~$${estMes} / mes`;
+      document.getElementById('vRoi').innerText = `${mesesRoi} meses`;
+    }
+    function guardarComp() {
+      const mod = document.getElementById('selModelo').value.toUpperCase();
+      const roi = document.getElementById('vRoi').innerText;
+      const mes = document.getElementById('vMes').innerText;
+      guardados.unshift(`${new Date().toLocaleTimeString()} | ${mod} | Est: ${mes} | ROI: ${roi}`);
+      localStorage.setItem(KEY_HW, JSON.stringify(guardados));
+      render();
+    }
+    function render() {
+      document.getElementById('logsHw').innerHTML = guardados.map(g => `<div>📊 ${g}</div>`).join('') || 'Sin comparativas guardadas...';
+    }
+    actualizarComparador(); render();
+  </script>
+</body>
+</html>

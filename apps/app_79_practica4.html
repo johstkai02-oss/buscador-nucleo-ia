@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#130c04;color:#fef3c7;max-width:680px;margin:auto;padding:16px}
+h1{color:#fbbf24;font-size:1.25em;text-align:center}.card{background:#241709;border:1px solid #f59e0b;padding:14px;border-radius:12px;margin-bottom:14px}
+input{width:100%;padding:12px;margin:6px 0 10px;border-radius:8px;border:1px solid #92400e;background:#0d0802;color:#fff;font-family:monospace;font-size:15px}
+button{width:100%;padding:13px;background:#f59e0b;color:#271502;border:none;border-radius:10px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+.btn-sec{background:#36220c;color:#fcd34d;border:1px solid #f59e0b}
+.comp{background:#0d0802;padding:10px;border-radius:8px;font-family:monospace;font-size:13px;margin-top:8px;word-break:break-all;line-height:1.6}
+.mut{background:#ef4444;color:#fff;padding:1px 4px;border-radius:4px;font-weight:bold}
+</style></head><body><h1>🧬 Práctica 4: Detección de Mutaciones Puntuales</h1>
+<div class="card"><b style="color:#fcd34d">1️⃣ Secuencia de Referencia (Gen Sano):</b>
+<input type="text" id="sano" value="ATGGCTCAAGCCGCGCGC">
+<b style="color:#fca5a5">2️⃣ Muestra del Estudiante (Con Mutación en base 7: C ➔ T):</b>
+<input type="text" id="mutado" value="ATGGCTTAAGCCGCGCGC">
+<button type="button" class="btn-sec" onclick="document.getElementById('mutado').value='ATGGCTTAAGCCGCGCGC'">Restaurar Mutación Sin Sentido (STOP)</button>
+<button type="button" onclick="comparar()">🔍 Detectar Mutación y Comparar Proteínas</button>
+</div>
+<div class="card" id="res" style="display:none">
+<div id="alerta" style="font-size:0.95em;margin-bottom:8px"></div>
+<div class="comp"><b>Comparación Base por Base:</b><div id="mapa" style="margin-top:4px"></div></div>
+<div class="comp"><b style="color:#34d399">Proteína Original (Sana):</b><div id="p-sana" style="margin-top:4px"></div></div>
+<div class="comp"><b style="color:#f87171">Proteína Resultante (Mutada):</b><div id="p-mut" style="margin-top:4px"></div></div>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><a href="/practica3.html" style="color:#fcd34d">⬅ Práctica 3</a><a href="/panel_bio.html" style="color:#fcd34d">🏠 Panel Principal</a></div>
+<script>
+const G={UUU:'Phe',UUC:'Phe',UUA:'Leu',UUG:'Leu',CUU:'Leu',CUC:'Leu',CUA:'Leu',CUG:'Leu',AUU:'Ile',AUC:'Ile',AUA:'Ile',AUG:'Met(Inicio)',GUU:'Val',GUC:'Val',GUA:'Val',GUG:'Val',UCU:'Ser',UCC:'Ser',UCA:'Ser',UCG:'Ser',CCU:'Pro',CCC:'Pro',CCA:'Pro',CCG:'Pro',ACU:'Thr',ACC:'Thr',ACA:'Thr',ACG:'Thr',GCU:'Ala',GCC:'Ala',GCA:'Ala',GCG:'Ala',UAU:'Tyr',UAC:'Tyr',UAA:'STOP',UAG:'STOP',CAU:'His',CAC:'His',CAA:'Gln',CAG:'Gln',AAU:'Asn',AAC:'Asn',AAA:'Lys',AAG:'Lys',GAU:'Asp',GAC:'Asp',GAA:'Glu',GAG:'Glu',UGU:'Cys',UGC:'Cys',UGA:'STOP',UGG:'Trp',CGU:'Arg',CGC:'Arg',CGA:'Arg',CGG:'Arg',AGU:'Ser',AGC:'Ser',AGA:'Arg',AGG:'Arg',GGU:'Gly',GGC:'Gly',GGA:'Gly',GGG:'Gly'};
+function trad(adn){
+  const arn=adn.replace(/T/g,'U'); let r=[];
+  for(let i=0;i<=arn.length-3;i+=3){ const aa=G[arn.slice(i,i+3)]||'???'; r.push(aa); if(aa==='STOP')break; }
+  return r.join(' - ');
+}
+function comparar(){
+  const a=document.getElementById('sano').value.toUpperCase().replace(/[^ATCG]/g,'');
+  const b=document.getElementById('mutado').value.toUpperCase().replace(/[^ATCG]/g,'');
+  if(!a||!b)return alert('Completa ambas secuencias');
+  let dif=0, html=''; const max=Math.max(a.length,b.length);
+  for(let i=0;i<max;i++){
+    if(a[i]===b[i]){ html+=`<span style="color:#94a3b8">${b[i]}</span>`; }
+    else{ dif++; html+=`<span class="mut" title="Posición ${i+1}: ${a[i]||'-'} -> ${b[i]||'-'}">${b[i]||'_'}</span>`; }
+  }
+  const ps=trad(a), pm=trad(b);
+  fetch('/cgi-bin/guardar.sh?nom=Practica4_Mutacion&adn='+b);
+  document.getElementById('res').style.display='block';
+  document.getElementById('alerta').innerHTML=dif>0?`⚠️ Se detectaron <b>${dif} mutación(es)</b> (marcadas en rojo). ${pm.includes('STOP')?'<b style="color:#f87171">¡Mutación Sin Sentido (STOP prematuro)!</b>':''}`:'✅ Las secuencias son idénticas (Sin mutaciones).';
+  document.getElementById('mapa').innerHTML=html;
+  document.getElementById('p-sana').textContent=ps;
+  document.getElementById('p-mut').textContent=pm;
+}
+</script></body></html>

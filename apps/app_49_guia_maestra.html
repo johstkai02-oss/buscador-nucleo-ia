@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual Operativo y Comercial - Núcleo Pastaza</title>
+<style>
+  body{background:#090d16;color:#f8fafc;font-family:sans-serif;padding:14px;max-width:700px;margin:auto}
+  .c{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:15px;margin-bottom:12px}
+  h1,h2{color:#34d399;margin:0 0 8px}
+  p,li{line-height:1.5;color:#cbd5e1;font-size:.95rem}
+  .btn{display:block;width:100%;padding:12px;background:#0284c7;color:#fff;border:none;border-radius:9px;font-weight:bold;text-align:center;text-decoration:none;margin-top:10px;cursor:pointer}
+  @media print{
+    body{background:#fff;color:#000;padding:0}
+    .c{background:#fff;border:1px solid #000;color:#000;page-break-inside:avoid}
+    h1,h2{color:#000}
+    p,li{color:#000}
+    .no-print{display:none}
+  }
+</style></head><body>
+<h1>📘 Guía Central del Sistema Offline</h1>
+<div class="c">
+  <h2>1. ¿Cómo funciona y cuál es su lógica?</h2>
+  <p>Es un servidor local autónomo que opera 100 % sin internet. Une captura de sensores físicos (GPS, brújula y clima), firma criptográfica SHA-256 para evitar alteraciones y base de datos SQLite local para registrar operaciones en zonas sin cobertura.</p>
+</div>
+<div class="c">
+  <h2>2. ¿Para qué sirve en la práctica en Pastaza?</h2>
+  <ul>
+    <li><b>Acopio Agrícola:</b> Registro de cosechas (cacao, plátano, pitahaya, guayusa) en comunidades sin red celular.</li>
+    <li><b>Trazabilidad de Origen:</b> Certificación con ubicación GPS y sello digital de qué finca salió cada lote.</li>
+    <li><b>Comercio Rural:</b> Caja, recibos e inventario offline para tiendas y centros de acopio.</li>
+  </ul>
+</div>
+<div class="c">
+  <h2>3. ¿Cómo se usa paso a paso?</h2>
+  <ol>
+    <li>Iniciar el núcleo local y abrir <b>http://127.0.0.1:8090</b> en el navegador.</li>
+    <li>En campo: abrir <b>/telemetria</b>, capturar GPS/brújula y guardar con sello SHA-256.</li>
+    <li>En oficina/acopio: validar tramas remotas LoRa y respaldar la contabilidad en <b>/caja</b>.</li>
+  </ol>
+</div>
+<div class="c">
+  <h2>4. Modelo de Negocio e Ingresos</h2>
+  <ul>
+    <li><b>Kioscos Offline:</b> Instalación de punto de cobro e inventario sin internet en tiendas rurales.</li>
+    <li><b>Trazabilidad para Asociaciones:</b> Registro de lotes y pasaporte QR para productores locales.</li>
+    <li><b>Proyectos Piloto GAD / Juntas:</b> Levantamiento productivo y registro comunitario offline.</li>
+  </ul>
+</div>
+<div class="no-print">
+  <button class="btn" onclick="window.print()">🖨️ Imprimir Guía / Guardar PDF</button>
+  <a href="/" class="btn" style="background:#10b981;color:#042f2e">⬅ Volver al Núcleo Principal</a>
+</div>
+</body></html>

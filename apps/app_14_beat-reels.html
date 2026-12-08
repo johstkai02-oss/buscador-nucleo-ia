@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>BeatReels Studio</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+  body{background:#000;color:#fff;overflow:hidden;width:100vw;height:100vh}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+  .hud{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:rgba(10,15,28,0.9);border:1px solid #00ffcc;border-radius:14px;padding:12px;z-index:10;transition:opacity 0.3s}
+  h1{font-size:12px;color:#00ffcc;text-align:center;margin-bottom:8px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  button{border:none;border-radius:8px;padding:10px;font-size:11px;font-weight:bold;color:#fff}
+  .b-mic{background:#db2777}.b-rec{background:#dc2626}.b-mod{background:#7c3aed}.b-col{background:#059669}
+  label{font-size:10px;color:#94a3b8;display:block;margin-bottom:4px}
+  input[type=range]{width:100%;height:20px}
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud">
+  <h1>BEAT REELS STUDIO | VERTICAL</h1>
+  <div class="grid">
+    <button class="b-mic" id="bMic">🎙️ ACTIVAR AUDIO</button>
+    <button class="b-rec" id="bRec">⏺️ MODO LIMPIO</button>
+    <button class="b-mod" id="bMod">ESTILO: PULSO</button>
+    <button class="b-col" id="bCol">PALETA: NEÓN</button>
+  </div>
+  <label id="lblSens">BAJOS: 2.2x</label>
+  <input type="range" id="rSens" min="0.5" max="5" step="0.1" value="2.2">
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let w,h,audioCtx,analyser,dataArray,isListening=false,mode=0,palette=0,sens=2.2,clean=false;
+const palettes=[['#00ffcc','#7c3aed','#db2777'],['#f59e0b','#ef4444','#fde047'],['#38bdf8','#818cf8','#e879f9']];
+const modes=['PULSO','ONDAS','BARRAS'];
+
+function resize(){w=cv.width=window.innerWidth;h=cv.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+
+document.getElementById('bMic').onclick=async()=>{
+  if(!audioCtx){
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioCtx=new AudioContext();analyser=audioCtx.createAnalyser();analyser.fftSize=256;
+    audioCtx.createMediaStreamSource(s).connect(analyser);
+    dataArray=new Uint8Array(analyser.frequencyBinCount);
+  }
+  isListening=!isListening;
+  document.getElementById('bMic').textContent=isListening?'⏹️ PARAR':'🎙️ ACTIVAR AUDIO';
+};
+document.getElementById('bMod').onclick=()=>{mode=(mode+1)%modes.length;document.getElementById('bMod').textContent='ESTILO: '+modes[mode];};
+document.getElementById('bCol').onclick=()=>{palette=(palette+1)%palettes.length;};
+document.getElementById('rSens').oninput=(e)=>{sens=parseFloat(e.target.value);document.getElementById('lblSens').textContent='BAJOS: '+sens.toFixed(1)+'x';};
+
+document.getElementById('bRec').onclick=(e)=>{e.stopPropagation();clean=true;document.getElementById('hud').style.opacity='0';document.getElementById('hud').style.pointerEvents='none';};
+document.body.onclick=()=>{if(clean){clean=false;document.getElementById('hud').style.opacity='1';document.getElementById('hud').style.pointerEvents='auto';}};
+
+function draw(){
+  requestAnimationFrame(draw);
+  ctx.fillStyle='rgba(0,0,0,0.2)';ctx.fillRect(0,0,w,h);
+  let bass=0;
+  if(isListening&&analyser){analyser.getByteFrequencyData(dataArray);for(let i=0;i<12;i++)bass+=dataArray[i];bass=(bass/12/255)*sens;}
+  const cols=palettes[palette],cx=w/2,cy=h/2;
+  if(mode===0){
+    for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(cx,cy,40+(bass*140)+(i*25),0,Math.PI*2);ctx.strokeStyle=cols[i];ctx.lineWidth=4+bass*8;ctx.stroke();}
+  }else if(mode===1){
+    for(let i=0;i<3;i++){ctx.beginPath();ctx.strokeStyle=cols[i];ctx.lineWidth=3;for(let y=0;y<h;y+=10){let x=cx+Math.sin(y*0.02+Date.now()*0.005+i)*(30+bass*120);y===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}ctx.stroke();}
+  }else{
+    const bars=32,step=h/bars;
+    for(let i=0;i<bars;i++){let val=isListening&&dataArray?(dataArray[i]/255)*sens*(w*0.4):10;ctx.fillStyle=cols[i%cols.length];ctx.fillRect(cx-val,i*step,val*2,step-3);}
+  }
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enciclopedia Táctil</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: system-ui, sans-serif; background: #121212; color: #e0e0e0; max-width: 800px; margin: auto; padding: 14px; }
+  h1 { color: #4db6ac; text-align: center; font-size: 1.4em; }
+  .btn-sub { display: block; text-align: center; padding: 14px; background: #1f2d2b; color: #80cbc4; text-decoration: none; border-radius: 10px; font-weight: bold; border: 1px solid #4db6ac; margin-bottom: 14px; }
+  input { width: 100%; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #333; background: #1e1e1e; color: #fff; margin-bottom: 14px; }
+  .entrada { background: #1e1e1e; padding: 14px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid #4db6ac; cursor: pointer; }
+  .entrada:active { background: #2a2f2f; transform: scale(0.99); }
+  .top-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .termino { font-size: 1.2em; font-weight: bold; color: #80cbc4; }
+  .tag { font-size: 0.75em; color: #4db6ac; background: #162624; padding: 3px 8px; border-radius: 12px; }
+  .resumen { font-size: 0.98em; color: #ccc; line-height: 1.4; }
+  .detalle-oculto { display: none; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); padding: 18px; align-items: center; justify-content: center; z-index: 99; }
+  .modal-box { background: #1e1e1e; border: 1px solid #4db6ac; border-radius: 14px; padding: 20px; max-width: 500px; width: 100%; }
+  .m-tit { font-size: 1.35em; font-weight: bold; color: #80cbc4; margin-bottom: 10px; }
+  .m-txt { line-height: 1.6; margin-bottom: 18px; color: #f0f0f0; }
+  .m-btn { width: 100%; padding: 12px; background: #4db6ac; color: #121212; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; }
+</style>
+</head>
+<body>
+<h1>Enciclopedia Offline</h1>
+<a href="espanol_nativo/diccionario_espanol.html" class="btn-sub">📖 Diccionario Español Nativo (A–Z)</a>
+<input type="text" id="buscador" oninput="filtrar()" placeholder="Buscar término...">
+<div id="lista">
+<div class="entrada" onclick="ver(this)"><div class="top-card"><span class="termino">Algoritmo</span><span class="tag">Ver más ›</span></div><div class="resumen">Pasos ordenados para resolver un problema.</div><div class="detalle-oculto">Conjunto ordenado, finito y sistemático de instrucciones que permite realizar cálculos y resolver problemas. Ejemplo: una receta de cocina o el ordenamiento alfabético de este diccionario.</div></div>
+<div class="entrada" onclick="ver(this)"><div class="top-card"><span class="termino">HTML</span><span class="tag">Ver más ›</span></div><div class="resumen">Lenguaje base para estructurar páginas web.</div><div class="detalle-oculto">Siglas de HyperText Markup Language. Usa etiquetas como <div> o <p> para organizar texto, botones y enlaces en cualquier navegador sin conexión.</div></div>
+<div class="entrada" onclick="ver(this)"><div class="top-card"><span class="termino">iSH</span><span class="tag">Ver más ›</span></div><div class="resumen">Terminal Linux Alpine dentro de iOS.</div><div class="detalle-oculto">Emulador x86 en modo usuario que permite ejecutar scripts de shell, manipular archivos .txt y crear herramientas offline en iPhone y iPad.</div></div>
+<div class="entrada" onclick="ver(this)"><div class="top-card"><span class="termino">Kernel</span><span class="tag">Ver más ›</span></div><div class="resumen">Núcleo central de un sistema operativo.</div><div class="detalle-oculto">Gestiona directamente el procesador (CPU), la memoria RAM y el hardware, sirviendo de puente seguro entre las aplicaciones y los circuitos físicos.</div></div>
+<div class="entrada" onclick="ver(this)"><div class="top-card"><span class="termino">Linux</span><span class="tag">Ver más ›</span></div><div class="resumen">Sistema operativo libre y multiplataforma.</div><div class="detalle-oculto">Creado por Linus Torvalds en 1991. Impulsa servidores, teléfonos Android, supercomputadoras y entornos ligeros como Alpine en iSH.</div></div>
+</div>
+<div class="modal" id="modal" onclick="this.style.display='none'">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="m-tit" id="mTit"></div>
+    <div class="m-txt" id="mTxt"></div>
+    <button class="m-btn" onclick="document.getElementById('modal').style.display='none'">Cerrar</button>
+  </div>
+</div>
+<script>
+function ver(el) {
+  document.getElementById('mTit').innerText = el.querySelector('.termino').innerText;
+  document.getElementById('mTxt').innerText = el.querySelector('.detalle-oculto').innerText;
+  document.getElementById('modal').style.display = 'flex';
+}
+function filtrar() {
+  let q = document.getElementById('buscador').value.toLowerCase();
+  let cards = document.getElementsByClassName('entrada');
+  for (let i = 0; i < cards.length; i++) {
+    cards[i].style.display = cards[i].innerText.toLowerCase().includes(q) ? '' : 'none';
+  }
+}
+</script>
+</body>
+</html>

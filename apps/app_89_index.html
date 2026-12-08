@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Núcleo IA & AgroTech</title><style>
+body{font-family:system-ui;background:#0f172a;color:#fff;padding:20px;max-width:480px;margin:auto;text-align:center}
+a,button{display:block;width:100%;padding:15px;margin:10px 0;border-radius:12px;color:#fff;text-decoration:none;font-weight:bold;font-size:15px;border:none;cursor:pointer;box-sizing:border-box}
+</style><link rel="manifest" href="manifest.json"></head><body>
+<h2>🧠 Núcleo IA <h2>🧠 Núcleo IA & AgroTech</h2> AgroTech</h2>
+<div id="pwa_badge" style="background:#064e3b;color:#6ee7b7;padding:7px;border-radius:8px;font-size:12px;font-weight:bold;margin-bottom:8px;border:1px solid #10b981">🛡️ Autonomía Total: 100% Offline Listo (Sin Internet)</div>
+<p id="ubi" style="color:#94a3b8;font-size:14px">Estación Base Autónoma 100% Offline — Amazonía & Ecuador</p>
+<button onclick="gps()" style="background:#334155;font-size:13px;padding:10px">📍 Detectar Coordenadas GPS en Campo</button>
+<a href="modulos/gemelo_3d.html" style="background:#7c3aed">🌌 Matriz 3D Audio-Foto</a>
+<a href="modulos/mapeo_superficie.html" style="background:#0284c7">🧭 Estación Topográfica 3D (1m)</a>
+<a href="modulos/simulador_video.html" style="background:#9333ea">▶️ Ver Video Demo Automático (60s)</a>
+<a href="modulos/folleto_comercial.html" style="background:#059669">📄 Ficha Comercial & Precios</a>
+<a href="modulos/edge_agro_ai.html" style="background:#16a34a">🌿 Probar Edge AI Plagas (Cacao/Café)</a>
+<a href="modulos/trazabilidad_qr.html" style="background:#0284c7">🏷️ Probar Pasaporte QR & AgroPay</a>
+<script>
+function gps(){
+  ubi.textContent="🛰️ Buscando satélites GPS...";
+  navigator.geolocation.getCurrentPosition(
+    p=>ubi.textContent=`📍 GPS Activo: ${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)} (±${Math.round(p.coords.accuracy)}m)`,
+    ()=>ubi.textContent="⚠️ Activa el permiso de Ubicación en Safari para ver coordenadas"
+  );
+}
+</script><script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");</script></body></html>

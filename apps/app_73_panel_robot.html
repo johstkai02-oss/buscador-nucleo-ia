@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+  *{box-sizing:border-box}body{font-family:system-ui;background:#090d16;color:#f8fafc;max-width:600px;margin:auto;padding:16px}
+  .volver{display:inline-block;padding:10px 14px;background:#1e293b;color:#38bdf8;text-decoration:none;border-radius:8px;font-weight:bold;margin-bottom:10px}
+  h1{color:#f59e0b;text-align:center;font-size:1.35em}
+  input[type="text"]{width:100%;padding:12px;background:#1e293b;border:1px solid #475569;color:#38bdf8;border-radius:8px;font-family:monospace;font-size:16px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .btn{padding:16px;border:none;border-radius:10px;font-weight:bold;font-size:15px}
+  .on{background:#10b981;color:#052e16}.off{background:#334155;color:#fff}.stop{grid-column:span 2;background:#dc2626;color:#fff;font-size:17px}
+  .servo{background:#1e293b;padding:14px;border-radius:10px;margin-bottom:14px;border-left:4px solid #f59e0b}
+  .log{background:#020617;border:1px solid #334155;padding:12px;border-radius:8px;font-family:monospace;font-size:13px;color:#fcd34d;min-height:80px;white-space:pre-wrap}
+</style></head><body>
+<a href="../app_servicios.html" class="volver">← Fábrica Servicios</a>
+<h1>⚙️ Control Hardware & Robótica</h1>
+<input type="text" id="ipPlaca" value="192.168.1.50">
+<div class="grid">
+  <button class="btn on" onclick="orden('/rele1/on','MOTOR ENCENDIDO')">⚡ Encender</button>
+  <button class="btn off" onclick="orden('/rele1/off','MOTOR APAGADO')">⏹ Apagar</button>
+  <button class="btn stop" onclick="orden('/emergencia','PARADA DE EMERGENCIA')">🛑 PARADA EMERGENCIA</button>
+</div>
+<div class="servo">
+  <b>🦾 Servo: <span id="ang" style="color:#f59e0b;">90°</span></b>
+  <input type="range" min="0" max="180" value="90" style="width:100%;margin-top:10px;" oninput="servo(this.value)">
+</div>
+<div class="log" id="consola">Listo. Esperando orden táctil...</div>
+<script>
+function orden(ruta, txt) {
+  const ip = document.getElementById('ipPlaca').value.trim();
+  const url = "http://" + ip + ruta;
+  const h = new Date().toLocaleTimeString('es-EC');
+  const c = document.getElementById('consola');
+  c.textContent = "[" + h + "] " + txt + " -> " + url + "\n" + c.textContent;
+  fetch(url, { mode: 'no-cors' }).catch(() => {});
+}
+function servo(g) {
+  document.getElementById('ang').innerText = g + "°";
+  orden('/servo?pos=' + g, 'SERVO ' + g + '°');
+}
+</script></body></html>

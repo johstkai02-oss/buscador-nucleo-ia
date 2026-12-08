@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>bio-tour-bitsUHz</title>
+<style>
+  body { margin: 0; background: #030508; color: #00ffcc; font-family: monospace; overflow: hidden; }
+  canvas { display: block; }
+  #hud { position: absolute; top: 15px; left: 15px; right: 15px; display: flex; justify-content: space-between; pointer-events: none; font-size: 13px; }
+  #controles { position: absolute; bottom: 25px; width: 100%; display: flex; justify-content: center; gap: 10px; }
+  button { background: rgba(0, 255, 204, 0.1); border: 1px solid #00ffcc; color: #00ffcc; padding: 10px 16px; border-radius: 6px; font-family: monospace; font-weight: bold; }
+  button.activo { background: #00ffcc; color: #030508; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div>ESTADO: <span id="estado">REPOSO</span></div>
+  <div>NÚCLEO: <span id="fps">60</span> Hz</div>
+</div>
+<canvas id="lienzo"></canvas>
+<div id="controles">
+  <button onclick="cambiarEstado('REPOSO', 0.2)" id="btn-REPOSO" class="activo">REPOSO</button>
+  <button onclick="cambiarEstado('CRUCERO', 2.5)" id="btn-CRUCERO">CRUCERO</button>
+  <button onclick="cambiarEstado('WARP_50X', 18.0)" id="btn-WARP_50X">WARP 50X</button>
+</div>
+<script>
+const canvas = document.getElementById('lienzo');
+const ctx = canvas.getContext('2d');
+let w, h, velocidad = 0.2, estadoActual = 'REPOSO', activo = true;
+const nodos = Array.from({length: 70}, () => ({
+  x: (Math.random() - 0.5) * 1000,
+  y: (Math.random() - 0.5) * 1000,
+  z: Math.random() * 1000
+}));
+
+function ajustar() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', ajustar);
+ajustar();
+
+// Ahorro térmico: detiene el cálculo si minimizas el navegador
+document.addEventListener('visibilitychange', () => { activo = !document.hidden; if(activo) loop(); });
+
+function cambiarEstado(nuevo, vel) {
+  estadoActual = nuevo;
+  velocidad = vel;
+  document.getElementById('estado').innerText = nuevo;
+  document.querySelectorAll('button').forEach(b => b.classList.remove('activo'));
+  document.getElementById('btn-' + nuevo).classList.add('activo');
+}
+
+function loop() {
+  if (!activo) return;
+  ctx.fillStyle = 'rgba(3, 5, 8, 0.35)';
+  ctx.fillRect(0, 0, w, h);
+  const cx = w / 2, cy = h / 2;
+
+  nodos.forEach(n => {
+    n.z -= velocidad;
+    if (n.z <= 1) { n.z = 1000; n.x = (Math.random() - 0.5) * 1000; n.y = (Math.random() - 0.5) * 1000; }
+    const escala = 300 / n.z;
+    const px = cx + n.x * escala;
+    const py = cy + n.y * escala;
+    const tam = Math.max(1, (1 - n.z / 1000) * 4);
+
+    ctx.fillStyle = estadoActual === 'WARP_50X' ? '#ff007f' : '#00ffcc';
+    ctx.fillRect(px, py, tam, tam);
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

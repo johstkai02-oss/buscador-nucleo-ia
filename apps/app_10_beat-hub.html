@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BeatSuite - Estudio Web</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+  body{background:#060913;color:#fff;padding:20px;display:flex;flex-direction:column;align-items:center}
+  h1{font-size:16px;color:#00ffcc;margin:10px 0 4px;text-align:center}
+  p.sub{font-size:11px;color:#94a3b8;margin-bottom:20px;text-align:center}
+  .list{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+  a.card{display:block;background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px;text-decoration:none;color:#fff;transition:0.2s}
+  a.card:active{transform:scale(0.98);border-color:#00ffcc}
+  .tag{font-size:10px;color:#38bdf8;font-weight:bold;margin-bottom:4px}
+  .title{font-size:14px;font-weight:bold;margin-bottom:4px}
+  .desc{font-size:11px;color:#9ca3af;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <h1>⚡ BEAT SUITE STUDIO</h1>
+  <p class="sub">Herramientas de Audio y Visuales en Vivo</p>
+  <div class="list">
+    <a class="card" href="/beat-plasma/">
+      <div class="tag">VJ EN VIVO</div>
+      <div class="title">1. BeatPlasma VJ</div>
+      <div class="desc">Visuales reactivos al micrófono para fiestas, bares y proyectores.</div>
+    </a>
+    <a class="card" href="/beat-reel/">
+      <div class="tag">REDES SOCIALES</div>
+      <div class="title">2. BeatReels Studio</div>
+      <div class="desc">Modo vertical limpio sin botones para grabar TikToks y Reels.</div>
+    </a>
+    <a class="card" href="/beat-mp3/">
+      <div class="tag">AUDIO LOCAL</div>
+      <div class="title">3. BeatMP3 Player</div>
+      <div class="desc">Visualizador puro conectado a tus archivos MP3/WAV sin ruido externo.</div>
+    </a>
+    <a class="card" href="/beat-monitor/">
+      <div class="tag">CONTROL TÉCNICO</div>
+      <div class="title">4. BeatMonitor Audio</div>
+      <div class="desc">Medidor de decibelios y alerta de saturación (Clipping) para grabar voz.</div>
+    </a>
+    <a class="card" href="/beat-synth/">
+      <div class="tag">INSTRUMENTO</div>
+      <div class="title">5. BeatSynth Táctil</div>
+      <div class="desc">Sintetizador de ondas musicales y efectos al deslizar el dedo.</div>
+    </a>
+  </div>
+</body>
+</html>
+</a>

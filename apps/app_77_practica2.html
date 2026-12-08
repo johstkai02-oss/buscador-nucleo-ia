@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<style>
+*{box-sizing:border-box}body{font-family:system-ui;background:#061210;color:#ecfdf5;max-width:680px;margin:auto;padding:16px}
+h1{color:#34d399;font-size:1.25em;text-align:center}.card{background:#0d241e;border:1px solid #10b981;padding:14px;border-radius:12px;margin-bottom:14px}
+.bar-bg{background:#030a08;height:20px;border-radius:10px;overflow:hidden;margin:10px 0;border:1px solid #065f46}
+.bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981,#f59e0b);transition:0.4s}
+input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #065f46;background:#030a08;color:#fff;font-family:monospace;font-size:15px}
+button{width:100%;padding:13px;background:#10b981;color:#022c22;border:none;border-radius:10px;font-weight:bold;margin-bottom:8px;cursor:pointer}
+.btn-sec{background:#13332b;color:#6ee7b7;border:1px solid #10b981}
+.enlaces{font-family:monospace;font-size:13px;background:#030a08;padding:10px;border-radius:8px;line-height:1.6;word-break:break-all}
+.quiz{background:#030a08;border-left:4px solid #38bdf8;padding:10px;border-radius:8px;margin-top:10px;font-size:13px}
+</style></head><body><h1>🍃 Práctica 2: Baja Estabilidad A-T (Guayusa Amazónica)</h1>
+<div class="card"><b style="color:#6ee7b7">🌿 Secuencia Muestra: <i>Ilex guayusa</i> (Región Promotora A-T)</b>
+<input type="text" id="seq" value="ATGAAATTTAAATTTAAATAAT">
+<button type="button" class="btn-sec" onclick="document.getElementById('seq').value='ATGAAATTTAAATTTAAATAAT'">Restaurar Muestra Guayusa</button>
+<button type="button" onclick="analizarAT()">❄️ Analizar Enlaces Débiles A-T y Verificar Relé</button>
+</div>
+<div class="card" id="res" style="display:none">
+<div id="datos" style="font-size:0.95em;line-height:1.5"></div>
+<div class="bar-bg"><div class="bar-fill" id="barra"></div></div>
+<b style="font-size:12px;color:#a7f3d0">Mapa de Enlaces (= Doble A-T Débil | ≡ Triple G-C Fuerte):</b>
+<div class="enlaces" id="mapa"></div>
+<div class="quiz"><b>📝 Pregunta de Laboratorio:</b><br>¿Por qué esta región del ADN de la Guayusa se abre a menor temperatura (Tm)?<br>
+<button type="button" class="btn-sec" style="margin-top:8px;padding:8px" onclick="this.nextElementSibling.style.display='block'">Ver Respuesta Correcta</button>
+<div style="display:none;color:#fde047;margin-top:6px">✅ Porque los pares <b>A=T</b> tienen solo <b>2 puentes de hidrógeno</b>, requiriendo menos energía térmica para separarse que los pares G≡C (3 puentes).</div></div></div>
+<div style="display:flex;justify-content:space-between;font-size:14px"><a href="/practica1.html" style="color:#5eead4">⬅ Práctica 1</a><a href="/panel_bio.html" style="color:#5eead4">🏠 Panel Principal</a></div>
+<script>
+function analizarAT(){
+  const s=document.getElementById('seq').value.toUpperCase().replace(/[^ATCG]/g,'');
+  if(!s)return alert('Ingresa bases A, T, C, G');
+  const gc=(s.match(/[GC]/g)||[]).length, at=s.length-gc;
+  const pctGC=Math.round((gc/s.length)*100), pctAT=100-pctGC, tm=(2*at)+(4*gc);
+  let mapa='';
+  for(let b of s){ mapa+=(b==='A'||b==='T')?`<span style="color:#38bdf8">${b}=</span> `:`<span style="color:#f59e0b">${b}≡</span> `; }
+  let hw='<b style="color:#34d399">🟢 RELÉ APAGADO / EN ESPERA (GC ≤ 55%)</b>';
+  fetch('/cgi-bin/guardar.sh?nom=Practica2_Guayusa_AT&adn='+s);
+  if(pctGC<=55){ fetch('/cgi-bin/apagar.sh'); } else { hw='<b style="color:#f59e0b">⚡ UMBRAL SUPERADO -> Relé Activado</b>'; }
+  document.getElementById('res').style.display='block';
+  document.getElementById('barra').style.width=pctGC+'%';
+  document.getElementById('datos').innerHTML=`Longitud: <b>${s.length} pb</b> | Contenido A-T: <b>${pctAT}%</b> | Contenido GC: <b>${pctGC}%</b><br>Temperatura de Fusión (Tm): <b>${tm}°C</b> (Baja resistencia térmica)<br>${hw}`;
+  document.getElementById('mapa').innerHTML=mapa;
+}
+</script></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Oficina Central Operativa</title>
+<style>
+  body { background:#060911; color:#f1f5f9; font-family:system-ui,sans-serif; margin:0; padding:14px; padding-top:48px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:13px; margin-bottom:10px; }
+  h2 { color:#38bdf8; margin:0 0 6px 0; font-size:1.15rem; }
+  select, input { width:100%; padding:9px; background:#0f172a; color:#fff; border:1px solid #334155; border-radius:8px; font-size:0.9rem; box-sizing:border-box; margin-top:6px; }
+  button, a.btn { display:block; text-align:center; text-decoration:none; background:#0284c7; color:#fff; border:none; padding:12px; border-radius:9px; width:100%; font-weight:bold; font-size:0.92rem; margin-top:8px; box-sizing:border-box; }
+  .btn-green { background:#059669; }
+  .log { background:#020617; padding:9px; border-radius:8px; font-family:monospace; font-size:0.75rem; height:110px; overflow-y:auto; color:#94a3b8; }
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+  <h2>🏢 Oficina Central de Trabajo</h2>
+  <div class="card">
+    <small style="color:#94a3b8;">Elige tu puesto de trabajo:</small>
+    <select id="rol" onchange="renderOficina()">
+      <option value="admin">👑 Súper Admin (Control Total y Contratos)</option>
+      <option value="sub">🏪 Suscriptor (Abrir Caja Tienda / Farmacia)</option>
+      <option value="colab">🤝 Colaborador (Registrar Comercio Nuevo)</option>
+      <option value="editor">📢 Editor (Crear Publicidad Kioscos)</option>
+    </select>
+  </div>
+  <div id="areaTrabajo" class="card"></div>
+  <div class="card"><strong>Actividad Real Guardada:</strong><div class="log" id="log"></div></div>
+<script>
+function log(m) {
+  const l = document.getElementById("log");
+  l.innerHTML = `[${new Date().toLocaleTimeString()}] ${m}<br>` + l.innerHTML;
+  localStorage.setItem("oficina_log", l.innerHTML);
+}
+function guardarCliente() {
+  const n = document.getElementById("nomCli").value || "Comercio Nuevo";
+  log(`🤝 Cliente afiliado: ${n} | Comisión +$7.50 acreditada.`);
+  document.getElementById("nomCli").value = "";
+}
+function publicarAnuncio() {
+  const a = document.getElementById("txtAnuncio").value || "Oferta del día";
+  log(`📢 Publicidad activa en kioscos: "${a}" (+$10.00 pauta).`);
+  document.getElementById("txtAnuncio").value = "";
+}
+function renderOficina() {
+  const r = document.getElementById("rol").value;
+  const box = document.getElementById("areaTrabajo");
+  if (r === "admin") {
+    box.innerHTML = `<strong>👑 Herramientas de Administración:</strong>
+      <a class="btn btn-green" href="/app/fabrica_servicios_pro/index.html">🧾 Abrir Fábrica de Contratos y Facturas</a>
+      <a class="btn" href="/app/geopolitica_estructural/index.html">🇪🇨 Abrir Mapa Red Ecuador & Auditoría</a>
+      <a class="btn" style="background:#4f46e5;" href="/85">🎛️ Ir al Menú General (Portal 85)</a>
+      <a class="btn" style="background:#0d9488;" href="/app/super_admin_maestro/conector_rf.html">📡 Super-Ruta Conectora RF & Telemetría</a>`;
+  } else if (r === "sub") {
+    box.innerHTML = `<strong>🏪 Puesto de Venta del Suscriptor:</strong>
+      <a class="btn btn-green" href="/app/agropay/index.html">💵 Abrir Caja AgroPay (Cobros Offline)</a>
+      <a class="btn" href="/app/kiosco-pastaza/index.html">🛒 Abrir Sistema Kiosco / Inventario</a>`;
+  } else if (r === "colab") {
+    box.innerHTML = `<strong>🤝 Afiliar Nuevo Comercio (Gana 25%):</strong>
+      <input id="nomCli" placeholder="Nombre de Tienda, Farmacia o Ferretería">
+      <button class="btn-green" onclick="guardarCliente()">✅ Registrar Comercio y Cobrar Comisión</button>`;
+  } else {
+    box.innerHTML = `<strong>📢 Publicar Oferta en Pantallas (Gana 10%):</strong>
+      <input id="txtAnuncio" placeholder="Escribe la oferta o anuncio comercial">
+      <button class="btn-green" onclick="publicarAnuncio()">🚀 Publicar Anuncio Ahora</button>`;
+  }
+}
+document.getElementById("log").innerHTML = localStorage.getItem("oficina_log") || "Oficina operativa lista.<br>";
+renderOficina();
+</script></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central Maestra - Sistema Pastaza</title>
+<style>
+  body{background:#090d16;color:#f8fafc;font-family:sans-serif;padding:14px;max-width:480px;margin:auto}
+  h1{color:#34d399;text-align:center;font-size:1.3rem}
+  .btn{display:block;padding:14px;border-radius:12px;text-align:center;font-weight:bold;text-decoration:none;margin:8px 0;font-size:.96rem}
+</style></head><body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<h1>🎛️ Central Maestra del Sistema</h1>
+<a href="/controlador" class="btn" style="background:#9333ea;color:#fff">🧠 Controlador Central (Desvíos, Antifugas y Sync)</a>
+<a href="/mapa" class="btn" style="background:#0891b2;color:#fff">🗺️ Mapa Visual, Cercanía y Superficies (m²/ha)</a>
+<a href="/unificador" class="btn" style="background:#059669;color:#fff">🛡️ Unificador y Auditoría 100% Integridad</a>
+<a href="/caja" class="btn" style="background:#10b981;color:#042f2e">💵 Caja Contable y Respaldos</a>
+<a href="/agropay" class="btn" style="background:#0284c7;color:#fff">🏪 AgroPay, Kiosco y Tienda</a>
+<a href="/shell" class="btn" style="background:#0369a1;color:#fff">🛒 Mercado Universal / Nodo Shell</a>
+<a href="/socio" class="btn" style="background:#2563eb;color:#fff">👤 Registro de Socios y Cuentas</a>
+<a href="/telemetria" class="btn" style="background:#7c3aed;color:#fff">🛰️ Geosatelital (10 Niveles), GPS y Brújula</a>
+<a href="/trazabilidad" class="btn" style="background:#0d9488;color:#fff">🏷️ Pasaporte QR y Trazabilidad</a>
+<a href="/guia" class="btn" style="background:#f59e0b;color:#090d16">📘 Manual Operativo (Imprimir PDF)</a>
+<a href="/legal" class="btn" style="background:#1e293b;color:#94a3b8">⚖️ Licencia y Políticas Ecuador</a>
+</body></html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRONO AIRE</title>
+<style>
+body{margin:0;background:#090d16;color:#38bdf8;font-family:monospace;padding:15px;text-align:center}
+a{color:#38bdf8;text-decoration:none;border:1px solid #38bdf8;padding:5px 10px;border-radius:6px;font-size:12px}
+.box{position:relative;width:100%;max-width:340px;height:190px;margin:12px auto;border:2px solid #38bdf8;border-radius:12px;overflow:hidden}
+video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.6}
+.z{position:absolute;top:0;width:50%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px}
+#t{font-size:52px;font-weight:bold;color:#fff;margin:10px 0}
+button{background:#38bdf8;color:#000;border:none;padding:14px;width:100%;max-width:340px;border-radius:8px;font-weight:bold}
+</style></head><body>
+<div style="display:flex;justify-content:space-between"><a href="/app/fabrica_servicios_es/robotica/panel_robot.html">⬅ Portal 85</a><a href="/app/nucleo_ia_tech/matrix_os/index.html">💻 Matrix OS</a></div>
+<h3>⏱️ CRONÓMETRO EN EL AIRE</h3>
+<div class="box"><video id="v" autoplay playsinline></video><div class="z" style="left:0;border-right:1px dashed #38bdf8;color:#4ade80">✋ INICIAR / PAUSAR</div><div class="z" style="right:0;color:#f87171">✋ REINICIAR</div></div>
+<div id="t">00:00</div>
+<button id="b" onclick="go()">ACTIVAR SENSOR</button>
+<canvas id="c" width="64" height="48" style="display:none"></canvas>
+<script>
+const v=document.getElementById('v'),c=document.getElementById('c'),x=c.getContext('2d',{willReadFrequently:true});
+let prev=null,act=false,run=false,seg=0,cool=false;
+setInterval(()=>{if(run){seg++;let m=String(Math.floor(seg/60)).padStart(2,'0'),s=String(seg%60).padStart(2,'0');document.getElementById('t').innerText=m+':'+s;}},1000);
+async function go(){
+  v.srcObject=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:320,height:240}});
+  act=true;document.getElementById('b').style.display='none';loop();
+}
+function loop(){
+  if(!act)return;x.save();x.scale(-1,1);x.drawImage(v,-64,0,64,48);x.restore();
+  const cur=x.getImageData(0,0,64,48).data;
+  if(prev&&!cool){
+    let mI=0,mD=0;for(let y=0;y<48;y++)for(let j=0;j<64;j++){const i=(y*64+j)*4;if(Math.abs(cur[i]-prev[i])+Math.abs(cur[i+1]-prev[i+1])>80)j<32?mI++:mD++;}
+    if(mI>180&&mI>mD*1.5){cool=true;run=!run;setTimeout(()=>cool=false,1200);}
+    else if(mD>180&&mD>mI*1.5){cool=true;run=false;seg=0;document.getElementById('t').innerText="00:00";setTimeout(()=>cool=false,1200);}
+  }
+  prev=new Uint8ClampedArray(cur);requestAnimationFrame(loop);
+}
+</script></body></html>

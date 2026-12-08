@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro Regulado y Legal | AgroPay</title>
+<style>
+body{font-family:system-ui;background:#0f172a;color:#fff;padding:14px;max-width:480px;margin:auto}
+.card{background:#1e293b;padding:16px;border-radius:14px;border:1px solid #334155}
+h2{color:#10b981;margin:0 0 4px 0;font-size:1.2rem}
+p{color:#94a3b8;font-size:.8rem;margin:0 0 10px 0}
+label{display:block;font-size:.82rem;color:#cbd5e1;margin-top:9px;font-weight:600}
+select,input[type=text],input[type=number]{width:100%;padding:10px;margin-top:4px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:.95rem;box-sizing:border-box}
+input[readonly]{background:#064e3b;color:#6ee7b7;font-weight:bold;border-color:#10b981}
+.tabs,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:5px}
+.tabs3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:5px}
+.tab{padding:9px 4px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#94a3b8;font-weight:bold;font-size:.85rem;cursor:pointer}
+.tab.active{background:#10b981;color:#022c22;border-color:#10b981}
+button.submit,.btn{width:100%;padding:13px;margin-top:12px;border:none;border-radius:10px;background:#10b981;color:#064e3b;font-weight:bold;font-size:1rem;display:block;text-align:center;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.btn-sec{background:#334155;color:#fff}
+.ok{background:#064e3b;color:#6ee7b7;padding:10px;border-radius:8px;margin-bottom:10px;text-align:center;font-weight:bold}
+.legal-box{background:#0f172a;border:1px solid #334155;padding:10px;border-radius:8px;margin-top:10px;font-size:.76rem;color:#94a3b8}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);padding:16px;z-index:99;overflow-y:auto}
+.modal-in{background:#1e293b;border:1px solid #10b981;border-radius:12px;padding:16px;max-width:460px;margin:20px auto;font-size:.8rem;line-height:1.45;color:#e2e8f0}
+</style></head><body>
+<div class="card">
+<h2>🛡️ Registro Oficial Blindado</h2>
+<p>Cero fugas URL (POST) • Cumplimiento LOPDP Ecuador</p>
+<div id="msg"></div>
+<div id="qrBox" style="display:none;background:#fff;color:#000;padding:14px;border-radius:12px;text-align:center;margin-bottom:12px">
+<div style="font-weight:bold;font-size:.95rem;margin-bottom:6px" id="qrTitulo"></div>
+<div id="qrCanvas" style="display:flex;justify-content:center"></div>
+<div style="font-size:.75rem;color:#334155;margin-top:6px" id="qrSub"></div>
+</div>
+<form method="POST" action="/guardar_socio_seguro">
+<input type="hidden" name="bio" id="bioHash" value="SIN_BIO">
+<label>1. Alias AgroPay & Nombre Completo</label>
+<div class="grid2">
+<input type="text" name="uid" required placeholder="Alias: finca2" pattern="[a-zA-Z0-9_]+">
+<input type="text" name="nom" required placeholder="Nombre Completo">
+</div>
+<label>2. Documento Regulado</label>
+<input type="hidden" name="tdoc" id="tdoc" value="CI">
+<div class="tabs3">
+<button type="button" class="tab active" onclick="setDoc('CI',this)">🪪 Cédula</button>
+<button type="button" class="tab" onclick="setDoc('PAS',this)">🛂 Pasaporte</button>
+<button type="button" class="tab" onclick="setDoc('RUC',this)">🏢 RUC</button>
+</div>
+<input type="text" name="ced" id="ced" required inputmode="numeric" maxlength="10" minlength="10" pattern="[0-9]{10}" placeholder="1600123456">
+<label>3. Origen Demográfico</label>
+<input type="hidden" name="tipo_origen" id="tipo_origen" value="ECUADOR">
+<div class="tabs">
+<button type="button" class="tab active" onclick="setOrigen('ECUADOR',this)">🇪🇨 Ecuador (Postal)</button>
+<button type="button" class="tab" onclick="setOrigen('EXTRANJERO',this)">✈️ Extranjero</button>
+</div>
+<div id="bloqueEcuador">
+<div class="grid2"><div><label>1. Provincia (24)</label><select name="prov" id="prov" onchange="actCanton()"></select></div><div><label>2. Ciudad Capital</label><input type="text" id="ciudad_cap" readonly style="color:#6ee7b7;font-weight:bold;"></div></div>
+<div class="grid2"><div><label>3. Cantón / Sede</label><select name="canton" id="canton" onchange="actParroquia()"></select></div><div><label>4. Parroquia</label><select name="sec" id="sec" onchange="actParroquiaItems()"></select></div></div>
+<div class="grid2"><div><label>5. Pueblo / Comunidad / Aldea</label><input type="text" name="comunidad" id="comunidad" list="listaCom" placeholder="Elige o escribe"></div><div><label>6. Etnia / Tribu / Clan</label><input type="text" name="etnia" id="etnia" list="listaEtnia" placeholder="Ej: Kichwa / Shuar / Mestizo"></div></div>
+<datalist id="listaCom"></datalist>
+<datalist id="listaEtnia"><option value="Kichwa Amazónico"><option value="Shuar"><option value="Achuar"><option value="Waorani"><option value="Shiwiar"><option value="Zápara"><option value="Andoa"><option value="Cofán (A'i)"><option value="Siona"><option value="Secoya"><option value="Kichwa Sierra"><option value="Tsáchila"><option value="Chachi"><option value="Awá"><option value="Afroecuatoriano"><option value="Montubio"><option value="Mestizo"></datalist>
+<div class="grid2"><div><label>7. Habitantes (Nivel 1–10)</label><input type="number" name="habitantes" id="hab" value="5001" min="1" oninput="calcNivel()"></div><div><label>8. Orden Linaje Clan</label><select name="orden_clan" id="ordenClan" onchange="calcNivel()"><option value="pm">Paterno / Materno</option><option value="mp">Materno / Paterno</option></select></div></div>
+<div class="grid2"><div><label>9. Apellido 1 (Cabeza Clan)</label><input type="text" name="ap1" id="ap1" value="Barona" oninput="calcNivel()"></div><div><label>10. Apellido 2 (Cabeza Clan)</label><input type="text" name="ap2" id="ap2" value="Trujillo" oninput="calcNivel()"></div></div>
+<input type="hidden" name="rango_evolutivo" id="rangoVal" value="Nivel 6: Cantón">
+<div id="rangoBox" style="background:#064e3b;border:1px solid #10b981;color:#6ee7b7;padding:8px;border-radius:8px;font-size:.78rem;font-weight:bold;margin-top:6px;text-align:center;">Nivel 6: Cantón | Clan: Barona Trujillo</div>
+<script>
+function calcNivel(){
+  const h=parseInt(document.getElementById("hab").value||1);
+  const N=[[1,14,"Nivel 1: Clan (Familia Cabeza)"],[15,30,"Nivel 2: Tribu"],[31,80,"Nivel 3: Aldea (Offline/Indígena)"],[200,2500,"Nivel 4: Pueblo"],[2501,5000,"Nivel 5: Parroquia"],[5001,49999,"Nivel 6: Cantón"],[50000,499999,"Nivel 7: Ciudad"],[500000,2999999,"Nivel 8: Provincia"],[3000000,9999999,"Nivel 9: Estado de Comunidad"],[10000000,999999999,"Nivel 10: País"]];
+  let r=h<200?"Nivel 3: Aldea (En crecimiento)":"Nivel 10: País";
+  for(const [a,b,t] of N){if(h>=a&&h<=b){r=t;break;}}
+  const a1=document.getElementById("ap1").value.trim(), a2=document.getElementById("ap2").value.trim();
+  const c=document.getElementById("ordenClan").value==="pm"?`${a1} ${a2}`:`${a2} ${a1}`;
+  const out=`${r} | Clan: ${c.trim()}`;
+  document.getElementById("rangoBox").innerText=out;
+  document.getElementById("rangoVal").value=out;
+}
+</script>
+<button type="button" class="tab" style="width:100%;margin-top:8px;background:#0284c7;color:#fff;font-weight:bold;" onclick="gpsTelem()">📡 Fijar GPS en Sitio y Código Postal Nativo</button>
+<div id="gpsInfo" style="font-size:.75rem;color:#38bdf8;margin-top:4px;text-align:center;"></div>
+</div>
+<div id="bloqueExtranjero" style="display:none">
+<div class="grid2">
+<div><label>País de Origen</label><input type="text" name="pais_ext" placeholder="Ej: Alemania / EEUU"></div>
+<div><label>Estado / Ciudad</label><input type="text" name="ciud_ext" placeholder="Ej: Múnich / Miami"></div>
+</div>
+<label>Domicilio País Origen + Hospedaje Local</label>
+<input type="text" name="dom_ext" placeholder="Dirección país + Hotel en Shell/Puyo">
+</div>
+<div class="grid2">
+<div><label>📮 Código Postal Nativo</label><input type="text" name="postal" id="postal" value="160250" readonly></div>
+<div><label>📱 Teléfono / WhatsApp</label><input type="text" name="tel" inputmode="tel" required placeholder="+593991234567"></div>
+</div>
+<label>Dirección Domiciliaria Exacta</label>
+<input type="text" name="dir" required placeholder="Barrio Central, Calle y Referencia">
+<label>Saldo Inicial Billetera AgroPay ($ USD)</label>
+<input type="number" name="sal" inputmode="decimal" step="0.01" min="0" required value="0.00">
+<div style="background:#0f172a;border:1px solid #334155;padding:10px;border-radius:8px;margin-top:10px">
+<label style="margin-top:0;color:#38bdf8">👁️ Biometría Facial / Ocular & Voz (6s)</label>
+<div class="grid2">
+<button type="button" class="tab" onclick="abrirCamara()">📷 Cámara</button>
+<button type="button" class="tab" onclick="grabarVoz()">🎙️ Voz (6s)</button>
+</div>
+<video id="cam" autoplay playsinline style="display:none;width:100%;border-radius:8px;margin-top:8px"></video>
+<button type="button" id="btnSnap" class="submit" style="display:none;background:#0284c7;color:#fff" onclick="tomarFoto()">📸 Capturar Bio-Hash</button>
+<canvas id="bioCanvas" width="160" height="120" style="display:none;margin:8px auto;border-radius:8px;border:2px solid #10b981"></canvas>
+<div id="bioEstado" style="font-size:.78rem;color:#6ee7b7;margin-top:6px;text-align:center"></div>
+</div>
+<div class="legal-box">
+<label style="margin:0;display:flex;align-items:flex-start;gap:8px;font-weight:normal;cursor:pointer">
+<input type="checkbox" name="acepto" required style="margin-top:3px">
+<span>Acepto los <a href="#" onclick="document.getElementById('modalLegal').style.display='block';return false" style="color:#38bdf8">Términos, Propiedad Intelectual, Exoneración de Litigios, LOPDP, Cero Cookies e Impressum</a>.</span>
+</label>
+</div>
+<button type="submit" class="submit">VALIDAR Y RESGUARDAR</button>
+</form>
+<a href="/agropay" class="btn btn-sec">Ir a Tarjetas AgroPay</a>
+</div>
+<div id="modalLegal" class="modal"><div class="modal-in">
+<h3 style="color:#10b981;margin-top:0">⚖️ Marco Legal y Regulatorio</h3>
+<p><b>1. Impressum:</b> Núcleo IA-Tech Pastaza (Shell / Puyo, Ecuador).</p>
+<p><b>2. LOPDP Ecuador:</b> Datos y Bio-Hash almacenados 100% localmente sin terceros.</p>
+<p><b>3. Cero Cookies:</b> Operación offline sin rastreo ni publicidad.</p>
+<a href="/legal" class="btn" style="background:#0284c7;color:#fff">📄 Leer Compendio Legal Completo (Ecuador)</a><button type="button" class="submit" onclick="document.getElementById(x27modalLegalx27).style.display=x27nonex27">Aceptar y Cerrar</button>
+</div></div>
+<script src="/lib/qr_gen.js"></script>
+<script>
+const GEO_SOBERANO = {
+  "Pastaza": {
+    cod: "16", capital: "Puyo",
+    cantones: {
+      "Ciudad Capital: Puyo": { cp: "160150", parroquias: {
+        "Canelos": ["Pueblo Originario Kichwa de Canelos","Pindu Yaku","Cuya Cocha","Balsaura","Chapetón","Chuya Yaku","Chontoa","Pacayaku"],
+        "Montalvo": ["Andoas","Jatun Molino","Boberas","Lorocachi"],
+        "Sarayaku": ["Pueblo Originario Sarayaku","Kali Kali","Shiwakocha","Pavacachi","Teresa Mama","Mawka Llakta"],
+        "Tarqui": ["Cotococha","Putuimi","Nuevo Mundo","Playas del Pastaza"],
+        "Veracruz": ["Indillama","San Pedro","San Ramón"],
+        "10 de Agosto": ["La Libertad"], "Fátima": ["Murialdo","Recinto Simón Bolívar"],
+        "Pomona": ["La Independencia"], "Río Corrientes": ["Kurintza","Jandiayaku","Bufeo","Panki"],
+        "Río Tigre": ["Conambo","Intillama","Llanchamacocha","Torimbo","Mazaramu"],
+        "Simón Bolívar": ["Chapintza","Chuwitayo","Copataza","Mushullakta","Kumay","Wachirpas"],
+        "Teniente Hugo Ortiz": ["Allishungo"], "El Triunfo": ["Santa Rosa"]
+      }},
+      "Mera": { cp: "160250", parroquias: { "Shell": ["Zulú","Moravia","Kashayaku","Mangayacu","La Colonia"] } },
+      "Madre Tierra": { cp: "160252", parroquias: { "Puerto Santa Ana": ["Comunidad Kichwa Madre Tierra","Playas del Pastaza"] } },
+      "Santa Clara": { cp: "160350", parroquias: { "San José": ["Pueblo Kichwa Santa Clara","San Juan","Guayusa Yaku"] } },
+      "Arajuno": { cp: "160450", parroquias: { "Curaray": ["Villano","Toñampare","Paparawa","Pandanuque","Liquino","Santa Cecilia de Villano","Pitacocha","Oglán Alto"] } }
+    }
+  },
+  "Morona Santiago": {
+    cod: "14", capital: "Macas",
+    cantones: {
+      "Ciudad Capital: Macas": { cp: "140150", parroquias: { "Sevilla Don Bosco": ["Tumpaim"], "General Proaño": ["San Isidro"], "Sinaí": ["Comuna Shuar Sinaí"] } },
+      "Palora": { cp: "140650", parroquias: { "Metzera": ["Comuna San Jacinto","Pueblo Shuar Arapicos","Numbaime","Chinimbimi"], "16 de Agosto": ["El Paraíso"], "Cumandá": ["La Delicia"], "Sangay": ["Santa Ana"] } },
+      "Logroño": { cp: "141050", parroquias: { "Shimpis": ["Comunidad Shuar Kupiamais"], "Yaupi": ["Comunidad Shuar Chapints"] } },
+      "Sucúa": { cp: "140550", parroquias: { "Asunción": ["Huambi","Santa Marianita"] } },
+      "Gualaquiza": { cp: "140250", parroquias: { "Bomboiza": ["Amazonas","Chigüinda"] } },
+      "Taisha": { cp: "140950", parroquias: { "Macuma": ["Wampuik","Kapawi"] } },
+      "Tiwintza": { cp: "141250", parroquias: { "San José de Morona": ["Comuna Shuar"] } }
+    }
+  },
+  "Napo": {
+    cod: "15", capital: "Tena",
+    cantones: {
+      "Ciudad Capital: Tena": { cp: "150150", parroquias: { "Misahuallí": ["Muyuna"], "Ahuano": ["Guayusa Loma"], "Chontapunta": ["Atacapi"], "Puerto Napo": ["Pano"] } },
+      "Archidona": { cp: "150350", parroquias: { "Cotundo": ["San Pablo de Ushpayacu"] } },
+      "Carlos Julio Arosemena Tola": { cp: "150950", parroquias: { "Arosemena Tola": ["Moretecocha","Chucapi"] } },
+      "Quijos": { cp: "150750", parroquias: { "Baeza": ["Papallacta","Cosanga"] } },
+      "El Chaco": { cp: "150450", parroquias: { "Oyacachi": ["Santa Rosa"] } }
+    }
+  },
+  "Orellana": {
+    cod: "22", capital: "Puerto Francisco de Orellana (El Coca)",
+    cantones: {
+      "Ciudad Capital: El Coca": { cp: "220150", parroquias: { "San José de Guayusa": ["Comunidad Río Guayusa"], "Dayuma": ["Inés Arango"], "Taracoa": ["La Belleza","El Dorado"] } },
+      "La Joya de los Sachas": { cp: "220350", parroquias: { "Enokanqui": ["Pompeya","San Carlos"] } },
+      "Loreto": { cp: "220450", parroquias: { "San José de Payamino": ["Ávila","Puerto Murialdo"] } },
+      "Aguarico": { cp: "220250", parroquias: { "Tiputini": ["Nuevo Rocafuerte","Kawymeno (Yasuní)"] } }
+    }
+  },
+  "Sucumbíos": {
+    cod: "21", capital: "Nueva Loja",
+    cantones: {
+      "Ciudad Capital: Nueva Loja": { cp: "210150", parroquias: { "Dureno": ["Comuna Cofán Dureno"], "Pacayacu": ["Jambelí"] } },
+      "Putumayo": { cp: "210350", parroquias: { "Puerto El Carmen": ["Palma Roja (Siona)"] } },
+      "Cuyabeno": { cp: "210750", parroquias: { "Tarapoa": ["Comunidad Cofán Zábalo","Puerto Bolívar"] } },
+      "Shushufindi": { cp: "210450", parroquias: { "San Roque": ["Limoncocha","San Pablo (Secoya)"] } }
+    }
+  },
+  "Zamora Chinchipe": {
+    cod: "19", capital: "Zamora",
+    cantones: {
+      "Ciudad Capital: Zamora": { cp: "190150", parroquias: { "Cumbaratza": ["Guadalupe","Timbara"] } },
+      "Chinchipe": { cp: "190250", parroquias: { "Zumba": ["Chito","La Chonta"] } },
+      "Yacuambi": { cp: "190450", parroquias: { "28 de Mayo": ["Tutupali"] } },
+      "El Pangui": { cp: "190650", parroquias: { "Tundayme": ["Pachicutza"] } }
+    }
+  }
+};
+Object.assign(GEO_SOBERANO, {
+  "Pichincha": { cod: "17", capital: "Quito", cantones: { "Ciudad Capital: Quito": { cp: "170150", parroquias: { "Calderón": ["Comuna Llano Grande","Oyacoto"], "Cumbayá": ["Lumbisí"], "Tumbaco": ["La Toglla"] } }, "Cayambe": { cp: "170350", parroquias: { "Ayora": ["Pesillo","La Chimba"] } }, "Mejía": { cp: "170450", parroquias: { "Machachi": ["Alóag","Tambillo"] } }, "San Miguel de los Bancos": { cp: "170750", parroquias: { "Mindo": ["Recinto Mindo"] } } } },
+  "Tungurahua": { cod: "18", capital: "Ambato", cantones: { "Ciudad Capital: Ambato": { cp: "180150", parroquias: { "Quisapincha": ["Comuna Quisapincha"], "Pilahuín": ["Chibuleo"] } }, "Baños de Agua Santa": { cp: "180250", parroquias: { "Río Verde": ["Río Negro","Ulba"] } }, "San Pedro de Pelileo": { cp: "180750", parroquias: { "Salasaka": ["Pueblo Salasaka"] } } } },
+  "Chimborazo": { cod: "06", capital: "Riobamba", cantones: { "Ciudad Capital: Riobamba": { cp: "060150", parroquias: { "Cacha": ["Pueblo Puruhá Cacha"], "Punín": ["San Juan"] } }, "Guamote": { cp: "060650", parroquias: { "Palmira": ["Cebadas"] } } } },
+  "Cotopaxi": { cod: "05", capital: "Latacunga", cantones: { "Ciudad Capital: Latacunga": { cp: "050150", parroquias: { "Mulaló": ["Tanicuchí","Toacaso"] } }, "Pujilí": { cp: "050450", parroquias: { "Zumbahua": ["Aldea Tigüa","Quilotoa"] } } } },
+  "Imbabura": { cod: "10", capital: "Ibarra", cantones: { "Ciudad Capital: Ibarra": { cp: "100150", parroquias: { "Salinas": ["Salinas de Ibarra (Afro)"], "Ambuquí": ["Caranqui"] } }, "Otavalo": { cp: "100450", parroquias: { "Ilumán": ["Comuna Peguche"] } } } },
+  "Carchi": { cod: "04", capital: "Tulcán", cantones: { "Ciudad Capital: Tulcán": { cp: "040150", parroquias: { "Maldonado": ["Chical (Awá)","Tobar Donoso"] } } } },
+  "Bolívar": { cod: "02", capital: "Guaranda", cantones: { "Ciudad Capital: Guaranda": { cp: "020150", parroquias: { "Salinas": ["Salinas de Guaranda","Simiatug"] } } } },
+  "Cañar": { cod: "03", capital: "Azogues", cantones: { "Ciudad Capital: Azogues": { cp: "030150", parroquias: { "Cojitambo": ["Guapán"] } }, "Cañar": { cp: "030350", parroquias: { "Ingapirca": ["Comuna Ingapirca"] } } } },
+  "Azuay": { cod: "01", capital: "Cuenca", cantones: { "Ciudad Capital: Cuenca": { cp: "010150", parroquias: { "Baños": ["Huizhil"], "Tarqui": ["Tutumpamba"] } }, "Gualaceo": { cp: "010350", parroquias: { "Chordeleg": ["Jadán"] } } } },
+  "Loja": { cod: "11", capital: "Loja", cantones: { "Ciudad Capital: Loja": { cp: "110150", parroquias: { "Vilcabamba": ["Malacatos"] } }, "Saraguro": { cp: "111150", parroquias: { "Urdaneta": ["Pueblo Saraguro"] } } } }
+});
+Object.assign(GEO_SOBERANO, {
+  "Guayas": { cod: "09", capital: "Guayaquil", cantones: { "Ciudad Capital: Guayaquil": { cp: "090150", parroquias: { "Pascuales": ["Chongón"], "Posorja": ["Puná"] } }, "Daule": { cp: "090650", parroquias: { "La Aurora": ["Los Lojas"] } }, "Playas": { cp: "092150", parroquias: { "General Villamil": ["Comuna Engabao"] } } } },
+  "Manabí": { cod: "13", capital: "Portoviejo", cantones: { "Ciudad Capital: Portoviejo": { cp: "130150", parroquias: { "Crucita": ["Riochico"] } }, "Manta": { cp: "130850", parroquias: { "San Mateo": ["Santa Marianita"] } }, "Puerto López": { cp: "131950", parroquias: { "Machalilla": ["Comuna Agua Blanca"] } } } },
+  "El Oro": { cod: "07", capital: "Machala", cantones: { "Ciudad Capital: Machala": { cp: "070150", parroquias: { "Puerto Bolívar": ["El Cambio"] } }, "Santa Rosa": { cp: "071250", parroquias: { "Jambelí": ["Comuna Jambelí"] } }, "Zaruma": { cp: "071350", parroquias: { "Guanazán": ["Huertas"] } } } },
+  "Esmeraldas": { cod: "08", capital: "Esmeraldas", cantones: { "Ciudad Capital: Esmeraldas": { cp: "080150", parroquias: { "Tachina": ["Camarones"] } }, "Eloy Alfaro": { cp: "080250", parroquias: { "Borbón": ["Zapallo Grande (Chachi)"] } }, "Atacames": { cp: "080650", parroquias: { "Tonsupa": ["Súa"] } } } },
+  "Los Ríos": { cod: "12", capital: "Babahoyo", cantones: { "Ciudad Capital: Babahoyo": { cp: "120150", parroquias: { "Caracol": ["Pimocha"] } }, "Quevedo": { cp: "120550", parroquias: { "San Carlos": ["La Esperanza"] } } } },
+  "Santa Elena": { cod: "24", capital: "Santa Elena", cantones: { "Ciudad Capital: Santa Elena": { cp: "240150", parroquias: { "Manglaralto": ["Comuna Montañita","Olón"] } }, "Salinas": { cp: "240350", parroquias: { "Anconcito": ["Muey"] } } } },
+  "Santo Domingo de los Tsáchilas": { cod: "23", capital: "Santo Domingo", cantones: { "Ciudad Capital: Santo Domingo": { cp: "230150", parroquias: { "Alluriquín": ["Comuna Chigüilpe (Tsáchila)"] } } } },
+  "Galápagos": { cod: "20", capital: "Puerto Baquerizo Moreno", cantones: { "Ciudad Capital: Puerto Baquerizo Moreno": { cp: "200150", parroquias: { "El Progreso": ["Floreana"] } }, "Santa Cruz": { cp: "200350", parroquias: { "Puerto Ayora": ["Bellavista"] } }, "Isabela": { cp: "200250", parroquias: { "Puerto Villamil": ["Tomás de Berlanga"] } } } }
+});
+
+
+const sProv=document.getElementById("prov"); Object.keys(GEO_SOBERANO).sort().forEach(p=>{let o=document.createElement("option");o.value=p;o.text=p;sProv.appendChild(o);}); sProv.value="Pastaza";
+function actCanton(){const p=sProv.value,info=GEO_SOBERANO[p];document.getElementById("ciudad_cap").value=info.capital;const c=document.getElementById("canton");c.innerHTML="";Object.keys(info.cantones).forEach(k=>{let o=document.createElement("option");o.value=k;o.text=k;c.appendChild(o);});actParroquia();}
+function actParroquia(){const p=sProv.value,c=document.getElementById("canton").value,s=document.getElementById("sec");s.innerHTML="";Object.keys(GEO_SOBERANO[p].cantones[c].parroquias).forEach(k=>{let o=document.createElement("option");o.value=k;o.text=k;s.appendChild(o);});actParroquiaItems();}
+function actParroquiaItems(){const p=sProv.value,c=document.getElementById("canton").value,pa=document.getElementById("sec").value,dl=document.getElementById("listaCom");dl.innerHTML="";(GEO_SOBERANO[p].cantones[c].parroquias[pa]||[]).forEach(i=>{let o=document.createElement("option");o.value=i;dl.appendChild(o);});actPostal();}
+function actPostal(){const p=sProv.value,c=document.getElementById("canton").value;document.getElementById("postal").value=GEO_SOBERANO[p].cantones[c].cp;}
+function gpsTelem(){const st=document.getElementById("gpsInfo");st.textContent="🛰️ Capturando GPS...";navigator.geolocation.getCurrentPosition(pos=>{const{latitude:lat,longitude:lon,accuracy:acc}=pos.coords,base=document.getElementById("postal").value.slice(0,6),gx=Math.floor(((lon+92)/16.85)*10000)%32,gy=Math.floor(((lat+5.05)/6.55)*10000)%32,cel=String(((gy*32)+gx)%1000).padStart(3,'0'),ch="0123456789ABCDEFGHJKLMNPQRSTUVWXYZ"[parseInt(base+cel)%34];document.getElementById("postal").value=`${base}-${cel}${ch}`;st.textContent=`✅ Sitio fijado: ${lat.toFixed(5)}, ${lon.toFixed(5)} (±${Math.round(acc)}m)`;},()=>{st.textContent="⚠️ Activa GPS en Safari";},{enableHighAccuracy:true});}
+actCanton();function setOrigen(t,b){b.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById("tipo_origen").value=t;let pos=document.getElementById("postal");if(t==="ECUADOR"){document.getElementById("bloqueEcuador").style.display="block";document.getElementById("bloqueExtranjero").style.display="none";pos.readOnly=true;actPostal();}else{document.getElementById("bloqueEcuador").style.display="none";document.getElementById("bloqueExtranjero").style.display="block";pos.readOnly=false;pos.value="";pos.placeholder="Código Postal País";}}
+function setDoc(t,b){b.parentElement.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('tdoc').value=t;let i=document.getElementById('ced');i.value='';if(t==='CI'){i.inputMode='numeric';i.maxLength=10;i.minLength=10;i.pattern='[0-9]{10}';i.placeholder='1600123456';}else if(t==='RUC'){i.inputMode='numeric';i.maxLength=13;i.minLength=13;i.pattern='[0-9]{13}';i.placeholder='1600123456001';}else{i.inputMode='text';i.maxLength=18;i.minLength=5;i.pattern='[a-zA-Z0-9-]+';i.placeholder='P9845210B';}}
+let stream=null,bHash="",vHash="";
+async function abrirCamara(){try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"}});let v=document.getElementById("cam");v.srcObject=stream;v.style.display="block";document.getElementById("btnSnap").style.display="block";}catch(e){alert("Activa permiso de cámara");}}
+function tomarFoto(){let v=document.getElementById("cam"),c=document.getElementById("bioCanvas"),ctx=c.getContext("2d");ctx.drawImage(v,0,0,160,120);c.style.display="block";if(stream)stream.getTracks().forEach(t=>t.stop());v.style.display="none";document.getElementById("btnSnap").style.display="none";let d=c.toDataURL("image/jpeg",0.5),h=0;for(let i=0;i<d.length;i+=17){h=((h<<5)-h)+d.charCodeAt(i);h|=0;}bHash="VIS-"+Math.abs(h).toString(16).toUpperCase();actBio();}
+async function grabarVoz(){try{let s=await navigator.mediaDevices.getUserMedia({audio:true});let mr=new MediaRecorder(s);document.getElementById("bioEstado").innerText="🔴 Grabando voz (6 segundos)...";mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());vHash="VOZ-"+Date.now().toString(36).toUpperCase().slice(-5);actBio();};mr.start();setTimeout(()=>mr.stop(),6000);}catch(e){alert("Activa permiso de micrófono");}}
+function actBio(){let tot=[bHash,vHash].filter(Boolean).join("+");document.getElementById("bioHash").value=tot||"SIN_BIO";document.getElementById("bioEstado").innerText="✅ Sello Biosensorial: "+tot;}
+actCanton();
+let p=new URLSearchParams(location.search);
+if(p.get("ok")){let dato=p.get("ok");document.getElementById("msg").innerHTML="<div class='ok'>✅ Resguardado Sin Fugas (LOPDP OK)</div>";document.getElementById("qrBox").style.display="block";document.getElementById("qrTitulo").innerText="CARNET AGROPAY: "+dato;document.getElementById("qrSub").innerText="Validado Offline • Pastaza / Ecuador";if(typeof QRCode!=="undefined"){new QRCode(document.getElementById("qrCanvas"),{text:"AGROPAY|"+dato,width:150,height:150});}else{document.getElementById("qrCanvas").innerHTML="<div style='font-family:monospace;padding:8px;border:2px dashed #000'>[QR: "+dato+"]</div>";}}
+</script></body></html>

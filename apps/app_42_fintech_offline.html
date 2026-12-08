@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>FinTech QR Offline</title>
+<script src="qr_gen.js"></script><script src="qr_scan.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#090d16;color:#f8fafc;padding:12px}
+.card{background:#111827;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:10px}
+.saldo{font-size:28px;font-weight:bold;color:#10b981;margin:4px 0}
+input{width:100%;background:#1e293b;border:1px solid #334155;color:#fff;padding:10px;border-radius:8px;margin-top:6px}
+button{width:100%;background:#10b981;color:#000;border:none;padding:11px;border-radius:8px;font-weight:bold;margin-top:8px}
+.sec{background:#3b82f6;color:#fff}
+#qr-box{background:#fff;padding:12px;border-radius:8px;margin-top:10px;display:none;justify-content:center}
+#cam-scan{width:100%;border-radius:8px;margin-top:8px;display:none;background:#000}
+.mov{font-size:12px;padding:5px 0;border-bottom:1px solid #1e293b;color:#94a3b8}
+</style></head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<div class="card">
+<div style="font-size:11px;color:#94a3b8" id="id-txt">IDENTIDAD: No creada</div>
+<div class="saldo" id="saldo-txt">$0.00 USD</div>
+<input type="text" id="nom" placeholder="Nombre o Comercio (ej. Comercio Puyo)">
+<button onclick="crearID()">CREAR IDENTIDAD + $100 DEMO</button>
+</div>
+
+<div class="card">
+<b>1. PAGAR (GENERAR QR OFFLINE)</b>
+<input type="number" id="monto" placeholder="Monto USD (ej. 3.50)">
+<input type="text" id="conc" placeholder="Concepto (ej. Compra)">
+<button onclick="pagarQR()">MOSTRAR QR DE PAGO</button>
+<div id="qr-box"></div>
+</div>
+
+<div class="card">
+<b>2. COBRAR (ESCANEAR QR CON CÁMARA)</b>
+<button class="sec" onclick="iniciarEscaner()">ABRIR CÁMARA ESCÁNER QR</button>
+<video id="cam-scan" autoplay playsinline muted></video>
+</div>
+
+<div class="card"><b>HISTORIAL LOCAL</b><div id="lista"></div></div>
+<script>
+const vid=document.getElementById('cam-scan'),cvs=document.createElement('canvas'),ctx=cvs.getContext('2d');
+let escaneando=false;
+
+async function cargar(){
+const r=await(await fetch('/estado')).json();
+if(r.cuenta){document.getElementById('id-txt').innerText=`${r.cuenta} (${r.cuenta})`;document.getElementById('saldo-txt').innerText=`$${r.cuenta.toFixed(2)} USD`;}
+document.getElementById('lista').innerHTML=r.movs.map(m=>`<div class="mov">[${m}] ${m}: $${m.toFixed(2)} - ${m}</div>`).join('');
+}
+
+async function crearID(){
+await fetch('/identidad',{method:'POST',body:JSON.stringify({nombre:document.getElementById('nom').value||"Usuario"})});cargar();
+}
+
+async function pagarQR(){
+const r=await(await fetch('/pagar',{method:'POST',body:JSON.stringify({monto:document.getElementById('monto').value,concepto:document.getElementById('conc').value||"Pago"})})).json();
+if(r.error)return alert(r.error);
+const box=document.getElementById('qr-box');box.innerHTML="";box.style.display="flex";
+new QRCode(box,{text:JSON.stringify(r),width:200,height:200});cargar();
+}
+async function iniciarEscaner(){
+try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+vid.srcObject=st;vid.style.display="block";await vid.play();escaneando=true;leerCuadro();}
+catch(e){alert("Abre en Safari: http://localhost:8100");}
+}
+
+async function leerCuadro(){
+if(!escaneando)return;
+if(vid.readyState===vid.HAVE_ENOUGH_DATA){
+cvs.width=vid.videoWidth;cvs.height=vid.videoHeight;ctx.drawImage(vid,0,0,cvs.width,cvs.height);
+const img=ctx.getImageData(0,0,cvs.width,cvs.height);
+const code=jsQR(img.data,img.width,img.height);
+if(code){
+escaneando=false;vid.srcObject.getTracks().forEach(t=>t.stop());vid.style.display="none";
+const r=await(await fetch('/cobrar',{method:'POST',body:JSON.stringify({vale:code.data})})).json();
+alert(r.error?r.error:"¡Cobro QR Offline acreditado!");cargar();return;
+}}
+requestAnimationFrame(leerCuadro);
+}
+cargar();
+</script></body></html>

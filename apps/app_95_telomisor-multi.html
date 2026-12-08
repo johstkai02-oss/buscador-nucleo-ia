@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Telomisor Termomagnetoelectrodivisor</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:monospace}
+  body{background:#090c14;color:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:14px}
+  .box{width:100%;max-width:400px;background:#101624;border:2px solid #ef4444;border-radius:18px;padding:16px}
+  h1{font-size:11px;color:#f87171;text-align:center;margin-bottom:12px;letter-spacing:0.5px}
+  canvas{width:100%;height:190px;background:#05070c;border-radius:10px;border:1px solid #1e293b;display:block;margin-bottom:12px}
+  .stat{border:1px dashed #38bdf8;border-radius:8px;padding:8px;text-align:center;font-size:11px;color:#38bdf8;margin-bottom:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  button{border:none;border-radius:10px;padding:12px 8px;font-size:11px;font-weight:bold;color:#fff}
+  .b-on{background:#dc2626}.b-div{background:#2563eb}.b-mul{background:#7c3aed}.b-mag{background:#059669}
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<div class="box">
+  <h1>⚡ TELOMISOR TERMOMAGNETOELECTRODIVISOR</h1>
+  <canvas id="cv"></canvas>
+  <div class="stat" id="st">ESTADO: NÚCLEO EN REPOSO | 1x</div>
+  <div class="grid">
+    <button class="b-on" id="bOn">🔴 ACTIVAR EMISIÓN</button>
+    <button class="b-mag" id="bMag">🧲 POLO: NORTE</button>
+    <button class="b-div" id="bDiv">➗ DIVIDIR SEÑAL</button>
+    <button class="b-mul" id="bMul">✖️ MULTIPLICAR</button>
+  </div>
+</div>
+<script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),st=document.getElementById('st');
+let active=false,mult=1,polo=1,audioCtx,osc,gain,t=0;
+
+function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;}
+window.addEventListener('resize',resize);resize();
+
+function updateUI(){
+  const temp=Math.min(999,120+(mult*85));
+  st.textContent=(active?'EMITIENDO':'REPOSO')+' | FACTOR: '+mult+'x | TEMP: '+temp+'°K';
+  if(osc&&active)osc.frequency.setTargetAtTime(110*mult*(polo>0?1:0.75),audioCtx.currentTime,0.05);
+}
+
+document.getElementById('bOn').onclick=()=>{
+  if(!audioCtx){
+    audioCtx=new AudioContext();osc=audioCtx.createOscillator();gain=audioCtx.createGain();
+    osc.type='sawtooth';gain.gain.value=0;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
+  }
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  active=!active;
+  gain.gain.setTargetAtTime(active?0.12:0,audioCtx.currentTime,0.05);
+  document.getElementById('bOn').textContent=active?'⏹️ CORTAR EMISIÓN':'🔴 ACTIVAR EMISIÓN';
+  updateUI();
+};
+
+document.getElementById('bDiv').onclick=()=>{if(mult>1)mult--;updateUI();};
+document.getElementById('bMul').onclick=()=>{if(mult<8)mult++;updateUI();};
+document.getElementById('bMag').onclick=()=>{
+  polo*=-1;
+  document.getElementById('bMag').textContent=polo>0?'🧲 POLO: NORTE':'🧲 POLO: SUR';
+  updateUI();
+};
+
+function draw(){
+  requestAnimationFrame(draw);
+  ctx.fillStyle='rgba(5,7,12,0.25)';ctx.fillRect(0,0,cv.width,cv.height);
+  if(!active)return;
+  t+=0.08*polo;
+  const hue=Math.max(0,200-(mult*25));
+  for(let m=0;m<mult;m++){
+    ctx.beginPath();ctx.strokeStyle='hsl('+hue+',95%,60%)';ctx.lineWidth=2;
+    for(let x=0;x<cv.width;x+=4){
+      const y=(cv.height/2)+Math.sin(x*0.03*mult+t+m)*((cv.height*0.35)/Math.sqrt(mult));
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.stroke();
+  }
+}
+draw();
+</script>
+</body>
+</html>

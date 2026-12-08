@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telemetría Física y LoRa</title>
+<style>
+  body{background:#090d16;color:#f8fafc;font-family:sans-serif;padding:12px}
+  .c{background:#111827;border:1px solid #1e293b;border-radius:14px;padding:14px;max-width:480px;margin:0 auto 12px}
+  h2{color:#34d399;margin:0 0 8px}
+  input{width:100%;box-sizing:border-box;background:#1e293b;border:1px solid #334155;color:#fff;padding:9px;border-radius:8px;margin:6px 0}
+  .btn{width:100%;padding:11px;border:none;border-radius:9px;font-weight:bold;background:#10b981;color:#042f2e;margin-top:8px}
+</style></head><body><div class="c">
+  <h2>📡 Telemetría y Posición</h2>
+  <div id="info" style="color:#6ee7b7;font-weight:bold;margin-bottom:8px">Listo para medir</div>
+  <button type="button" class="btn" style="background:#0284c7;color:#fff" onclick="medir()">🧭 Leer GPS y Brújula</button>
+  <form action="/registrar_telemetria_nativa" method="POST">
+    <input id="gps" name="gps" placeholder="GPS (Lat, Lon)" required>
+    <input id="bru" name="brujula" placeholder="Brújula (Grados)" required>
+    <input name="clima" placeholder="Temp °C / Humedad %" required>
+    <button class="btn">💾 Guardar Offline</button>
+  </form>
+</div>
+<div class="c">
+  <h2>🔐 Validar Paquete LoRa</h2>
+  <form action="/registrar_telemetria_nativa" method="POST">
+    <input name="pkt" placeholder="NODO|DATO|MONTO|TS|FIRMA" required>
+    <button class="btn">🔍 Verificar Firma</button>
+  </form>
+  <a href="/" style="display:block;text-align:center;color:#38bdf8;margin-top:12px">⬅ Volver</a>
+</div>
+<script>
+function medir(){
+  if("geolocation" in navigator){
+    navigator.geolocation.getCurrentPosition(p=>{
+      document.getElementById("gps").value=p.coords.latitude.toFixed(6)+", "+p.coords.longitude.toFixed(6);
+      document.getElementById("info").innerText="GPS capturado";
+    });
+  }
+  window.addEventListener("deviceorientation",e=>{
+    if(e.alpha!==null) document.getElementById("bru").value=Math.round(360-e.alpha)+"°";
+  },{once:true});
+}
+</script></body></html>

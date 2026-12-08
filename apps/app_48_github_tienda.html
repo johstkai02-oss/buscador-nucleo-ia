@@ -1,0 +1,246 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAES0lEQVR4nO3WUW4bMRBEQSNnz91yrOQCgWCLS/aIXQPU93IoPthfv37/+QutvtIHgCQBUE0AVBMA1QRANQFQTQBUEwDVBEA1AVBNAFQTANUEQDUBUE0AVBMA1QRANQFQTQBUEwDVBEA1AVBNAFQTANUEQDUBUE0AVBMA1QRANQFQTQBUEwDVBEA1AVBNAFQTANUEQDUBUE0AVBMA1QRANQFQTQBUEwDVBEA1AVBNAFQTANUEQDUBUE0AVBsTwIlJ78g8AqCaAKgmAKoJgGoCoJoAqCYAqgmAagKgmgCoNiaAdwmAFQKgmgCoJgCqCYBqAqCaAKhWFYDJTPqNCMBEJ/1GBGCik34jAjDRSb8RAZjopN+IAEx00m9EACY66TciABOd9BsRgIlO+o0IwEQn/UYEsOGHSP3w6Qf3zqTfyCsC2Pjd1L5T7vvEeVYJYON3U/tOue8T51klgI3fTe075b5PnGeVADZ+N7XvlPs+cZ5VAtj43dS+U+77xHlWCWDjd1P7TrnvE+dZJYCN303tO+W+T5xnlQA2fje175T7PnGeVQLY+N3UvlPu+8R5Vglg43dT+0657xPnWSWAjd9N7Tvlvk+cZ5UANn43te+U+z5xnlUC2Pjd1L5T7vvEeVYJYON3U/tOue8T51klgI3fTe075b5PnGeVADZ+N7XvlPs+cZ5VAtj43dS+U+77xHlWCWDjd1P7TrnvE+dZJYCN303tO+W+T5xnlQA2fje175T7PnGeVQLY+N3UvlPu+8R5Vglg43dT+0657xPnWSWAjd9N7Tvlvk+cZ5UANn43te+U+z5xnlVVAZjMpN+IAEx00m9EACY66TciABOd9BsRgIlO+o0IwEQn/UauDkAY8yf9FgRgopN+CwIw0Um/BQGY6KTfggA+9MdhPwEMOCs5AhhwVnIEMOCs5AhgwFnJEcCAs5IjgAFnJUcAA85KjgAGnJWc+gDM+5P+jQUggOikf2MBCCA66d9YAAKITvo3FoAAopP+jQUggOikf2MBCCA66d9YAAKITvo3FoAAopP+jQUAiwRANQF8wy1/7lv3e0UA/3H7/7+37/cTAvjhw/jkh3L7fu8QwMLj+KRHcvt+7xLA4uP4hEdy+34r6gN4ctK7NO63SgCXP5Db91tVHcCOSe/UtN8TBHDxA7l9vycI4OIHcvt+TxDAxQ/k9v2eUBvAzknv1rDfU2oD2PVI0js17fcEAVz8QG7f7wkCuPiB3L7fEwRw8QO5fb8nVAfw9CNJ79K43yoBXP5Abt9vVX0ATz2S9A7N+60QwAOPJH12+71PAIuPJH1m+60RwJsPJX1G+z1DAN9w+4O4fb9XBEA1AVBNAFQTANUEQDUBUE0AVBMA1QRANQFQTQBUEwDVBEA1AVBNAFQTANUEQDUBUE0AVBMA1QRANQFQTQBUEwDVBEA1AVBNAFQTANUEQDUBUE0AVBMA1QRANQFQ7R898pplGbYivgAAAABJRU5ErkJggg=="><link rel="manifest" href="manifest.json">
+<style>
+body{padding-top:54px!important;overflow-x:hidden!important;background:#0f172a!important}
+#v4bar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;height:48px!important;padding:0 12px!important;background:#1e293b!important;border-bottom:1px solid #334155!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;z-index:999999!important;box-sizing:border-box!important}
+#v4bar span,#v4bar button{width:auto!important;margin:0 0 0 6px!important;padding:6px 12px!important;font-size:13px!important;border-radius:8px!important}
+#v4Caj{top:48px!important;background:#0f172a!important;z-index:999990!important}
+#v4tabla>div{display:flex!important;flex-direction:column!important;gap:10px!important;padding:14px!important;border-radius:12px!important;background:#1e293b!important;border:1px solid #334155!important}
+#v4tabla>div>div:last-child{display:flex!important;flex-direction:row!important;gap:8px!important;width:100%!important}
+#v4tabla>div>div:last-child button{flex:1!important;padding:11px 6px!important;font-size:14px!important;border-radius:8px!important;font-weight:bold!important}
+@media(max-width:768px){
+  body>div:not(#v4bar):not(#v4Caj):not(#v4L):not(#v4G):not(#v4D),main,.container,.grid,[style*="grid-template-columns"]{flex-direction:column!important;grid-template-columns:1fr!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+  table{display:block;overflow-x:auto;width:100%!important}
+}
+</style>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Sistema Comercial v4.0 - Abastecer y Surtir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f19; color: #e2e8f0; font-family: sans-serif; padding: 20px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+  h1 { color: #38bdf8; font-size: 22px; }
+  .backup-btns { display: flex; gap: 8px; }
+  .backup-btns button, .backup-btns label { margin: 0; padding: 8px 12px; font-size: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; border: none; color: #fff; }
+  .btn-save { background: #10b981; }
+  .btn-load { background: #6366f1; display: inline-block; }
+  .btn-print { background: #f59e0b; color: #0f172a !important; }
+  .grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; }
+  h2 { font-size: 15px; color: #f8fafc; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  label { display: block; font-size: 12px; color: #cbd5e1; margin-top: 10px; }
+  input { width: 100%; padding: 8px; margin-top: 4px; background: #0f172a; border: 1px solid #475569; color: #fff; border-radius: 5px; }
+  button.btn-add { width: 100%; padding: 10px; margin-top: 15px; background: #0284c7; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+  .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 15px; }
+  .stat { background: #0f172a; padding: 14px; border-radius: 8px; border-left: 4px solid #38bdf8; }
+  .stat span { font-size: 11px; color: #94a3b8; display: block; }
+  .stat strong { font-size: 18px; color: #fff; margin-top: 4px; display: block; }
+  .buscador { margin-bottom: 12px; border-color: #38bdf8; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 9px; border-bottom: 1px solid #334155; }
+  th { color: #38bdf8; }
+  .ganancia-txt { color: #4ade80; font-weight: bold; }
+  .btn-abastecer { background: #3b82f6; color: #fff; border: none; padding: 5px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; margin-right: 4px; }
+  .btn-surtir { background: #f59e0b; color: #0f172a; border: none; padding: 5px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .alerta-baja { background: #ef4444 !important; color: #fff !important; }
+  .btn-mini { padding: 5px 8px; margin: 0 3px 0 0; font-size: 11px; border: none; border-radius: 4px; color: #fff; cursor: pointer; font-weight: bold; }
+  .btn-vender { background: #22c55e; }
+  .btn-del { background: #64748b; }
+</style>
+</head>
+<body>
+<div id="bar-nativa" style="background:#059669;color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-family:sans-serif;font-size:12px;font-weight:bold;"><span>📱 App Autónoma 100% Nativa</span><button onclick="guardarLocal()" style="background:#fff;color:#059669;border:none;padding:5px 10px;border-radius:6px;font-weight:bold;">⬇️ Guardar en Teléfono</button></div><script>function guardarLocal(){const b=new Blob([document.documentElement.outerHTML],{type:'text/html'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=document.title.replace(/\s+/g,'_')+'.html';a.click();}</script>
+<div class="top-bar">
+  <div>
+    <h1>SISTEMA COMERCIAL v4.0 // BODEGA Y ESTANTERÍA</h1>
+    <p style="font-size:12px;color:#94a3b8;"><strong>Abastecer:</strong> Compra a proveedor (Bodega) | <strong>Surtir:</strong> Pasar de Bodega a Tienda</p>
+  </div>
+  <div class="backup-btns">
+    <button class="btn-save" onclick="descargarRespaldo()">Guardar Copia</button>
+    <label class="btn-load">Restaurar Copia <input type="file" accept=".json" style="display:none" onchange="cargarRespaldo(event)"></label>
+    <button class="btn-print" onclick="window.print()">Imprimir</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Nuevo Producto</h2>
+    <label>Nombre del producto</label><input type="text" id="nombre" placeholder="Ej. Arroz Flor 1lb">
+    <label>Costo de Compra ($ USD)</label><input type="number" id="costo" placeholder="Ej. 1.10" step="0.01">
+    <label>Precio de Venta ($ USD)</label><input type="number" id="precio" placeholder="Ej. 1.50" step="0.01">
+    <label>Cantidad en Bodega</label><input type="number" id="bodega" placeholder="Ej. 80">
+    <label>Cantidad en Tienda</label><input type="number" id="tienda" placeholder="Ej. 15">
+    <button class="btn-add" onclick="agregarProducto()">+ Registrar Producto</button>
+  </div>
+  <div class="card">
+    <div class="resumen">
+      <div class="stat"><span>Capital Total</span><strong id="totalCapital">$0.00</strong></div>
+      <div class="stat"><span>Ventas Realizadas</span><strong id="totalVentas">$0.00</strong></div>
+      <div class="stat" style="border-color:#4ade80;"><span>Ganancia Neta</span><strong id="totalGanancia" style="color:#4ade80;">$0.00</strong></div>
+      <div class="stat" style="border-color:#f87171;"><span>Alertas Stock</span><strong id="totalAlertas">0</strong></div>
+    </div>
+    <input type="text" id="filtro" class="buscador" placeholder="Buscar producto..." onkeyup="actualizarTodo()">
+    <table>
+      <thead><tr><th>Producto</th><th>P. Venta</th><th>Bodega</th><th>Tienda</th><th>Vendidos</th><th>Ganancia</th><th>Abastecer / Surtir</th><th>Venta</th></tr></thead>
+      <tbody id="tablaBody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+let productos = JSON.parse(localStorage.getItem("tienda_v4_datos")) || [
+  { nombre: "Arroz Flor 1lb", costo: 1.10, precio: 1.50, bodega: 80, tienda: 10, ventas: 30 },
+  { nombre: "Cemento Chimborazo 50kg", costo: 6.20, precio: 7.50, bodega: 250, tienda: 50, ventas: 89 },
+  { nombre: "Aceite Cocina 1L", costo: 1.90, precio: 2.60, bodega: 4, tienda: 3, ventas: 28 }
+];
+function guardar() { localStorage.setItem("tienda_v4_datos", JSON.stringify(productos)); }
+function agregarProducto() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const costo = parseFloat(document.getElementById("costo").value) || 0;
+  const precio = parseFloat(document.getElementById("precio").value);
+  const bodega = parseInt(document.getElementById("bodega").value) || 0;
+  const tienda = parseInt(document.getElementById("tienda").value) || 0;
+  if (!nombre || isNaN(precio)) return alert("Completa nombre y precio.");
+  productos.push({ nombre, costo, precio, bodega, tienda, ventas: 0 });
+  guardar(); actualizarTodo();
+  ["nombre","costo","precio","bodega","tienda"].forEach(id => document.getElementById(id).value = "");
+}
+function abastecerBodega(i) {
+  const cant = parseInt(prompt(`ABASTECER BODEGA: ${productos[i].nombre}\nActual en Bodega: ${productos[i].bodega}\n¿Cuántas unidades compraste?`, "30"));
+  if (!isNaN(cant) && cant > 0) { productos[i].bodega += cant; guardar(); actualizarTodo(); }
+}
+function surtirTienda(i) {
+  const p = productos[i];
+  if (p.bodega <= 0) return alert("Sin stock en Bodega. Primero usa Abastecer Bodega.");
+  const cant = parseInt(prompt(`SURTIR TIENDA: ${p.nombre}\nEn Bodega: ${p.bodega} | En Tienda: ${p.tienda}\n¿Cuántas unidades pasas a Tienda?`, Math.min(10, p.bodega)));
+  if (!isNaN(cant) && cant > 0 && cant <= p.bodega) { productos[i].bodega -= cant; productos[i].tienda += cant; guardar(); actualizarTodo(); }
+}
+function venderUno(i) {
+  if (productos[i].tienda > 0) { productos[i].tienda -= 1; productos[i].ventas += 1; guardar(); actualizarTodo(); }
+  else alert("Sin mercadería en Tienda. Usa Surtir Tienda.");
+}
+function eliminarProducto(i) { if (confirm("¿Eliminar producto?")) { productos.splice(i, 1); guardar(); actualizarTodo(); } }
+function descargarRespaldo() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(productos, null, 2)], { type: "application/json" }));
+  a.download = "respaldo_tienda_v4.json"; a.click();
+}
+function cargarRespaldo(e) {
+  const r = new FileReader();
+  r.onload = ev => { productos = JSON.parse(ev.target.result); guardar(); actualizarTodo(); };
+  if (e.target.files) r.readAsText(e.target.files);
+}
+function actualizarTodo() {
+  const tbody = document.getElementById("tablaBody");
+  const f = document.getElementById("filtro").value.toLowerCase();
+  tbody.innerHTML = "";
+  let cap = 0, ven = 0, gan = 0, ale = 0;
+  productos.forEach((p, i) => {
+    cap += (p.costo || p.precio) * (p.bodega + p.tienda);
+    ven += p.precio * p.ventas;
+    const gProd = (p.precio - (p.costo || 0)) * p.ventas;
+    gan += gProd;
+    const bBaja = p.bodega <= 5, tBaja = p.tienda <= 5;
+    if (bBaja || tBaja) ale++;
+    if (p.nombre.toLowerCase().includes(f)) {
+      tbody.innerHTML += `<tr><td><strong>${p.nombre}</strong></td><td>$${p.precio.toFixed(2)}</td>
+        <td style="color:${bBaja?'#f87171':'#cbd5e1'};font-weight:bold;">${p.bodega}</td>
+        <td style="color:${tBaja?'#fbbf24':'#4ade80'};font-weight:bold;">${p.tienda}</td>
+        <td>${p.ventas}</td><td class="ganancia-txt">+$${gProd.toFixed(2)}</td>
+        <td><button class="btn-abastecer ${bBaja?'alerta-baja':''}" onclick="abastecerBodega(${i})">Abastecer Bodega</button>
+            <button class="btn-surtir ${tBaja&&!bBaja?'alerta-baja':''}" onclick="surtirTienda(${i})">Surtir Tienda</button></td>
+        <td><button class="btn-mini btn-vender" onclick="venderUno(${i})">+1 Venta</button>
+            <button class="btn-mini btn-del" onclick="eliminarProducto(${i})">X</button></td></tr>`;
+    }
+  });
+  document.getElementById("totalCapital").innerText = "$" + cap.toFixed(2);
+  document.getElementById("totalVentas").innerText = "$" + ven.toFixed(2);
+  document.getElementById("totalGanancia").innerText = "+$" + gan.toFixed(2);
+  document.getElementById("totalAlertas").innerText = ale;
+}
+actualizarTodo();
+</script>
+</body>
+</html>
+<style>#v4L,#v4G,#v4D{position:fixed;inset:0;z-index:2147483647;background:#0f172a;display:flex;align-items:center;justify-content:center;font-family:sans-serif;color:#fff}#v4G{z-index:2147483646;display:none}#v4D{z-index:2147483648;display:none;padding:20px}.v4c{background:#1e293b;padding:30px;border-radius:16px;border:1px solid #334155;width:390px;text-align:center}.v4c input{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:16px;box-sizing:border-box}.v4b{width:100%;padding:13px;border:none;border-radius:8px;background:#0284c7;color:#fff;font-size:16px;font-weight:bold;margin-top:8px;cursor:pointer}#v4bar{position:fixed;top:12px;right:16px;z-index:999999;display:flex;gap:8px;font-family:sans-serif}#v4bar button{border:none;padding:8px 12px;border-radius:8px;font-weight:bold;color:#fff;cursor:pointer}</style>
+<div id="v4L"><div class="v4c"><h2 style="color:#38bdf8">ACTIVAR LICENCIA</h2><input id="v4s" placeholder="EC-XXXX-XXXX"><button class="v4b" onclick="v4A()">ACTIVAR</button><p id="v4e1" style="color:#f87171"></p></div></div>
+<div id="v4G"><div class="v4c"><h2 style="color:#38bdf8">INICIAR SESIÓN</h2><input id="v4u" placeholder="Usuario"><input id="v4p" type="password" placeholder="Contraseña"><button class="v4b" onclick="v4E();if(sessionStorage.getItem(x27v4_sx27))v4G.style.display=x27nonex27">ENTRAR</button><p id="v4e2" style="color:#f87171"></p></div></div>
+<div id="v4D"><div class="v4c" style="width:460px"><h2 style="color:#38bdf8">DASHBOARD ADMIN</h2><div style="background:#0f172a;padding:10px;border-radius:8px;margin-bottom:10px"><b style="color:#38bdf8;font-size:13px">Cambiar Clave de Admin</b><input id="v4ap" type="password" placeholder="Nueva clave para admin"><button class="v4b" style="background:#0284c7;padding:9px;font-size:14px" onclick="if(v4ap.value){var d=v4U();d.admin=v4ap.value.trim();localStorage.setItem(x27v4_ux27,JSON.stringify(d));v4ap.value=x27x27;v4O()}">ACTUALIZAR CLAVE ADMIN</button></div><input id="v4nu" placeholder="Nuevo cajero"><input id="v4np" placeholder="Clave cajero"><button class="v4b" onclick="v4C()">CREAR CAJERO</button><div id="v4ls" style="margin:10px 0;text-align:left;font-size:14px"></div><div style="background:#0f172a;padding:10px;border-radius:8px;margin:8px 0"><b style="color:#38bdf8;font-size:13px">Foto de Artículo</b><select id="v4sel" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #475569"></select><input type="file" accept="image/*" onchange="v4SubirFoto(this)" style="font-size:13px"><button type="button" onclick="var nom=v4sel.value;if(nom){var d=v4Fotos();delete d[nom];localStorage.setItem(x27v4_imgx27,JSON.stringify(d));v4msgf.innerText=x27🗑️ Foto borrada: x27+nom;v4PC()}" style="background:#dc2626;color:#fff;border:0;padding:6px 10px;border-radius:6px;font-size:12px;margin-top:6px;cursor:pointer">Borrar Foto</button><div style="margin-top:8px;display:flex;gap:4px"><input id="v4ci" placeholder="Código barras" style="margin:0;flex:1"><button type="button" onclick="v4Cam(1)" style="background:#0284c7;color:#fff;border:0;padding:0 8px;border-radius:8px">📷</button><button type="button" onclick="v4GuardarCod()" style="background:#059669;color:#fff;border:0;padding:0 8px;border-radius:8px;font-weight:bold">OK</button><button type="button" onclick="v4AutoCod()" style="background:#d97706;color:#fff;border:0;padding:0 8px;border-radius:8px;font-size:12px;font-weight:bold">Auto</button><button type="button" onclick="v4ImprimirEtiq()" style="background:#475569;color:#fff;border:0;padding:0 8px;border-radius:8px;font-size:12px;font-weight:bold">🖨️</button></div><div id="v4msgf" style="color:#34d399;font-size:12px"></div></div><button class="v4b" style="background:#059669" onclick="v4X()">DESCARGAR EXCEL (.CSV)</button><button class="v4b" style="background:#475569" onclick="v4D.style.display='none'">VOLVER A CAJA</button></div></div>
+<div id="v4bar"><span id="v4t" style="background:#1e293b;color:#38bdf8;padding:8px 12px;border-radius:8px;font-weight:bold">admin</span><button id="v4db" style="background:#0284c7" onclick="v4O()">Dashboard</button><button style="background:#dc2626" onclick="sessionStorage.clear();v4G.style.display='flex'">Salir</button></div>
+<div id="v4Caj" style="display:none;position:fixed;inset:0;top:56px;z-index:99998;background:#0f172a;color:#fff;font-family:sans-serif;padding:16px;overflow-y:auto"><div style="max-width:750px;margin:0 auto"><h2 style="color:#38bdf8;margin:0 0 10px">CAJA Y PUNTO DE VENTA</h2><div style="display:flex;gap:6px;margin-bottom:12px"><button onclick="v4Cam(0)" style="background:#0284c7;color:#fff;border:0;padding:0 14px;border-radius:8px;font-weight:bold;font-size:15px">📷 Escanear</button><input id="v4bq" oninput="v4PintarCaja()" placeholder="Buscar producto para cobrar..." style="width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:16px;margin:0;flex:1;box-sizing:border-box"></div><div id="v4tabla"></div></div></div>
+<script>
+function v4U(){return JSON.parse(localStorage.getItem("v4_u")||'{"admin":"1234"}')}
+function v4K(s){var p=s.trim().toUpperCase().split("-");if(p.length!==3||p[0]!=="EC")return 0;var e=parseInt(p[1],36),g=parseInt(p[2],36);return((e*73+9842)%99991)===g&&(e===99999999||Date.now()<e*86400000)?1:0}
+function v4A(){var s=v4s.value.trim().toUpperCase();if(v4K(s)){localStorage.setItem("v4_lic",s);v4L.style.display="none";v4G.style.display="flex"}else v4e1.innerText="Serial inválido"}
+function v4E(){var u=v4u.value.trim(),p=v4p.value.trim(),d=v4U();if(d[u]===p){sessionStorage.setItem("v4_s",u);v4t.innerText=u;v4db.style.display=u==="admin"?"inline-block":"none";v4G.style.display="none"}else v4e2.innerText="Datos incorrectos"}
+function v4O(){var d=v4U(),h="";for(var k in d)h+="<div>👤 "+k+" ("+d[k]+") "+(k!=="admin"?"<a href='#' style='color:#f87171' onclick='v4B(\""+k+"\");return false'>Borrar</a>":"")+"</div>";v4ls.innerHTML=h;v4LlenarSel();v4D.style.display="flex"}
+function v4C(){var d=v4U();if(v4nu.value&&v4np.value){d[v4nu.value.trim()]=v4np.value.trim();localStorage.setItem("v4_u",JSON.stringify(d));v4nu.value=v4np.value="";v4O()}}
+function v4B(k){var d=v4U();delete d[k];localStorage.setItem("v4_u",JSON.stringify(d));v4O()}
+function v4X(){var f=["Clave,Datos"];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);f.push('"'+k+'","'+(localStorage.getItem(k)||"").replace(/"/g,'""')+'"')}var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\uFEFF"+f.join("\n")],{type:"text/csv"}));a.download="Reporte.csv";a.click()}
+if(v4K(localStorage.getItem("v4_lic")||"")){v4L.style.display="none";var s=sessionStorage.getItem("v4_s");if(!s)v4G.style.display="flex";else{v4t.innerText=s;v4db.style.display=s==="admin"?"inline-block":"none"}}
+</script>
+<script>
+var v4Lim=25;
+function v4DB(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i),v=localStorage.getItem(k);if(v&&v.indexOf("[")===0&&v.indexOf("venta")>-1)return{k:k,d:JSON.parse(v)}}return null}
+function v4PC(){var b=v4DB();if(!b)return;var q=(v4bq.value||"").toLowerCase(),h="",fs=v4Fotos(),tot=0,mos=0;b.d.forEach(function(p,i){var n=p.nombre||p.name||"";if(n.toLowerCase().indexOf(q)===-1)return;tot++;if(mos>=v4Lim)return;mos++;var pv=Number(p.precioVenta||p.venta||p.precio||0).toFixed(2),st=Number(p.tienda||p.stockTienda||0),bd=Number(p.bodega||p.stockBodega||0),im=fs[n]?"<img src='"+fs[n]+"' style='width:56px;height:56px;border-radius:8px;object-fit:cover;margin-right:12px'>":"";h+="<div style='background:#1e293b;padding:12px;border-radius:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:8px'><div style='display:flex;align-items:center'>"+im+"<div><b style='font-size:16px'>"+n+"</b><br><small style='color:#94a3b8'>$"+pv+" | Tienda:"+st+" | Bodega:"+bd+"</small></div></div><div style='display:flex;gap:6px'><button onclick='v4Ac("+i+",1)' style='background:#059669!important;color:#fff!important;border:0;padding:10px;border-radius:8px;flex:1;font-weight:bold'>+1</button><button onclick='v4Mul("+i+")' style='background:#0284c7!important;color:#fff!important;border:0;padding:10px;border-radius:8px;flex:1;font-weight:bold'>+Cant</button><button onclick='v4Ac("+i+",-1)' style='background:#dc2626!important;color:#fff!important;border:0;padding:10px;border-radius:8px;flex:1;font-weight:bold'>Anular</button><button onclick='v4Ac("+i+",0)' style='background:#d97706!important;color:#fff!important;border:0;padding:10px;border-radius:8px;flex:1;font-weight:bold'>Surtir</button></div></div>"});if(tot>mos)h+="<button onclick='v4Lim+=25;v4PC()' style='width:100%;padding:12px;background:#0284c7!important;color:#fff!important;border:0;border-radius:8px;font-weight:bold'>Mostrar 25 más ("+mos+" de "+tot+")</button>";v4tabla.innerHTML=h||"Sin productos"}
+</script>
+<script>
+function v4Ac(i,op){var b=v4DB();if(!b)return;var p=b.d[i],tk=p.tienda!==undefined?"tienda":"stockTienda",bk=p.bodega!==undefined?"bodega":"stockBodega",vk=p.vendidos!==undefined?"vendidos":"ventas";if(op===1&&p[tk]>0){p[tk]--;p[vk]=(p[vk]||0)+1}else if(op===-1&&(p[vk]||0)>0){p[tk]++;p[vk]--}else if(op===0&&p[bk]>0){p[bk]--;p[tk]++}localStorage.setItem(b.k,JSON.stringify(b.d));v4PC()}
+setInterval(function(){var s=sessionStorage.getItem("v4_s");if(s&&s!=="admin"){if(v4Caj.style.display!=="block"){v4Caj.style.display="block";document.body.style.overflow="hidden";v4PC()}}else v4Caj.style.display="none";document.body.style.overflow="auto"},300);
+</script>
+<script>
+function v4Fotos(){return JSON.parse(localStorage.getItem("v4_img")||"{}")}
+function v4Gal(q){var d=v4Fotos(),ks=Object.keys(d).filter(function(k){return!q||k.toLowerCase().indexOf(q.toLowerCase())>-1}),h="<div style='margin-top:8px;font-size:12px;color:#94a3b8'>Total con foto: <b>"+Object.keys(d).length+"</b></div><div style='display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;max-height:130px;overflow-y:auto'>";ks.slice(0,24).forEach(function(k){h+="<div style='background:#1e293b;padding:4px;border-radius:6px;text-align:center;width:66px;border:1px solid #334155'><img src='"+d[k]+"' style='width:42px;height:42px;object-fit:cover;border-radius:4px'><div style='font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>"+k+"</div><a href='#' onclick='v4DelF(\""+k+"\");return false' style='color:#f87171;font-size:10px;text-decoration:none'>Borrar</a></div>"});h+="</div>";if(window.v4msgf)v4msgf.innerHTML=h}
+function v4DelF(k){var d=v4Fotos();delete d[k];localStorage.setItem("v4_img",JSON.stringify(d));v4Gal();if(window.v4PC)v4PC()}
+function v4SubirFoto(inp){var f=inp.files[0],nom=v4sel.value;if(!f||!nom)return;var r=new FileReader();r.onload=function(e){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=90;c.width=s;c.height=s;c.getContext("2d").drawImage(im,0,0,s,s);var d=v4Fotos();d[nom]=c.toDataURL("image/jpeg",0.6);localStorage.setItem("v4_img",JSON.stringify(d));inp.value="";v4Gal();if(window.v4PC)v4PC()};im.src=e.target.result};r.readAsDataURL(f)}
+function v4LlenarSel(q){var b=v4DB(),h="<option value=''>-- Elegir producto --</option>",c=0;if(b)b.d.forEach(function(p){var n=p.nombre||p.name||"";if((!q||n.toLowerCase().indexOf(q.toLowerCase())>-1)&&c<40){h+="<option value='"+n+"'>"+n+"</option>";c++}});if(window.v4sel)v4sel.innerHTML=h;v4Gal(q)}
+setInterval(function(){var fs=v4Fotos(),td=document.querySelectorAll("td:first-child");for(var i=0;i<td.length;i++){var n=td[i].innerText.trim(),im=td[i].querySelector("img");if(fs[n]&&!im){td[i].innerHTML="<img src='"+fs[n]+"' style='width:38px;height:38px;border-radius:6px;object-fit:cover;vertical-align:middle;margin-right:8px'>"+td[i].innerHTML}else if(!fs[n]&&im){im.remove()}}},600);
+</script>
+<script src="https://unpkg.com"></script>
+<script src="https://jsdelivr.net"></script>
+<script>
+function v4Cod(){return JSON.parse(localStorage.getItem("v4_cod")||"{}")}
+function v4GuardarCod(){var n=v4sel.value,c=(v4ci.value||"").trim();if(!n||!c)return;var d=v4Cod();d[c]=n;localStorage.setItem("v4_cod",JSON.stringify(d));v4ci.value="";v4msgf.innerHTML="<b style='color:#34d399'>✅ Código "+c+" asignado a "+n+"</b>"}
+function v4AutoCod(){var n=v4sel.value;if(!n){alert("Elige un producto primero");return}v4ci.value=String(1000+Object.keys(v4Cod()).length+1);v4GuardarCod()}
+function v4ImprimirEtiq(){var n=v4sel.value;if(!n){alert("Elige un producto primero");return}var d=v4Cod(),c=Object.keys(d).find(k=>d[k]===n);if(!c){alert("Toca Auto o asigna un código primero");return}var b=v4DB(),p=b?b.d.find(x=>(x.nombre||x.name)===n):null,pv=p?Number(p.precioVenta||p.venta||p.precio||0).toFixed(2):"0.00";var w=window.open("","_blank");w.document.write("<html><body style='font-family:sans-serif;text-align:center'><button onclick='window.print()' style='padding:10px 20px;font-size:16px;margin:10px'>🖨️ IMPRIMIR ETIQUETAS</button><div style='display:flex;flex-wrap:wrap;gap:10px;justify-content:center'>"+Array(12).fill("<div style='border:1px dashed #999;padding:8px;width:160px'><b style='font-size:12px'>"+n+"</b><br><b style='font-size:15px'>$"+pv+"</b><br><svg class='bc'></svg></div>").join("")+"</div><script src='https://jsdelivr.net'><\/script><script>JsBarcode('.bc','"+c+"',{width:1.5,height:38,fontSize:12});<\/script></body></html>");w.document.close()}
+function v4ProcesarScan(c){c=(c||"").trim();var n=v4Cod()[c];if(!n){alert("Código no registrado: "+c);return}var b=v4DB();if(!b)return;for(var i=0;i<b.d.length;i++){if((b.d[i].nombre||b.d[i].name)===n){v4Ac(i,1);v4bq.value=n;v4PC();return}}}
+var v4Buf="",v4T=0;document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT"&&e.target.id!=="v4bq")return;if(Date.now()-v4T>80)v4Buf="";v4T=Date.now();if(e.key==="Enter"&&v4Buf.length>=3){e.preventDefault();v4ProcesarScan(v4Buf);v4Buf=""}else if(e.key.length===1)v4Buf+=e.key});
+function v4Cam(paraAdmin){if(!window.ZXing){var m=prompt("Escribe o escanea con lector láser:");if(m){if(paraAdmin)v4ci.value=m;else v4ProcesarScan(m)}return}var box=document.createElement("div");box.style="position:fixed;inset:0;z-index:2147483649;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center";var v=document.createElement("video");v.style="width:92%;max-width:400px;border-radius:12px;border:2px solid #38bdf8";var btn=document.createElement("button");btn.innerText="CERRAR CÁMARA";btn.style="margin-top:14px;padding:12px 24px;background:#dc2626;color:#fff;border:0;border-radius:8px;font-weight:bold";var rd=new ZXing.BrowserMultiFormatReader();btn.onclick=function(){rd.reset();box.remove()};box.append(v,btn);document.body.append(box);rd.decodeFromVideoDevice(null,v,function(res){if(res){rd.reset();box.remove();if(paraAdmin)v4ci.value=res.text;else v4ProcesarScan(res.text)}})}
+</script>
+<script>function v4Mul(i){var c=parseInt(prompt("¿Cuántas unidades lleva el cliente?","20"));if(!c||c<=0)return;var b=v4DB(),p=b.d[i],tk=p.tienda!==undefined?"tienda":"stockTienda",vk=p.vendidos!==undefined?"vendidos":"ventas";if(p[tk]<c){alert("Solo hay "+p[tk]+" unidades en tienda");return}p[tk]-=c;p[vk]=(p[vk]||0)+c;localStorage.setItem(b.k,JSON.stringify(b.d));v4PC()}</script>
+<script>
+setTimeout(function(){
+  var btnReg=Array.from(document.querySelectorAll("button")).find(b=>b.innerText.indexOf("Registrar")>-1);
+  if(btnReg&&!document.getElementById("v4ncod")){
+    var box=document.createElement("div");
+    box.style="display:flex;gap:6px;margin:8px 0";
+    box.innerHTML="<input id='v4ncod' placeholder='Código de barras (opcional)' style='flex:1;padding:10px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#fff'><button type='button' onclick='v4Cam(2)' style='background:#0284c7;color:#fff;border:0;padding:0 12px;border-radius:8px;font-weight:bold'>📷</button><button type='button' onclick='v4ncod.value=String(1000+Object.keys(v4Cod()).length+1)' style='background:#d97706;color:#fff;border:0;padding:0 10px;border-radius:8px;font-weight:bold'>Auto</button>";
+    btnReg.parentNode.insertBefore(box,btnReg);
+    btnReg.addEventListener("click",function(){var inp=btnReg.parentNode.querySelector("input");var n=inp?inp.value.trim():"",c=v4ncod.value.trim();if(n&&c){var d=v4Cod();d[c]=n;localStorage.setItem("v4_cod",JSON.stringify(d));v4ncod.value=""}});
+  }
+  var bar=document.getElementById("v4bar");
+  if(bar&&!document.getElementById("v4admscan")){
+    var b2=document.createElement("button");b2.id="v4admscan";b2.innerText="📷 Cobrar";b2.style="background:#059669!important;color:#fff!important;border:0;padding:6px 10px;border-radius:8px;font-weight:bold";b2.onclick=function(){v4Cam(0)};bar.insertBefore(b2,bar.children);
+  }
+},500);
+var oldCam=v4Cam;v4Cam=function(m){if(m===2){var tmp=window.v4ci;window.v4ci=document.getElementById("v4ncod");oldCam(1);setTimeout(function(){window.v4ci=tmp},30000)}else oldCam(m)};
+</script>
+<div id="v4BoxSurtir" style="display:none;position:fixed;inset:0;z-index:2147483649;background:rgba(15,23,42,0.88);align-items:center;justify-content:center;padding:16px;font-family:sans-serif"><div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;width:100%;max-width:320px;color:#fff;text-align:center"><h3 id="v4STit" style="color:#f59e0b;margin:0 0 6px;font-size:18px">Surtir</h3><p id="v4SInf" style="color:#cbd5e1;font-size:14px;margin:0 0 14px"></p><input id="v4SInp" type="number" inputmode="numeric" min="1" placeholder="Cantidad..." style="width:100%;padding:14px;border-radius:10px;border:2px solid #f59e0b;background:#0f172a;color:#fff;font-size:20px;font-weight:bold;text-align:center;box-sizing:border-box;margin-bottom:12px"><div style="display:flex;gap:8px;margin-bottom:8px"><button type="button" onclick="v4OkSurtir(false)" style="flex:2;padding:13px;border:none;border-radius:10px;background:#10b981;color:#fff;font-weight:bold;font-size:16px">Confirmar</button><button type="button" onclick="v4OkSurtir(true)" style="flex:1;padding:13px;border:none;border-radius:10px;background:#f59e0b;color:#0f172a;font-weight:bold;font-size:15px">Todo</button></div><button type="button" onclick="v4BoxSurtir.style.display='none'" style="width:100%;padding:10px;border:none;border-radius:10px;background:#475569;color:#fff;font-size:14px">Cancelar</button></div></div>
+<div id="v4BoxVender" style="display:none;position:fixed;inset:0;z-index:2147483649;background:rgba(15,23,42,0.88);align-items:center;justify-content:center;padding:16px;font-family:sans-serif"><div style="background:#1e293b;border:1px solid #334155;border-radius:16px;padding:20px;width:100%;max-width:320px;color:#fff;text-align:center"><h3 id="v4VTit" style="color:#4ade80;margin:0 0 6px;font-size:18px">Vender</h3><p id="v4VInf" style="color:#cbd5e1;font-size:14px;margin:0 0 14px"></p><input id="v4VInp" type="number" inputmode="numeric" min="1" placeholder="Cantidad..." style="width:100%;padding:14px;border-radius:10px;border:2px solid #22c55e;background:#0f172a;color:#fff;font-size:20px;font-weight:bold;text-align:center;box-sizing:border-box;margin-bottom:12px"><button type="button" onclick="v4OkVender()" style="width:100%;padding:13px;border:none;border-radius:10px;background:#22c55e;color:#fff;font-weight:bold;font-size:16px;margin-bottom:8px">Confirmar Venta</button><button type="button" onclick="v4BoxVender.style.display='none'" style="width:100%;padding:10px;border:none;border-radius:10px;background:#475569;color:#fff;font-size:14px">Cancelar</button></div></div>
+<script>
+(function(){
+var sI=-1,vI=-1,tm=null,lg=false;
+function gi(b){var n=(b.getAttribute("onclick")||"").replace(/[^0-9]/g,"");return n!==""?parseInt(n,10):-1;}
+function sync(){productos=JSON.parse(localStorage.getItem("tienda_v4_datos"))||productos;if(typeof actualizarTodo==="function")actualizarTodo();if(typeof v4PC==="function")v4PC();}
+window.v4AbrirSurtir=function(i){sync();var p=productos[i];if(!p||p.bodega<=0)return alert("Sin stock en Bodega.");sI=i;v4STit.innerText=p.nombre;v4SInf.innerHTML="Bodega: <b>"+p.bodega+"</b> | Tienda: <b>"+p.tienda+"</b>";v4SInp.value="";v4BoxSurtir.style.display="flex";setTimeout(function(){v4SInp.focus();},60);};
+window.v4OkSurtir=function(t){var p=productos[sI];if(!p)return;var c=t?p.bodega:parseInt(v4SInp.value,10);if(!c||c<=0||c>p.bodega)return alert("Cantidad inválida (Max "+p.bodega+").");p.bodega-=c;p.tienda+=c;guardar();sync();v4BoxSurtir.style.display="none";};
+function v1(i){sync();var p=productos[i];if(!p||p.tienda<=0)return alert("Sin stock en Tienda.");p.tienda--;p.ventas++;guardar();sync();}
+function vN(i){sync();var p=productos[i];if(!p||p.tienda<=0)return alert("Sin stock en Tienda.");vI=i;v4VTit.innerText="Vender: "+p.nombre;v4VInf.innerHTML="En Tienda: <b>"+p.tienda+"</b>";v4VInp.value="";v4BoxVender.style.display="flex";setTimeout(function(){v4VInp.focus();},60);}
+window.v4OkVender=function(){var p=productos[vI];if(!p)return;var c=parseInt(v4VInp.value,10);if(!c||c<=0||c>p.tienda)return alert("Cantidad inválida (Max "+p.tienda+").");p.tienda-=c;p.ventas+=c;guardar();sync();v4BoxVender.style.display="none";};
+document.addEventListener("touchstart",function(e){var b=e.target.closest("button");if(b&&(b.textContent.trim()==="Vender"||b.textContent.trim()==="+1 Venta")){var i=gi(b);if(i===-1)return;lg=false;tm=setTimeout(function(){lg=true;if(navigator.vibrate)navigator.vibrate(40);vN(i);},450);}},{passive:true});
+document.addEventListener("touchend",function(){if(tm){clearTimeout(tm);tm=null;}});
+document.addEventListener("touchmove",function(){if(tm){clearTimeout(tm);tm=null;}});
+document.addEventListener("contextmenu",function(e){var b=e.target.closest("button");if(b&&(b.textContent.trim()==="Vender"||b.textContent.trim()==="+1 Venta"))e.preventDefault();});
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=b.textContent.trim();if(t==="Surtir"||t==="Surtir Tienda"){var i=gi(b);if(i!==-1){e.preventDefault();e.stopImmediatePropagation();v4AbrirSurtir(i);}}else if(t==="Vender"||t==="+1 Venta"){var i2=gi(b);if(i2!==-1){e.preventDefault();e.stopImmediatePropagation();if(!lg)v1(i2);lg=false;}}},true);
+})();
+</script>

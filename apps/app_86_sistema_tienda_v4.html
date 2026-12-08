@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@media (max-width: 768px) {
+  body, .container, .main, .grid, .row, [style*="display:flex"], [style*="display: grid"] {
+    flex-direction: column !important;
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+  }
+  table { display: block; overflow-x: auto; font-size: 14px; }
+  input, button, select { font-size: 16px !important; padding: 10px !important; }
+}
+</style>
+<meta charset="UTF-8">
+<title>Sistema Comercial v4.0 - Abastecer y Surtir</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f19; color: #e2e8f0; font-family: sans-serif; padding: 20px; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+  h1 { color: #38bdf8; font-size: 22px; }
+  .backup-btns { display: flex; gap: 8px; }
+  .backup-btns button, .backup-btns label { margin: 0; padding: 8px 12px; font-size: 12px; border-radius: 5px; cursor: pointer; font-weight: bold; border: none; color: #fff; }
+  .btn-save { background: #10b981; }
+  .btn-load { background: #6366f1; display: inline-block; }
+  .btn-print { background: #f59e0b; color: #0f172a !important; }
+  .grid { display: grid; grid-template-columns: 300px 1fr; gap: 20px; }
+  .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; }
+  h2 { font-size: 15px; color: #f8fafc; margin-bottom: 12px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+  label { display: block; font-size: 12px; color: #cbd5e1; margin-top: 10px; }
+  input { width: 100%; padding: 8px; margin-top: 4px; background: #0f172a; border: 1px solid #475569; color: #fff; border-radius: 5px; }
+  button.btn-add { width: 100%; padding: 10px; margin-top: 15px; background: #0284c7; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+  .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 15px; }
+  .stat { background: #0f172a; padding: 14px; border-radius: 8px; border-left: 4px solid #38bdf8; }
+  .stat span { font-size: 11px; color: #94a3b8; display: block; }
+  .stat strong { font-size: 18px; color: #fff; margin-top: 4px; display: block; }
+  .buscador { margin-bottom: 12px; border-color: #38bdf8; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { text-align: left; padding: 9px; border-bottom: 1px solid #334155; }
+  th { color: #38bdf8; }
+  .ganancia-txt { color: #4ade80; font-weight: bold; }
+  .btn-abastecer { background: #3b82f6; color: #fff; border: none; padding: 5px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; margin-right: 4px; }
+  .btn-surtir { background: #f59e0b; color: #0f172a; border: none; padding: 5px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .alerta-baja { background: #ef4444 !important; color: #fff !important; }
+  .btn-mini { padding: 5px 8px; margin: 0 3px 0 0; font-size: 11px; border: none; border-radius: 4px; color: #fff; cursor: pointer; font-weight: bold; }
+  .btn-vender { background: #22c55e; }
+  .btn-del { background: #64748b; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div>
+    <h1>SISTEMA COMERCIAL v4.0 // BODEGA Y ESTANTERÍA</h1>
+    <p style="font-size:12px;color:#94a3b8;"><strong>Abastecer:</strong> Compra a proveedor (Bodega) | <strong>Surtir:</strong> Pasar de Bodega a Tienda</p>
+  </div>
+  <div class="backup-btns">
+    <button class="btn-save" onclick="descargarRespaldo()">Guardar Copia</button>
+    <label class="btn-load">Restaurar Copia <input type="file" accept=".json" style="display:none" onchange="cargarRespaldo(event)"></label>
+    <button class="btn-print" onclick="window.print()">Imprimir</button>
+  </div>
+</div>
+<div class="grid">
+  <div class="card">
+    <h2>Nuevo Producto</h2>
+    <label>Nombre del producto</label><input type="text" id="nombre" placeholder="Ej. Arroz Flor 1lb">
+    <label>Costo de Compra ($ USD)</label><input type="number" id="costo" placeholder="Ej. 1.10" step="0.01">
+    <label>Precio de Venta ($ USD)</label><input type="number" id="precio" placeholder="Ej. 1.50" step="0.01">
+    <label>Cantidad en Bodega</label><input type="number" id="bodega" placeholder="Ej. 80">
+    <label>Cantidad en Tienda</label><input type="number" id="tienda" placeholder="Ej. 15">
+    <button class="btn-add" onclick="agregarProducto()">+ Registrar Producto</button>
+  </div>
+  <div class="card">
+    <div class="resumen">
+      <div class="stat"><span>Capital Total</span><strong id="totalCapital">$0.00</strong></div>
+      <div class="stat"><span>Ventas Realizadas</span><strong id="totalVentas">$0.00</strong></div>
+      <div class="stat" style="border-color:#4ade80;"><span>Ganancia Neta</span><strong id="totalGanancia" style="color:#4ade80;">$0.00</strong></div>
+      <div class="stat" style="border-color:#f87171;"><span>Alertas Stock</span><strong id="totalAlertas">0</strong></div>
+    </div>
+    <input type="text" id="filtro" class="buscador" placeholder="Buscar producto..." onkeyup="actualizarTodo()">
+    <table>
+      <thead><tr><th>Producto</th><th>P. Venta</th><th>Bodega</th><th>Tienda</th><th>Vendidos</th><th>Ganancia</th><th>Abastecer / Surtir</th><th>Venta</th></tr></thead>
+      <tbody id="tablaBody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+let productos = JSON.parse(localStorage.getItem("tienda_v4_datos")) || [
+  { nombre: "Arroz Flor 1lb", costo: 1.10, precio: 1.50, bodega: 80, tienda: 10, ventas: 30 },
+  { nombre: "Cemento Chimborazo 50kg", costo: 6.20, precio: 7.50, bodega: 250, tienda: 50, ventas: 89 },
+  { nombre: "Aceite Cocina 1L", costo: 1.90, precio: 2.60, bodega: 4, tienda: 3, ventas: 28 }
+];
+function guardar() { localStorage.setItem("tienda_v4_datos", JSON.stringify(productos)); }
+function agregarProducto() {
+  const nombre = document.getElementById("nombre").value.trim();
+  const costo = parseFloat(document.getElementById("costo").value) || 0;
+  const precio = parseFloat(document.getElementById("precio").value);
+  const bodega = parseInt(document.getElementById("bodega").value) || 0;
+  const tienda = parseInt(document.getElementById("tienda").value) || 0;
+  if (!nombre || isNaN(precio)) return alert("Completa nombre y precio.");
+  productos.push({ nombre, costo, precio, bodega, tienda, ventas: 0 });
+  guardar(); actualizarTodo();
+  ["nombre","costo","precio","bodega","tienda"].forEach(id => document.getElementById(id).value = "");
+}
+function abastecerBodega(i) {
+  const cant = parseInt(prompt(`ABASTECER BODEGA: ${productos[i].nombre}\nActual en Bodega: ${productos[i].bodega}\n¿Cuántas unidades compraste?`, "30"));
+  if (!isNaN(cant) && cant > 0) { productos[i].bodega += cant; guardar(); actualizarTodo(); }
+}
+function surtirTienda(i) {
+  const p = productos[i];
+  if (p.bodega <= 0) return alert("Sin stock en Bodega. Primero usa Abastecer Bodega.");
+  const cant = parseInt(prompt(`SURTIR TIENDA: ${p.nombre}\nEn Bodega: ${p.bodega} | En Tienda: ${p.tienda}\n¿Cuántas unidades pasas a Tienda?`, Math.min(10, p.bodega)));
+  if (!isNaN(cant) && cant > 0 && cant <= p.bodega) { productos[i].bodega -= cant; productos[i].tienda += cant; guardar(); actualizarTodo(); }
+}
+function venderUno(i) {
+  if (productos[i].tienda > 0) { productos[i].tienda -= 1; productos[i].ventas += 1; guardar(); actualizarTodo(); }
+  else alert("Sin mercadería en Tienda. Usa Surtir Tienda.");
+}
+function eliminarProducto(i) { if (confirm("¿Eliminar producto?")) { productos.splice(i, 1); guardar(); actualizarTodo(); } }
+function descargarRespaldo() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(productos, null, 2)], { type: "application/json" }));
+  a.download = "respaldo_tienda_v4.json"; a.click();
+}
+function cargarRespaldo(e) {
+  const r = new FileReader();
+  r.onload = ev => { productos = JSON.parse(ev.target.result); guardar(); actualizarTodo(); };
+  if (e.target.files) r.readAsText(e.target.files);
+}
+function actualizarTodo() {
+  const tbody = document.getElementById("tablaBody");
+  const f = document.getElementById("filtro").value.toLowerCase();
+  tbody.innerHTML = "";
+  let cap = 0, ven = 0, gan = 0, ale = 0;
+  productos.forEach((p, i) => {
+    cap += (p.costo || p.precio) * (p.bodega + p.tienda);
+    ven += p.precio * p.ventas;
+    const gProd = (p.precio - (p.costo || 0)) * p.ventas;
+    gan += gProd;
+    const bBaja = p.bodega <= 5, tBaja = p.tienda <= 5;
+    if (bBaja || tBaja) ale++;
+    if (p.nombre.toLowerCase().includes(f)) {
+      tbody.innerHTML += `<tr><td><strong>${p.nombre}</strong></td><td>$${p.precio.toFixed(2)}</td>
+        <td style="color:${bBaja?'#f87171':'#cbd5e1'};font-weight:bold;">${p.bodega}</td>
+        <td style="color:${tBaja?'#fbbf24':'#4ade80'};font-weight:bold;">${p.tienda}</td>
+        <td>${p.ventas}</td><td class="ganancia-txt">+$${gProd.toFixed(2)}</td>
+        <td><button class="btn-abastecer ${bBaja?'alerta-baja':''}" onclick="abastecerBodega(${i})">Abastecer Bodega</button>
+            <button class="btn-surtir ${tBaja&&!bBaja?'alerta-baja':''}" onclick="surtirTienda(${i})">Surtir Tienda</button></td>
+        <td><button class="btn-mini btn-vender" onclick="venderUno(${i})">+1 Venta</button>
+            <button class="btn-mini btn-del" onclick="eliminarProducto(${i})">X</button></td></tr>`;
+    }
+  });
+  document.getElementById("totalCapital").innerText = "$" + cap.toFixed(2);
+  document.getElementById("totalVentas").innerText = "$" + ven.toFixed(2);
+  document.getElementById("totalGanancia").innerText = "+$" + gan.toFixed(2);
+  document.getElementById("totalAlertas").innerText = ale;
+}
+actualizarTodo();
+</script>
+</body>
+</html>
