@@ -6,22 +6,10 @@
     "tags": "1 juego8d ia, bio, robótica & juegos proyectos_listos/1_juego8d/index.html"
   },
   {
-    "titulo": "Admin",
-    "ruta": "apps/app_1_admin.html",
-    "categoria": "Agro, Comercio & Fintech",
-    "tags": "admin agro, comercio & fintech agropay_admin_pro/admin.html"
-  },
-  {
     "titulo": "Agropay",
     "ruta": "apps/app_2_index.html",
     "categoria": "Agro, Comercio & Fintech",
     "tags": "agropay agro, comercio & fintech agropay/index.html"
-  },
-  {
-    "titulo": "Agropay Admin Pro",
-    "ruta": "apps/app_3_index.html",
-    "categoria": "Agro, Comercio & Fintech",
-    "tags": "agropay admin pro agro, comercio & fintech agropay_admin_pro/index.html"
   },
   {
     "titulo": "Agropay Kiosco",
@@ -360,12 +348,6 @@
     "tags": "mapa licencias pro radio, iot, mapas & radar mapa_licencias_pro/index.html"
   },
   {
-    "titulo": "Mapa Maestro",
-    "ruta": "apps/app_60_mapa_maestro.html",
-    "categoria": "Radio, IoT, Mapas & Radar",
-    "tags": "mapa maestro radio, iot, mapas & radar nucleo_ia_tech/modulos/mapa_maestro.html"
-  },
-  {
     "titulo": "Mapa Visual",
     "ruta": "apps/app_61_mapa_visual.html",
     "categoria": "Radio, IoT, Mapas & Radar",
@@ -430,12 +412,6 @@
     "ruta": "apps/app_71_panel_bio.html",
     "categoria": "IA, Bio, Robótica & Juegos",
     "tags": "panel bio ia, bio, robótica & juegos bioinformatica_matriz/panel_bio.html"
-  },
-  {
-    "titulo": "Panel Maestro",
-    "ruta": "apps/app_72_panel_maestro.html",
-    "categoria": "IA, Bio, Robótica & Juegos",
-    "tags": "panel maestro ia, bio, robótica & juegos proyectos_listos/3_web_comercial/panel_maestro.html"
   },
   {
     "titulo": "Panel Robot",
@@ -538,12 +514,6 @@
     "ruta": "apps/app_89_index.html",
     "categoria": "Núcleo & Herramientas",
     "tags": "subir a github núcleo & herramientas subir_a_github/index.html"
-  },
-  {
-    "titulo": "Super Admin Maestro",
-    "ruta": "apps/app_90_super_admin_maestro.html",
-    "categoria": "Núcleo & Herramientas",
-    "tags": "super admin maestro núcleo & herramientas apps_autocontenidas/super_admin_maestro.html"
   },
   {
     "titulo": "Teleimagen",
