@@ -2,7 +2,7 @@ const INDICE_SEO_PASTAZA = [
   {
     keys: ["cuanto","paga","pagar","vale","cuesta","precio","costo","porque","para","beneficio","ventaja","licencia","comprar","adquirir","plan","planes","paquete"],
     titulo: "Licencias, Precios y Beneficios • Núcleo IA Tech",
-    resumen: "¿Para qué sirve? Accedes a herramientas profesionales 100% offline (sin gastar datos ni depender de internet en finca, selva o carretera). ¿Cuánto se paga? Pago único accesible por aplicación individual o paquete completo según tu necesidad, sin mensualidades ocultas.",
+    resumen: "¿Para qué sirve? Accedes a herramientas profesionales 100% offline (sin gastar datos ni depender de internet en finca, selva o carretera). ¿Cuánto se paga? Pago único sin mensualidades: • App Individual: $5 USD • Pack Profesional (5 apps): $15 USD • Acceso Completo (96 apps): $35 USD.",
     consejo: "¿Por qué elegirnos? Tus datos quedan en tu teléfono con privacidad total y soporte técnico directo en Ecuador.",
     producto: "Catálogo de Licencias y Precios Oficiales"
   },
