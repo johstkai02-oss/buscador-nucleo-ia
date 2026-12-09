@@ -53,7 +53,7 @@
     </details>
     <details>
       <summary>4. Propiedad Intelectual y Derechos de Autor (SENADI)</summary>
-      <p>De conformidad con el Código Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación (Código Ingenios) y la normativa del Servicio Nacional de Derechos Intelectuales (SENADI) del Ecuador, el diseño de interfaz, arquitectura de software offline y código fuente de esta herramienta están protegidos por derechos de autor. Los nombres, siglas y líneas 1800 de entidades públicas (MAG, Agrocalidad, emergency services, CNEL EP) pertenecen exclusivamente a sus respectivos titulares institucionales y se citan únicamente con fines de referencia ciudadana.</p>
+      <p>De conformidad con el Código Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación (Código Ingenios) y la normativa del Servicio Nacional de Derechos Intelectuales (SENADI) del Ecuador, el diseño de interfaz, arquitectura de software offline y código fuente de esta herramienta están protegidos por derechos de autor. Los nombres, siglas y líneas 1800 de entidades públicas (MAG, Agrocalidad, ECU 911, CNEL EP) pertenecen exclusivamente a sus respectivos titulares institucionales y se citan únicamente con fines de referencia ciudadana.</p>
     </details>
     <details>
       <summary>5. Comercio Electrónico y Firmas (Ley de Comercio Electrónico Ecuador)</summary>
@@ -68,23 +68,51 @@
 </div>
 <script>
 const dir = [
+  { n: "Emergencias Integradas (ECU 911)", c: "OTEx" },
   { n: "MAG - Atención al Productor", c: "MTgwMC0yNDcwNjI=" },
   { n: "Agrocalidad - Sanidad Agropecuaria", c: "MTgwMC0yNDcwMDA=" },
-  { n: "Emergencias Integradas", c: "OTEx" },
   { n: "CNEL EP - Reporte Eléctrico Amazonía", c: "MTgwMC0yNjM1Mzc=" }
 ];
 function dec(s) { return atob(s); }
+
+function verGPS() {
+  const b = document.getElementById("res1800");
+  if (!navigator.geolocation) { b.innerHTML += `<div class="item-tel">Tu navegador no soporta GPS. Llama a <a href="tel:emergency_services" style="color:#4ade80;font-weight:bold;">ECU 911</a>.</div>`; return; }
+  b.innerHTML += `<div class="item-tel" id="gpsBox">🛰️ Obteniendo coordenadas GPS satelitales...</div>`;
+  navigator.geolocation.getCurrentPosition(p => {
+    const lat = p.coords.latitude.toFixed(6), lon = p.coords.longitude.toFixed(6);
+    document.getElementById("gpsBox").innerHTML = `<strong>📍 Ubicación GPS Detectada:</strong><br>Lat: <b>${lat}</b> | Lon: <b>${lon}</b><br><a href="https://google.com{lat},${lon}" target="_blank" style="color:#4ade80;font-weight:bold;">🗺️ Abrir en Mapa</a> • <a href="tel:emergency_services" style="color:#f87171;font-weight:bold;">🚨 Llamar a ECU 911</a>`;
+  }, () => {
+    document.getElementById("gpsBox").innerHTML = `⚠️ Activa el permiso de ubicación en tu teléfono o contacta directo con <a href="tel:emergency_services" style="color:#f87171;font-weight:bold;">ECU 911</a>.`;
+  }, { enableHighAccuracy: true, timeout: 8000 });
+}
 function buscar1800(btn) {
   const q = document.getElementById("q1800").value.trim().toLowerCase();
   const box = document.getElementById("res1800");
   box.innerHTML = "";
+  let r = "";
+  let pedirGps = false;
+
+  if (/perdido|selva|auxilio|emergencia|geoposicion|ubicacion|gps|sos|rescate/.test(q)) {
+    r = "<strong>🚨 Asistencia de Ubicación y Auxilio Activa:</strong><br>Mantén la calma y ahorra batería. Estamos leyendo tu posición GPS para que puedas compartirla o pedir rescate:";
+    pedirGps = true;
+  } else if ((btn && !q) || /hola|buen|que puedo|ayuda|como funciona|que hace/.test(q)) {
+    r = "<strong>🧭 Asistente Informativo y Técnico (Pastaza):</strong><br>Aquí puedes: <b>1)</b> Consultar líneas 1800 gratuitas, <b>2)</b> Obtener tu ubicación GPS de emergencia (escribe <i>GPS</i> o <i>auxilio</i>), y <b>3)</b> Cotizar sistemas offline y riego automatizado desde <b>$18 USD</b>.";
+  } else if (/precio|costo|riego|sensor|esp32|vender|comprar|proyecto|finca|acopio|cacao|guayusa/.test(q)) {
+    r = "<strong>🌱 Soluciones Offline y Automatización (Desde $18 USD):</strong><br>Instalamos riego automático, sensores y registro de acopio que funcionan <b>100% sin internet</b> en Pastaza. Escribe <i>1800</i> para líneas de apoyo o consulta nuestros avisos legales abajo.";
+  }
+
+  if (r) box.innerHTML += `<div class="item-tel" style="border-left:4px solid #fbbf24;">${r}</div>`;
+  if (pedirGps) verGPS();
+
   const m = dir.filter(x => x.n.toLowerCase().includes(q) || dec(x.c).includes(q));
   m.forEach(x => {
     const t = dec(x.c);
     box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea gratuita oficial: <a href="tel:${t}" style="color:#4ade80;font-weight:bold;">${t}</a></div>`;
   });
-  if (m.length === 0) {
-    box.innerHTML = `<div class="item-tel">Sin coincidencias directas para "<b>${q}</b>". Prueba buscar: <i>MAG, Agrocalidad, CNEL o 1800</i>.</div>`;
+
+  if (!r && m.length === 0) {
+    box.innerHTML = `<div class="item-tel"><strong>💡 Orientación sobre "${q}":</strong><br>Puedo ayudarte con <b>ubicación GPS de auxilio</b>, <b>líneas 1800 oficiales</b> o <b>sistemas sin internet para fincas en Pastaza</b>. Prueba escribir: <i>GPS, riego, MAG o 1800</i>.</div>`;
   }
 }
 buscar1800(false);
