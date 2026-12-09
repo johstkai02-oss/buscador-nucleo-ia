@@ -19,12 +19,13 @@ input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;bord
 <body>
 <div class="top"><h1>NÚCLEO IA TECH</h1><small style="color:#94a3b8">Bóveda Blindada SHA-256 • Pastaza, Ecuador</small></div>
 <div class="box">
-  <input id="q" placeholder="Ingresa tu Llave de Acceso..." onkeydown="if(event.key==='Enter')abrirBoveda()">
+  <input id="q" placeholder="Pregunta (ej. caminar 1 km) o ingresa tu Llave..." oninput="const v=this.value.trim().toUpperCase();if(!v.startsWith('NUCLEO-')&&!v.startsWith('PASTAZA2026')){document.getElementById('res-boveda').innerHTML=buscarSEONativo(this.value)}" onkeydown="if(event.key==='Enter')abrirBoveda()">
   <button class="btn-go" onclick="abrirBoveda()">Acceder</button>
 </div>
 <div id="res-boveda"></div>
 <div class="cats"></div>
 <script src="enfoque_pastaza.js"></script>
+<script src="seo_pastaza.js"></script>
 <script src="legal_nucleo.js"></script>
 <script>
 async function sha256(txt){
@@ -42,7 +43,7 @@ async function abrirBoveda(){
     if(!mis.includes(val)){mis.push(val);localStorage.setItem("mis_llaves",JSON.stringify(mis));}
     const uk=new URLSearchParams(location.search).get("k");if(uk){document.getElementById("q").value=uk;abrirBoveda();}else{verMisApps();}
   }else{
-    box.innerHTML=`<div class="card-no">🔒 <b>Acceso Restringido</b><br>Requiere Llave de Licencia activa.<br><a href="https://wa.me" style="display:inline-block;margin-top:8px;background:#00ff88;color:#000;padding:6px 14px;border-radius:8px;text-decoration:none;font-weight:bold">Solicitar Llave por WhatsApp</a></div>`;
+    box.innerHTML=buscarSEONativo(document.getElementById("q").value);
   }
 }
 async function verMisApps(){
