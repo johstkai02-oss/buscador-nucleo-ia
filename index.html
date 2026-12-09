@@ -2,47 +2,60 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Núcleo IA Tech | Buscador Agro, Fintech, IoT y Comercio</title>
-<meta name="description" content="Buscador especializado con 159 herramientas gratuitas y profesionales en Ecuador.">
+<title>Núcleo IA Tech | Bóveda Tecnológica</title>
 <style>
 body{margin:0;font-family:sans-serif;background:#0b0f17;color:#fff}
-.top{text-align:center;padding:20px 12px 10px;background:#131b2e}
-h1{margin:0;font-size:22px;color:#00ff88}
-.box{max-width:600px;margin:12px auto;padding:0 12px;display:flex;gap:8px}
-input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:20px;border:1px solid #2d3748;background:#161e2e;color:#fff;font-size:16px}
-.cats{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;max-width:600px;margin:0 auto}
-.btn{background:#1e293b;color:#ccc;border:none;padding:6px 12px;border-radius:14px;font-size:12px;white-space:nowrap}
-.btn.on{background:#00ff88;color:#000;font-weight:bold}
-#banner-local{max-width:576px;margin:10px auto;padding:12px;background:#132226;border:1px solid #00ff8855;border-radius:10px;text-align:center}
-.ads{max-width:576px;margin:8px auto;padding:8px;border:1px dashed #374151;border-radius:8px;text-align:center;font-size:11px;color:#6b7280}
-.grid{max-width:600px;margin:10px auto 30px;padding:0 12px;display:grid;gap:8px}
-.card{background:#161e2e;padding:12px;border-radius:10px;border:1px solid #1f2937;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff}
+.top{text-align:center;padding:28px 12px 14px;background:#131b2e;border-bottom:1px solid #1f2937}
+h1{margin:0;font-size:22px;color:#00ff88;letter-spacing:1px}
+.box{max-width:576px;margin:18px auto 8px;padding:0 12px;display:flex;gap:8px}
+input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;border:1px solid #2d3748;background:#161e2e;color:#fff;font-size:15px}
+.btn-go{background:#00ff88;color:#000;border:none;padding:0 18px;border-radius:12px;font-weight:bold;font-size:14px}
+.cats{display:none}
+#res-boveda{max-width:576px;margin:10px auto;padding:0 12px}
+.card-ok{background:#064e3b;border:1px solid #00ff88;padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff;margin-bottom:8px}
+.card-no{background:#161e2e;border:1px solid #374151;padding:14px;border-radius:12px;text-align:center;font-size:13px;color:#cbd5e1}
 </style>
 </head>
 <body>
-<div class="top"><h1>NÚCLEO IA TECH</h1><small id="cnt" style="color:#94a3b8">Buscador Maestro • Cargando...</small></div>
-<div class="box"><input id="q" placeholder="Buscar programa..." oninput="ver()" onkeydown="if(event.key==='Enter'){this.blur();ver()}"><button onclick="document.getElementById('q').value='';ver()" style="background:#1e293b;color:#fff;border:none;padding:0 14px;border-radius:20px">✕</button></div>
-<div class="cats">
-<button class="btn on" onclick="cat('TODAS',this)">Todas</button>
-<button class="btn" onclick="cat('Agro',this)">Agro & Fintech</button>
-<button class="btn" onclick="cat('Radio',this)">Radio & Mapas</button>
-<button class="btn" onclick="cat('IA',this)">IA & Estudio</button>
-<button class="btn" onclick="cat('Núcleo',this)">Núcleo</button>
+<div class="top"><h1>NÚCLEO IA TECH</h1><small style="color:#94a3b8">Bóveda Blindada SHA-256 • Pastaza, Ecuador</small></div>
+<div class="box">
+  <input id="q" placeholder="Ingresa tu Llave de Acceso..." onkeydown="if(event.key==='Enter')abrirBoveda()">
+  <button class="btn-go" onclick="abrirBoveda()">Acceder</button>
 </div>
-<div id="banner-local">Cargando patrocinador...</div>
-<div class="ads">Espacio Google AdSense</div>
-<div class="grid" id="lista"></div>
-<script src="anuncios_locales.js"></script>
+<div id="res-boveda"></div>
+<div class="cats"></div>
+<script src="enfoque_pastaza.js"></script>
+<script src="legal_nucleo.js"></script>
 <script>
-let D=[],C="TODAS";
-fetch("catalogo.json").then(r=>r.json()).then(d=>{D=d;ver()});
-function cat(c,b){C=c;document.querySelectorAll(".btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");ver()}
-function ver(){
- const t=document.getElementById("q").value.toLowerCase().trim();
- const res=D.filter(x=>(C==="TODAS"||x.categoria.includes(C))&&(!t||x.titulo.toLowerCase().includes(t)||x.tags.includes(t)));
- document.getElementById("cnt").textContent=`Buscador Maestro • ${res.length} Programas`;
- document.getElementById("lista").innerHTML=res.length?res.map(x=>`<a class="card" href="${x.ruta}"><div><b>${x.titulo}</b><br><small style="color:#00ff88">${x.categoria}</small></div><span>→</span></a>`).join(""):'<p style="text-align:center;color:#94a3b8">No se encontraron programas con ese nombre.</p>';
+async function sha256(txt){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt.trim().toUpperCase()));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
 }
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+async function abrirBoveda(){
+  const val=document.getElementById("q").value.trim().toUpperCase();
+  const box=document.getElementById("res-boveda");
+  if(!val){box.innerHTML="";return;}
+  const h=await sha256(val);
+  const r=await fetch(`boveda_sha256/${h}.html`,{method:"HEAD"});
+  if(r.ok){
+    let mis=JSON.parse(localStorage.getItem("mis_llaves")||"[]");
+    if(!mis.includes(val)){mis.push(val);localStorage.setItem("mis_llaves",JSON.stringify(mis));}
+    verMisApps();
+  }else{
+    box.innerHTML=`<div class="card-no">🔒 <b>Acceso Restringido</b><br>Requiere Llave de Licencia activa.<br><a href="https://wa.me" style="display:inline-block;margin-top:8px;background:#00ff88;color:#000;padding:6px 14px;border-radius:8px;text-decoration:none;font-weight:bold">Solicitar Llave por WhatsApp</a></div>`;
+  }
+}
+async function verMisApps(){
+  const mis=JSON.parse(localStorage.getItem("mis_llaves")||"[]");
+  const box=document.getElementById("res-boveda");
+  if(!mis.length)return;
+  let html="";
+  for(const k of mis){
+    const h=await sha256(k);
+    html+=`<a class="card-ok" href="boveda_sha256/${h}.html"><div><b>🔓 Licencia Activa: ${k}</b><br><small style="color:#a7f3d0">Toca para abrir aplicación</small></div><span>→</span></a>`;
+  }
+  box.innerHTML=html;
+}
+verMisApps();
 </script>
-<script src="legal_nucleo.js"></script><script src="enfoque_pastaza.js"></script></body></html>
+</body></html>
