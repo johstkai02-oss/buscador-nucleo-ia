@@ -30,7 +30,7 @@ function iniciar(){
     let rumbo=Math.round(e.webkitCompassHeading||(360-(e.alpha||0)));
     let incl=Math.round(e.beta||0);
     let giro=Math.round(e.gamma||0);
-    document.getElementById('az').innerText=rumbo+'°';
+    document.getElementById('az').innerText=rumbo+'° '+['N','NE','E','SE','S','SO','O','NO'][Math.round(rumbo/45)%8];
     document.getElementById('inc').innerText=incl+'°';
     document.getElementById('horizonte').style.transform=`rotate(${-giro}deg) translateY(${incl}px)`;
   });
