@@ -33,7 +33,7 @@ if(!esAdmin) setInterval(()=>{
   document.getElementById('contador').textContent = `${d}d ${h}h ${m}m ${s}s`;
 },1000);
 </script>
-<a class="btn" href="./index.html" style="display:block;text-align:center;margin-bottom:12px;background:#d4af37;color:#000">⬅️ Volver al Buscador Principal</a><div id="lista-sha"></div>
+<a class="btn" href="./index.html" style="display:block;text-align:center;margin-bottom:12px;background:#d4af37;color:#000">⬅️ Volver al Buscador Principal</a><input id="filtro-sha" oninput="filtrarSha(this.value)" placeholder="🔍 Buscar entre los 97 módulos (ej. AgroPay, Bio, Kiosco)..." style="width:100%;box-sizing:border-box;background:#06100c;color:#fff;border:1px solid #d4af37;border-radius:10px;padding:10px;margin-bottom:12px"><div id="lista-sha"></div>
 <script>
 fetch('catalogo_sha.json').then(r=>r.json()).then(items=>{
   const c = document.getElementById('lista-sha');
@@ -41,4 +41,4 @@ fetch('catalogo_sha.json').then(r=>r.json()).then(items=>{
     c.innerHTML += `<div class="app"><div><b>🔐 ${it.t}</b><br><small>${it.u.split('/').pop().slice(0,18)}...</small></div><a class="btn" href="${it.u}">Abrir</a></div>`;
   });
 });
-</script></body></html>
+</script><script>function filtrarSha(q){ q=q.toLowerCase(); document.querySelectorAll("#lista-sha .app").forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?"flex":"none"); }</script></body></html>
