@@ -1,4 +1,4 @@
-const PUB_JWK_2026 = PEGA_AQUI; // <-- Aquí pegaremos tu Clave Pública ECDSA
+const PUB_JWK_2026 = {"crv":"P-256","ext":true,"key_ops":["verify"],"kty":"EC","x":"Hed_47QTRS5K86B2fx96z09ty4fnveM2aAGs5-4xHdA","y":"LVhlB2Vbl3TpVLf0Y6hk1q2Kzg__eefo7w12XPpGiz0"}; // <-- Aquí pegaremos tu Clave Pública ECDSA
 const b64ToBuf = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
 const bufToB64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 
