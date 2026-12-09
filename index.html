@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buscador Pastaza | Consulta Rápida</title>
+<title>Núcleo IA Pastaza | Buscador Unificado de Servicios Inmediatos</title>
 <style>
   body { font-family: Arial, sans-serif; background: #101214; color: #e8eaed; margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
   .luces { display: flex; justify-content: space-around; padding: 6px 0 10px; background: #17191c; border-bottom: 1px solid #282a2d; }
@@ -58,23 +58,28 @@
 <footer>Ecuador • Pastaza • Búsqueda Local Privada 2026</footer>
 <script>
 const dir = [
-  { n: "Emergencias Integradas (ECU 911)", c: "OTEx", u: "ecu911.gob.ec › emergencias", d: "Atención gratuita inmediata de rescate, salud y seguridad en Pastaza y todo el Ecuador." },
-  { n: "MAG - Atención al Productor", c: "MTgwMC0yNDcwNjI=", u: "agricultura.gob.ec › linea-1800", d: "Línea gratuita oficial del Ministerio de Agricultura y Ganadería para asistencia rural." },
-  { n: "Agrocalidad - Sanidad Agropecuaria", c: "MTgwMC0yNDcwMDA=", u: "agrocalidad.gob.ec › contacto", d: "Control fitosanitario y reportes agrícolas en fincas de la Amazonía." },
-  { n: "CNEL EP - Reporte Eléctrico", c: "MTgwMC0yNjM1Mzc=", u: "cnelep.gob.ec › atencion", d: "Línea gratuita para reportes de cortes de energía y mantenimiento." }
+  { n: "Emergencias Integradas (ECU 911)", c: "OTEx", u: "pastaza › emergencias-inmediatas", d: "Atención inmediata de rescate, ambulancia y policía en Puyo, Mera, Santa Clara y Arajuno." },
+  { n: "MAG Pastaza - Asistencia Agropecuaria", c: "MTgwMC0yNDcwNjI=", u: "pastaza › servicios-agro", d: "Atención directa al productor, guías de movilización y asistencia técnica rural gratuita." },
+  { n: "Agrocalidad Pastaza - Sanidad", c: "MTgwMC0yNDcwMDA=", u: "pastaza › sanidad-animal-vegetal", d: "Certificación inmediata y control fitosanitario en la provincia de Pastaza." },
+  { n: "CNEL EP Pastaza - Servicio Eléctrico", c: "MTgwMC0yNjM1Mzc=", u: "pastaza › energia-inmediata", d: "Reporte inmediato de fallas eléctricas y alumbrado público en toda la provincia." }
+];
+const serviciosPastaza = [
+  { k: "kichwa diccionario idioma traducir yaku allpa alli puncha", u: "pastaza › diccionario-kichwa", t: "Diccionario Inmediato Kichwa Amazónico – Español", d: "Alli puncha (Buenos días) • Yaku (Agua) • Allpa (Tierra) • Sacha (Selva) • Yanapay (Ayuda) • Wasi (Casa) • Chagra (Cultivo)." },
+  { k: "pastaza puyo mera santa clara arajuno cantones", u: "pastaza › territorio-servicios", t: "Servicios y Directorio Unificado de Pastaza", d: "Cobertura inmediata en los 4 cantones: Pastaza (Puyo), Mera, Santa Clara y Arajuno. Consultas ciudadanas, rutas y líneas directas." },
+  { k: "tramites servicios inmediatos asesoria soporte gestion", u: "pastaza › atencion-inmediata", t: "Servicios Inmediatos y Asistencia Digital en Pastaza", d: "Resolución rápida de consultas, orientación de trámites públicos, localización GPS y enlaces directos sin descargar ninguna aplicación." },
+  { k: "turismo cascadas hola vida indichuris omaere paseo", u: "pastaza › turismo-inmediato", t: "Guía Turística Inmediata de Pastaza", d: "Acceso directo a rutas en Puyo, Cascada Hola Vida, Mirador Indichuris, Parque Omaere y turismo comunitario amazónico." }
 ];
 function dec(s) { return atob(s); }
 function rapido(t) { document.getElementById("q1800").value = t; buscar1800(true); }
-
 function verGPS() {
   const b = document.getElementById("res1800");
   if (!navigator.geolocation) return;
-  b.innerHTML += `<div class="g-item" id="gpsBox"><div class="g-url">gps › satelite-pastaza</div><span class="g-title">🛰️ Obteniendo coordenadas GPS...</span></div>`;
+  b.innerHTML += `<div class="g-item" id="gpsBox"><div class="g-url">pastaza › gps-inmediato</div><span class="g-title">🛰️ Obteniendo ubicación exacta en Pastaza...</span></div>`;
   navigator.geolocation.getCurrentPosition(p => {
     const lat = p.coords.latitude.toFixed(6), lon = p.coords.longitude.toFixed(6);
-    document.getElementById("gpsBox").innerHTML = `<div class="g-url">https://google.com › ubicacion</div><a class="g-title" href="https://google.com{lat},${lon}" target="_blank">📍 Ver mi ubicación exacta (${lat}, ${lon})</a><div class="g-desc">Comparte estas coordenadas o contacta a los servicios de emergencia.</div>`;
+    document.getElementById("gpsBox").innerHTML = `<div class="g-url">https://google.com › pastaza-gps</div><a class="g-title" href="https://google.com{lat},${lon}" target="_blank">📍 Tu ubicación exacta ahora (${lat}, ${lon})</a><div class="g-desc">Lista para compartir al instante con familiares o equipos de auxilio.</div>`;
   }, () => {
-    document.getElementById("gpsBox").innerHTML = `<div class="g-url">gps › permiso</div><span class="g-title" style="color:#f28b82;">⚠️ Activa el permiso de ubicación en Safari</span><div class="g-desc">O contacta a los servicios de emergencia.</div>`;
+    document.getElementById("gpsBox").innerHTML = `<div class="g-url">pastaza › gps-permiso</div><span class="g-title" style="color:#f28b82;">⚠️ Activa el permiso de ubicación en tu navegador</span><div class="g-desc">Permite el acceso al GPS para mostrar tus coordenadas al instante.</div>`;
   }, { enableHighAccuracy: true, timeout: 8000 });
 }
 
@@ -84,21 +89,18 @@ function buscar1800(btn) {
   box.innerHTML = "";
   if (!q && !btn) return;
   if (/perdido|selva|auxilio|emergencia|geoposicion|ubicacion|gps|sos/.test(q)) {
-    box.innerHTML += `<div class="g-item"><div class="g-url">asistencia › emergencia-pastaza</div><span class="g-title" style="color:#f28b82;">🚨 Protocolo de Auxilio y GPS Activo</span><div class="g-desc">Mantén la calma. Leyendo tu posición satelital abajo.</div></div>`;
+    box.innerHTML += `<div class="g-item"><div class="g-url">pastaza › auxilio-inmediato</div><span class="g-title" style="color:#f28b82;">🚨 Auxilio y Geolocalización Inmediata Activa</span><div class="g-desc">Calculando tu posición exacta sin necesidad de instalar aplicaciones.</div></div>`;
     verGPS();
   }
-  if ((btn && !q) || /hola|buen|que puedo|ayuda/.test(q)) {
-    box.innerHTML += `<div class="g-item"><div class="g-url">pastaza › guia</div><span class="g-title">🧭 Buscador Pastaza — Consulta Rápida</span><div class="g-desc">Busca líneas <b>1800</b>, tu <b>ubicación GPS</b> o soluciones de <b>riego sin internet</b> desde $18 USD.</div></div>`;
-  }
-  if (/precio|costo|riego|sensor|esp32|vender|comprar|finca|acopio|cacao|guayusa/.test(q)) {
-    box.innerHTML += `<div class="g-item"><div class="g-url">soluciones › agro-pastaza</div><span class="g-title">💧 Sistemas de Riego y Control Offline (Desde $18 USD)</span><div class="g-desc">Automatización económica para fincas y acopios en Pastaza. Opera 100% sin internet. Cotización directa bajo acuerdo.</div></div>`;
-  }
+  serviciosPastaza.filter(x => !q || x.k.includes(q) || x.t.toLowerCase().includes(q) || x.d.toLowerCase().includes(q)).forEach(x => {
+    box.innerHTML += `<div class="g-item"><div class="g-url">${x.u}</div><span class="g-title">${x.t}</span><div class="g-desc">${x.d}</div></div>`;
+  });
   dir.filter(x => !q || x.n.toLowerCase().includes(q) || dec(x.c).includes(q) || q === "1800").forEach(x => {
     const t = dec(x.c);
     box.innerHTML += `<div class="g-item"><div class="g-url">${x.u}</div><a class="g-title" href="tel:${t}">${x.n} — ${t}</a><div class="g-desc">${x.d}</div></div>`;
   });
   if (box.innerHTML === "") {
-    box.innerHTML = `<div class="g-item"><div class="g-url">busqueda › sugerencia</div><span class="g-title">Sin resultados exactos para "${q}"</span><div class="g-desc">Prueba buscar: <b>1800</b>, <b>MAG</b>, <b>riego</b> o <b>auxilio GPS</b>.</div></div>`;
+    box.innerHTML = `<div class="g-item"><div class="g-url">pastaza › servicio-inmediato</div><span class="g-title">Consulta directa en Pastaza: "${q}"</span><div class="g-desc">Servicios disponibles al instante sin apps: <b>Diccionario Kichwa</b>, <b>Auxilio GPS</b>, <b>Líneas 1800</b>, <b>Turismo</b> y <b>Trámites Pastaza</b>.</div></div>`;
   }
 }
 </script>
