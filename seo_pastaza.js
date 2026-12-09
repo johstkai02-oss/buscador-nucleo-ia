@@ -2,7 +2,7 @@ const INDICE_SEO_PASTAZA = [
   {
     keys: ["diccionario","kichwa","quichua","idioma","lengua","traduc","palabra","significa","saludo","allillachu","pachamama","yaku","inti","runa","shuar","espano"],
     titulo: "Diccionario Kichwa – Español (Pastaza Amazónico)",
-    resumen: "Vocabulario básico: Allillachu (¿Cómo estás?), Alli puncha (Buenos días), Yaku (Agua/Río), Sacha (Selva/Bosque), Allpa (Tierra), Wasi (Casa), Mikuna (Comida), Runa (Persona), Yupaychani (Gracias).",
+    resumen: "Kichwa Amazónico: Allillachu (¿Cómo estás?), Alli puncha (Buenos días), Alli tuta (Buenas noches), Yaku (Agua/Río), Sacha (Selva), Allpa (Tierra), Wasi (Casa), Mikuna (Comida), Killa (Luna), Inti (Sol), Mama (Madre), Yaya (Padre), Shuk/Ishkay/Kimsa (1, 2, 3), Yupaychani (Gracias). • Shuar: Penker (Bien/Bueno), Yuminsajme (Gracias), Entsa (Río/Agua), Nunka (Tierra), Jea (Casa).",
     consejo: "En Pastaza se habla el Kichwa Amazónico (Canelos/Puyo). Escribe otra palabra o solicita el diccionario completo.",
     producto: "Diccionario Interactivo Kichwa–Español Offline Pastaza"
   },
