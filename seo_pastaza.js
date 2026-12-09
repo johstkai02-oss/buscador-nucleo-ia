@@ -77,6 +77,20 @@ const INDICE_SEO_PASTAZA = [
     consejo: "Prueba preguntar por 'latitud y longitud', 'panaderías Shell', 'mercados Puyo' o 'clima ríos'.",
     producto: "Pack Completo Productividad & IA Pastaza"
   }
+  ,{
+    keys: ["emergencia","hospital","policia","bombero","emergencia","salud","clinica","farmacia","urgencia","auxilio"],
+    titulo: "Emergencias y Salud en Pastaza",
+    resumen: "Línea única de emergencias: emergency services. Hospital General Puyo (Av. 9 de Octubre), Hospital Básico del IESS Puyo y Cuerpo de Bomberos.",
+    consejo: "En zonas rurales sin señal móvil, guarda previamente las coordenadas GPS del punto de encuentro.",
+    producto: "Directorio Offline de Emergencias & Primeros Auxilios"
+  },
+  {
+    keys: ["legal","arcotel","ingenios","codigo","ley","derechos","privacidad","seguridad","sha256","encriptar","boveda"],
+    titulo: "Seguridad SHA-256 y Normativa Ecuador",
+    resumen: "Cifrado local SHA-256 sin envío de claves a servidores externos. Cumplimiento de protección de datos y Código Ingenios (COESC+i).",
+    consejo: "Guarda tus llaves de acceso en un lugar seguro; el sistema no almacena contraseñas en la nube.",
+    producto: "Bóveda Blindada SHA-256 • Licencia Completa"
+  }
 ];
 function leerCoordenadasAhora(){
   const el=document.getElementById("gps-live-out");
