@@ -85,3 +85,13 @@ async function guardar(){
 }
 init();
 </script></body></html>
+<script>
+(function(){
+  const PROVS=["Pastaza","Morona Santiago","Napo","Orellana","Sucumbíos","Zamora Chinchipe","Azuay","Bolívar","Cañar","Carchi","Chimborazo","Cotopaxi","El Oro","Esmeraldas","Galápagos","Guayas","Imbabura","Loja","Los Ríos","Manabí","Pichincha","Santa Elena","Santo Domingo","Tungurahua"];
+  const CANTS={"Pastaza":["Pastaza (Puyo)","Mera","Santa Clara","Arajuno"],"Morona Santiago":["Morona","Gualaquiza","Sucúa","Palora"],"Napo":["Tena","Archidona","El Chaco","Quijos"],"Orellana":["Francisco de Orellana","Joya de los Sachas","Loreto"],"Tungurahua":["Ambato","Baños","Pelileo","Píllaro"],"Pichincha":["Quito","Cayambe","Mejía","Rumiñahui"],"Guayas":["Guayaquil","Durán","Daule","Samborondón"]};
+  const ETNIAS=["Kichwa","Shuar","Achuar","Waorani","Shiwiar","Andwa","Sápara","Mestizo / Colono","Afroecuatoriano","Montubio"];
+  const p=document.getElementById("prov"),c=document.getElementById("cant"),e=document.getElementById("etnia");
+  if(p){p.innerHTML=PROVS.map(x=>`<option value="${x}">${x}</option>`).join("");p.onchange=()=>{const l=CANTS[p.value]||[p.value+" (Cabecera)"];c.innerHTML=l.map(x=>`<option value="${x}">${x}</option>`).join("");};p.onchange();}
+  if(e){e.innerHTML=ETNIAS.map(x=>`<option value="${x}">${x}</option>`).join("");}
+})();
+</script>
