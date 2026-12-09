@@ -22,10 +22,21 @@
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap"><style>
+.garland{text-align:center;font-size:20px;letter-spacing:6px;padding:8px 0;background:linear-gradient(90deg,#7f1d1d,#14532d,#7f1d1d);border-radius:10px;margin-bottom:12px;border:1px solid #fbbf24;}
+.hero{border:2px solid #fbbf24 !important;box-shadow:0 0 18px rgba(251,191,36,0.25);}
+.card{border:1px solid #dc2626 !important;}
+.snow{position:fixed;top:-10px;color:#fff;font-size:16px;user-select:none;pointer-events:none;z-index:999;animation:fall linear infinite;}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);}}
+</style>
+<div class="garland">🎄✨🎁🔔❄️🎅❄️🔔🎁✨🎄</div>
+<script>
+const ic=["❄️","✨","🎄","⭐","🎁"];
+for(let i=0;i<22;i++){let s=document.createElement("div");s.className="snow";s.textContent=ic[i%ic.length];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(5+Math.random()*7)+"s";s.style.opacity=0.7;document.body.appendChild(s);}
+</script>
   <div class="hero">
-    <span class="badge">SHUSHUFINDI &amp; PASTAZA • ECUADOR</span>
-    <h1>Núcleo IA Tech</h1>
+    <span class="badge">🎄 PASTAZA 🎄 • ECUADOR</span>
+    <h1>🎅 Núcleo IA Tech 🎄</h1>
     <p>Herramientas digitales que funcionan <strong>100 % sin internet</strong> y automatización de bajo costo para fincas y centros de acopio.</p>
     <a href="folleto.html" class="btn">Ver Folleto Institucional (MAG / GAD)</a>
     <a href="app/bio-tour-bitsUHz/lab_esp32.html" class="btn btn-sec">Probar Simulador de Riego y Sensores</a>
@@ -57,8 +68,8 @@
   </div>
 
   <div class="footer">
-    © 2026 Núcleo IA Tech • Dirección Técnica: <strong>Equipo Técnico Núcleo IA Tech</strong><br>
-    Shushufindi • Pastaza, Ecuador
+    🎄 ¡Feliz Navidad y Próspero 2027 al Agro de Pastaza! 🎁<br>© 2026 Núcleo IA Tech • Dirección Técnica: <strong>Equipo Técnico Núcleo IA Tech</strong><br>
+    🎄 Pastaza, Ecuador
   </div>
 </div>
 <script>
@@ -75,7 +86,7 @@ function buscar1800(btn) {
   box.innerHTML = "";
   let r = "";
   if (btn && !q || /hola|buen|info|ayuda|que hace/.test(q)) {
-    r = "<b>👋 ¡Hola! Somos Núcleo IA Tech:</b> Automatizamos riego desde <b>$18 USD</b> y gestión agrícola <b>100% sin internet</b> en Shushufindi y Pastaza. ¿Qué cultivo o acopio manejas? Deja tu número abajo para una demo gratis.";
+    r = "<b>👋 ¡Hola! Somos Núcleo IA Tech:</b> Automatizamos riego desde <b>$18 USD</b> y gestión agrícola <b>100% sin internet</b> en Pastaza. ¿Qué cultivo o acopio manejas? Deja tu número abajo para una demo gratis.";
   } else if (/precio|costo|riego|esp32|sensor|agua/.test(q)) {
     r = "<b>💧 Riego y Sensores (Desde $18 USD):</b> Ahorra agua y mano de obra sin pagar internet ni licencias. Incluye plano e instalación. Deja tu contacto abajo para enviarte la proforma.";
   } else if (/guayusa|cacao|drago|acopio|venta|gad|mag/.test(q)) {
@@ -88,7 +99,7 @@ function buscar1800(btn) {
     box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea protegida: <a href="tel:${t}" style="color:#4ade80;font-weight:bold;">${t}</a></div>`;
   });
   if (!r && m.length === 0) {
-    box.innerHTML = `<div class="item-tel"><b>💡 Solución a medida para "${q}":</b> Adaptamos nuestros sistemas sin internet y sensores en Shushufindi y Pastaza. Deja tu número abajo y te asesoramos hoy mismo.</div>`;
+    box.innerHTML = `<div class="item-tel"><b>💡 Solución a medida para "${q}":</b> Adaptamos nuestros sistemas sin internet y sensores en Pastaza. Deja tu número abajo y te asesoramos hoy mismo.</div>`;
   }
 }
 function registrarSolicitud() {
