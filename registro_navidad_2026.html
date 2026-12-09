@@ -41,4 +41,4 @@ function guardarNota(){
 }
 render();
 </script>
-<script>function descargarActa(){const txt=document.querySelector(".acta").innerText;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="Acta_Navidad_NucleoIA_2026.txt";a.click();}</script></body></html>
+<script>function descargarActa(){MOTOR_UTF8.exportarTexto("Acta_Navidad_NucleoIA_2026.txt",document.querySelector(".acta").innerText);}</script><script src="integridad_utf8.js?v=1"></script></body></html>
