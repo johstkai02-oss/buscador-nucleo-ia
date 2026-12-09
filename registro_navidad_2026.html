@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎄 Registro Oficial • Primera Navidad Buscador Núcleo IA 2026</title>
+<style>
+body{background:radial-gradient(circle at top,#183a2a,#050e0a);color:#f8fafc;font-family:system-ui,sans-serif;padding:16px;max-width:520px;margin:auto}
+.acta{background:#0b1f16;border:2px solid #ffd700;border-radius:16px;padding:18px;box-shadow:0 0 25px rgba(255,215,0,.2)}
+h1{color:#ffd700;font-size:1.25rem;text-align:center;margin:0 0 8px}
+.sello{background:#1c0b0e;border:1px dashed #e11d48;border-radius:10px;padding:10px;font-size:.82rem;color:#fecdd3;margin:12px 0;text-align:center}
+textarea,input{width:100%;box-sizing:border-box;background:#050f0b;color:#fff;border:1px solid #2c5e43;border-radius:8px;padding:10px;margin-top:8px}
+button{width:100%;background:linear-gradient(90deg,#16a34a,#d4af37);color:#000;font-weight:800;border:none;border-radius:8px;padding:11px;margin-top:10px;cursor:pointer}
+.nota{background:#06120d;border-left:3px solid #22c55e;padding:10px;border-radius:6px;margin-top:8px;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="acta">
+  <h1>🎄✨ PRIMERA NOTA DE NAVIDAD 2026 ✨🎄<br>BUSCADOR NÚCLEO IA TECH</h1>
+  <div class="sello">📜 <b>ACTA FUNDACIONAL FESTIVA</b><br>Fecha: Diciembre 2026 • Shushufindi & Pastaza, Ecuador<br>Arquitectura: Matriz OS • 97 Módulos • Triple Blindaje ECDSA + HMAC + SHA-256</div>
+  <p style="font-size:.9rem;line-height:1.45;color:#d1fae5">Hoy dejamos constancia oficial de la primera celebración navideña y de Fin de Año 2026 de <b>Buscador Núcleo IA</b>, un sistema soberano, offline y productivo nacido en la Amazonía ecuatoriana para impulsar el conocimiento, el agro y la tecnología comunitaria.</p>
+  <input id="autor" placeholder="Tu nombre o firma (ej. Fundador Núcleo IA)">
+  <textarea id="mensaje" rows="3" placeholder="Escribe una dedicatoria o nota de celebración..."></textarea>
+  <button onclick="guardarNota()">✍️ SELLAR NOTA EN EL REGISTRO</button>
+  <div id="bitacora"></div>
+  <a href="boveda_navidad.html" style="display:block;text-align:center;color:#ffd700;margin-top:14px;text-decoration:none;font-weight:700">⬅️ Volver a la Bóveda Triple Blindaje</a>
+</div>
+<script>
+function render(){
+  const list = JSON.parse(localStorage.getItem('acta_navidad_2026')||'[]');
+  document.getElementById('bitacora').innerHTML = list.map(n=>`<div class="nota"><b>🎄 ${n.a}</b> <small>(${n.f})</small><br>${n.m}</div>`).join('');
+}
+function guardarNota(){
+  const a = document.getElementById('autor').value.trim() || 'Anónimo Amazónico';
+  const m = document.getElementById('mensaje').value.trim();
+  if(!m) return;
+  const list = JSON.parse(localStorage.getItem('acta_navidad_2026')||'[]');
+  list.unshift({a, m, f: new Date().toLocaleString('es-EC')});
+  localStorage.setItem('acta_navidad_2026', JSON.stringify(list));
+  document.getElementById('mensaje').value = '';
+  render();
+}
+render();
+</script>
+</body></html>
