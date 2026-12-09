@@ -21,7 +21,7 @@ button{width:100%;background:linear-gradient(90deg,#16a34a,#d4af37);color:#000;f
   <input id="autor" placeholder="Tu nombre o firma (ej. Fundador Núcleo IA)">
   <textarea id="mensaje" rows="3" placeholder="Escribe una dedicatoria o nota de celebración..."></textarea>
   <button onclick="guardarNota()">✍️ SELLAR NOTA EN EL REGISTRO</button>
-  <div class="nota" style="border-left-color:#ffd700;background:#10281c"><b>🎄 Fundador Núcleo IA</b> <small>(9/12/2026, 5:38:32 a. m. • Shushufindi & Pastaza, Ecuador)</small><br>Primer registro histórico nativo registrado por SEO Núcleo IA: Únete, una sola inteligencia, una sola app de emergencias. Esta noche, hora local, deseamos una Feliz y Próspera Navidad a miembros, socios, acopios, GADs y MAG, comunidades, pueblos, aldeas, colaboradores, editores, administradores y suscriptores. ¡FELIZ NAVIDAD 2026, Fin de Año y FELIZ AÑO NUEVO a todos nuestros queridos amigos presentes!</div><div id="bitacora"></div>
+  <div class="nota" style="border-left-color:#ffd700;background:#10281c"><b>🎄 Fundador Núcleo IA</b> <small>(9/12/2026, 5:38:32 a. m. • Shushufindi & Pastaza, Ecuador)</small><br>Primer registro histórico nativo registrado por SEO Núcleo IA: Únete, una sola inteligencia, una sola app de emergencias. Esta noche, hora local, deseamos una Feliz y Próspera Navidad a miembros, socios, acopios, GADs y MAG, comunidades, pueblos, aldeas, colaboradores, editores, administradores y suscriptores. ¡FELIZ NAVIDAD 2026, Fin de Año y FELIZ AÑO NUEVO a todos nuestros queridos amigos presentes!</div><button onclick="descargarActa()" style="background:#0ea5e9;color:#fff;margin-top:8px">📥 DESCARGAR ACTA OFICIAL (.TXT)</button><div id="bitacora"></div>
   <a href="boveda_navidad.html" style="display:block;text-align:center;color:#ffd700;margin-top:14px;text-decoration:none;font-weight:700">⬅️ Volver a la Bóveda Triple Blindaje</a>
 </div>
 <script>
@@ -41,4 +41,4 @@ function guardarNota(){
 }
 render();
 </script>
-</body></html>
+<script>function descargarActa(){const txt=document.querySelector(".acta").innerText;const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="Acta_Navidad_NucleoIA_2026.txt";a.click();}</script></body></html>
