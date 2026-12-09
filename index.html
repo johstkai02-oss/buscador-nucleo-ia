@@ -5,29 +5,29 @@
 <title>Núcleo IA Tech | Buscador Agro, Fintech, IoT y Comercio</title>
 <meta name="description" content="Buscador especializado con 159 herramientas gratuitas y profesionales en Ecuador.">
 <style>
-  body{margin:0;font-family:sans-serif;background:#0b0f17;color:#fff}
-  .top{text-align:center;padding:20px 12px 10px;background:#131b2e}
-  h1{margin:0;font-size:22px;color:#00ff88}
-  .box{max-width:600px;margin:12px auto;padding:0 12px}
-  input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:20px;border:1px solid #2d3748;background:#161e2e;color:#fff;font-size:16px}
-  .cats{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;max-width:600px;margin:0 auto}
-  .btn{background:#1e293b;color:#ccc;border:none;padding:6px 12px;border-radius:14px;font-size:12px;white-space:nowrap}
-  .btn.on{background:#00ff88;color:#000;font-weight:bold}
-  #banner-local{max-width:576px;margin:10px auto;padding:12px;background:#132226;border:1px solid #00ff8855;border-radius:10px;text-align:center}
-  .ads{max-width:576px;margin:8px auto;padding:8px;border:1px dashed #374151;border-radius:8px;text-align:center;font-size:11px;color:#6b7280}
-  .grid{max-width:600px;margin:10px auto 30px;padding:0 12px;display:grid;gap:8px}
-  .card{background:#161e2e;padding:12px;border-radius:10px;border:1px solid #1f2937;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff}
+body{margin:0;font-family:sans-serif;background:#0b0f17;color:#fff}
+.top{text-align:center;padding:20px 12px 10px;background:#131b2e}
+h1{margin:0;font-size:22px;color:#00ff88}
+.box{max-width:600px;margin:12px auto;padding:0 12px;display:flex;gap:8px}
+input{width:100%;box-sizing:border-box;padding:12px 16px;border-radius:20px;border:1px solid #2d3748;background:#161e2e;color:#fff;font-size:16px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;max-width:600px;margin:0 auto}
+.btn{background:#1e293b;color:#ccc;border:none;padding:6px 12px;border-radius:14px;font-size:12px;white-space:nowrap}
+.btn.on{background:#00ff88;color:#000;font-weight:bold}
+#banner-local{max-width:576px;margin:10px auto;padding:12px;background:#132226;border:1px solid #00ff8855;border-radius:10px;text-align:center}
+.ads{max-width:576px;margin:8px auto;padding:8px;border:1px dashed #374151;border-radius:8px;text-align:center;font-size:11px;color:#6b7280}
+.grid{max-width:600px;margin:10px auto 30px;padding:0 12px;display:grid;gap:8px}
+.card{background:#161e2e;padding:12px;border-radius:10px;border:1px solid #1f2937;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff}
 </style>
 </head>
 <body>
-<div class="top"><h1>NÚCLEO IA TECH</h1><small style="color:#94a3b8">Buscador Maestro • 159 Programas</small></div>
-<div class="box" style="display:flex;gap:8px"><input id="q" placeholder="Buscar programa..." oninput="ver()" onkeydown="if(event.key==='Enter'){this.blur();ver()}"><button onclick="ver()" style="background:#00ff88;color:#000;border:none;padding:0 18px;border-radius:20px;font-weight:bold">Buscar</button></div>
+<div class="top"><h1>NÚCLEO IA TECH</h1><small id="cnt" style="color:#94a3b8">Buscador Maestro • Cargando...</small></div>
+<div class="box"><input id="q" placeholder="Buscar programa..." oninput="ver()" onkeydown="if(event.key==='Enter'){this.blur();ver()}"><button onclick="document.getElementById('q').value='';ver()" style="background:#1e293b;color:#fff;border:none;padding:0 14px;border-radius:20px">✕</button></div>
 <div class="cats">
-  <button class="btn on" onclick="cat('TODAS',this)">Todas</button>
-  <button class="btn" onclick="cat('Agro',this)">Agro & Fintech</button>
-  <button class="btn" onclick="cat('Radio',this)">Radio & Mapas</button>
-  <button class="btn" onclick="cat('IA',this)">IA & Estudio</button>
-  <button class="btn" onclick="cat('Núcleo',this)">Núcleo</button>
+<button class="btn on" onclick="cat('TODAS',this)">Todas</button>
+<button class="btn" onclick="cat('Agro',this)">Agro & Fintech</button>
+<button class="btn" onclick="cat('Radio',this)">Radio & Mapas</button>
+<button class="btn" onclick="cat('IA',this)">IA & Estudio</button>
+<button class="btn" onclick="cat('Núcleo',this)">Núcleo</button>
 </div>
 <div id="banner-local">Cargando patrocinador...</div>
 <div class="ads">Espacio Google AdSense</div>
@@ -38,9 +38,10 @@ let D=[],C="TODAS";
 fetch("catalogo.json").then(r=>r.json()).then(d=>{D=d;ver()});
 function cat(c,b){C=c;document.querySelectorAll(".btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");ver()}
 function ver(){
-  const t=document.getElementById("q").value.toLowerCase();
-  document.getElementById("lista").innerHTML=D.filter(x=>(C==="TODAS"||x.categoria.includes(C))&&(!t||x.tags.includes(t)))
-    .map(x=>`<a class="card" href="${x.ruta}"><div><b>${x.titulo}</b><br><small style="color:#00ff88">${x.categoria}</small></div><span>→</span></a>`).join("");
+ const t=document.getElementById("q").value.toLowerCase().trim();
+ const res=D.filter(x=>(C==="TODAS"||x.categoria.includes(C))&&(!t||x.titulo.toLowerCase().includes(t)||x.tags.includes(t)));
+ document.getElementById("cnt").textContent=`Buscador Maestro • ${res.length} Programas`;
+ document.getElementById("lista").innerHTML=res.length?res.map(x=>`<a class="card" href="${x.ruta}"><div><b>${x.titulo}</b><br><small style="color:#00ff88">${x.categoria}</small></div><span>→</span></a>`).join(""):'<p style="text-align:center;color:#94a3b8">No se encontraron programas con ese nombre.</p>';
 }
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
