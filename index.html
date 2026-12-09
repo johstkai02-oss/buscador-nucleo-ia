@@ -3,124 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Núcleo IA Tech | Equipo Técnico Núcleo IA Tech</title>
+<title>Buscador Oficial y Directorio Informativo | Pastaza - Ecuador</title>
 <style>
-  body { font-family: Arial, sans-serif; background: #0b1912; color: #f0fdf4; margin: 0; padding: 16px; }
+  body { font-family: Arial, sans-serif; background: #09150f; color: #e2e8f0; margin: 0; padding: 16px; }
   .wrap { max-width: 680px; margin: auto; }
-  .hero { background: linear-gradient(135deg, #14532d, #166534); border-radius: 14px; padding: 22px; text-align: center; border: 1px solid #22c55e; }
-  .hero h1 { margin: 0; font-size: 25px; color: #fff; }
-  .hero p { margin: 8px 0 0; color: #bbf7d0; font-size: 14px; line-height: 1.4; }
-  .badge { display: inline-block; background: #052e16; color: #4ade80; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
-  .card { background: #11261b; border: 1px solid #1e3f2d; border-radius: 12px; padding: 16px; margin-top: 14px; }
-  .card h2 { margin: 0 0 8px; font-size: 17px; color: #4ade80; }
-  .card p, .card li { font-size: 14px; color: #dcfce7; line-height: 1.45; }
-  input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #22c55e; background: #052e16; color: #fff; font-size: 14px; margin-top: 6px; }
-  .btn { display: block; width: 100%; box-sizing: border-box; text-align: center; background: #22c55e; color: #052e16; font-weight: bold; text-decoration: none; padding: 13px; border-radius: 10px; margin-top: 10px; font-size: 14px; border: none; cursor: pointer; }
-  .btn-sec { background: #1e3f2d; color: #fff; border: 1px solid #22c55e; }
-  .item-tel { background: #052e16; padding: 10px; border-radius: 8px; margin-top: 8px; border-left: 3px solid #22c55e; font-size: 13.5px; }
-  .footer { text-align: center; font-size: 12px; color: #86efac; margin-top: 20px; padding-bottom: 20px; }
+  .luces{display:flex;justify-content:space-around;align-items:center;padding:8px 4px 12px;margin-bottom:10px;border-top:3px solid #14532d;border-radius:12px 12px 0 0;background:radial-gradient(circle at top,#14532d,#052e16);}
+  .foco{width:11px;height:16px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;animation:brillar 1.3s infinite alternate;}
+  .f1{background:#ef4444;box-shadow:0 0 10px #ef4444;} .f2{background:#fbbf24;box-shadow:0 0 10px #fbbf24;animation-delay:.3s;}
+  .f3{background:#22c55e;box-shadow:0 0 10px #22c55e;animation-delay:.6s;} .f4{background:#38bdf8;box-shadow:0 0 10px #38bdf8;animation-delay:.9s;}
+  @keyframes brillar{0%{opacity:.35}100%{opacity:1}}
+  .card { background: #102218; border: 1px solid #1e3f2d; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+  h1 { margin: 0 0 6px; font-size: 20px; color: #4ade80; }
+  p { font-size: 13.5px; color: #cbd5e1; line-height: 1.5; margin: 6px 0; }
+  .row { display: flex; gap: 8px; margin-top: 10px; }
+  input { flex: 1; padding: 12px; border-radius: 8px; border: 1px solid #22c55e; background: #051b11; color: #fff; font-size: 14px; }
+  button { background: #22c55e; color: #052e16; border: none; border-radius: 8px; padding: 0 16px; font-size: 18px; font-weight: bold; cursor: pointer; }
+  .item-tel { background: #062114; padding: 10px; border-radius: 8px; margin-top: 8px; border-left: 3px solid #22c55e; font-size: 13.5px; }
+  details { background: #0b1912; border: 1px solid #1e3f2d; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+  summary { font-weight: bold; color: #86efac; font-size: 13.5px; cursor: pointer; }
+  details p { font-size: 12.5px; color: #94a3b8; margin-top: 8px; }
+  .footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 16px; }
 </style>
-<style>
-.luces{display:flex;justify-content:space-around;align-items:center;padding:8px 4px 12px;margin-bottom:8px;border-top:3px solid #14532d;border-radius:12px 12px 0 0;background:radial-gradient(circle at top,#14532d,#052e16);}
-.foco{width:12px;height:18px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;position:relative;animation:brillar 1.3s infinite alternate;}
-.foco::before{content:"";position:absolute;top:-4px;left:3px;width:6px;height:4px;background:#4b5563;border-radius:2px;}
-.f1{background:#ef4444;box-shadow:0 0 14px #ef4444;animation-delay:0s;}
-.f2{background:#fbbf24;box-shadow:0 0 14px #fbbf24;animation-delay:0.3s;}
-.f3{background:#22c55e;box-shadow:0 0 14px #22c55e;animation-delay:0.6s;}
-.f4{background:#38bdf8;box-shadow:0 0 14px #38bdf8;animation-delay:0.9s;}
-@keyframes brillar{0%{opacity:0.3;transform:scale(0.88);}100%{opacity:1;transform:scale(1.15);}}
-</style></head>
+</head>
 <body>
-<div class="wrap"><style>
-.garland{text-align:center;font-size:20px;letter-spacing:6px;padding:8px 0;background:linear-gradient(90deg,#7f1d1d,#14532d,#7f1d1d);border-radius:10px;margin-bottom:12px;border:1px solid #fbbf24;}
-.hero{border:2px solid #fbbf24 !important;box-shadow:0 0 18px rgba(251,191,36,0.25);}
-.card{border:1px solid #dc2626 !important;}
-.snow{position:fixed;top:-10px;color:#fff;font-size:16px;user-select:none;pointer-events:none;z-index:999;animation:fall linear infinite;}
-@keyframes fall{to{transform:translateY(105vh) rotate(360deg);}}
-</style>
-<div class="luces"><span class="foco f1"></span><span class="foco f2"></span><span class="foco f3"></span><span class="foco f4"></span><span class="foco f1"></span><span class="foco f2"></span><span class="foco f3"></span><span class="foco f4"></span><span class="foco f1"></span><span class="foco f2"></span><span class="foco f3"></span><span class="foco f4"></span></div><div class="garland">🎄✨🎁🔔❄️🎅❄️🔔🎁✨🎄</div>
-<script>
-const ic=["❄️","✨","🎄","⭐","🎁"];
-for(let i=0;i<22;i++){let s=document.createElement("div");s.className="snow";s.textContent=ic[i%ic.length];s.style.left=Math.random()*100+"vw";s.style.animationDuration=(5+Math.random()*7)+"s";s.style.opacity=0.7;document.body.appendChild(s);}
-</script>
-  <div class="hero">
-    <span class="badge">🎄 PASTAZA 🎄 • ECUADOR</span>
-    <h1>🎅 Núcleo IA Tech 🎄</h1>
-    <p>Herramientas digitales que funcionan <strong>100 % sin internet</strong> y automatización de bajo costo para fincas y centros de acopio.</p>
-    <a href="folleto.html" class="btn">Ver Folleto Institucional (MAG / GAD)</a>
-    <a href="app/bio-tour-bitsUHz/lab_esp32.html" class="btn btn-sec">Probar Simulador de Riego y Sensores</a>
-  </div>
-
+<div class="wrap">
+  <div class="luces"><span class="foco f1"></span><span class="foco f2"></span><span class="foco f3"></span><span class="foco f4"></span><span class="foco f1"></span><span class="foco f2"></span><span class="foco f3"></span><span class="foco f4"></span></div>
   <div class="card">
-    <h2>Asesor Inteligente Offline y Líneas 1800</h2>
-    <p>Pregunta sobre riego, precios, acopio, guayusa, cacao o líneas 1800 y toca la brújula:</p>
-    <div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="q1800" style="margin-top:0;" placeholder="Ej: Hola, precios riego, acopio, 1800 MAG..." onkeyup="buscar1800()"><button type="button" onclick="buscar1800(true)" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:0 16px;font-size:18px;font-weight:bold;cursor:pointer;" title="Buscar">🧭</button></div>
+    <h1>🧭 Buscador Informativo y Líneas 1800</h1>
+    <p>Consulta gratuita de líneas públicas oficiales en Ecuador (Pastaza) y asistencia técnica automatizada:</p>
+    <div class="row">
+      <input type="text" id="q1800" placeholder="Ej: MAG, Agrocalidad, 1800, Emergencia..." onkeyup="buscar1800(false)">
+      <button type="button" onclick="buscar1800(true)">🧭</button>
+    </div>
     <div id="res1800"></div>
   </div>
-
   <div class="card">
-    <h2>¿Qué resolvemos en el campo?</h2>
-    <ul>
-      <li><strong>Trabajo sin señal:</strong> Registro de cosechas, entregas en acopio y ventas locales sin gastar datos móviles.</li>
-      <li><strong>Riego económico (ESP32):</strong> Sistemas desde ~$18 USD en materiales para guayusa, cacao y cultivos amazónicos.</li>
-      <li><strong>Privacidad y sencillez:</strong> Sin contraseñas complejas ni licencias costosas para el productor.</li>
-    </ul>
+    <h1 style="font-size:16px;">⚖️ Avisos Legales, Privacidad y Cumplimiento Regulatorio</h1>
+    <details>
+      <summary>1. Aviso Regulatorio ARCOTEL (Telecomunicaciones)</summary>
+      <p>Esta plataforma constituye exclusivamente un índice informativo de consulta local ejecutado en el navegador del usuario. No presta servicios públicos ni privados de telecomunicaciones, no opera redes, no comercializa espectro radioeléctrico ni actúa como operadora bajo regulación de la Agencia de Regulación y Control de las Telecomunicaciones (ARCOTEL) del Ecuador. Los números 1800 listados pertenecen a entidades públicas oficiales y son de acceso gratuito para la ciudadanía.</p>
+    </details>
+    <details>
+      <summary>2. Política de Privacidad y Protección de Datos (LOPDP Ecuador)</summary>
+      <p>En estricto cumplimiento de la Ley Orgánica de Protección de Datos Personales (LOPDP) de la República del Ecuador, este sitio no recopila, almacena, perfila ni transfiere datos personales, direcciones IP ni registros de búsqueda a servidores externos. Toda consulta se procesa de manera local (client-side) y se descarta al cerrar la sesión.</p>
+    </details>
+    <details>
+      <summary>3. Términos, Condiciones y Exención de Responsabilidad</summary>
+      <p>El uso de este buscador es libre y gratuito. La información referencial y orientaciones técnicas se entregan "tal cual" con fines estrictamente informativos y educativos para el sector productivo de Pastaza. Los titulares de las marcas y líneas institucionales mencionadas conservan todos sus derechos.</p>
+    </details>
   </div>
-
-  <div class="card">
-    <h2>Solicitar demostración técnica</h2>
-    <p>Deja el nombre de tu institución o acopio y tu número; nuestro equipo te contactará directamente:</p>
-    <input type="text" id="inst" placeholder="Nombre de Asociación, GAD, MAG o Acopio">
-    <input type="tel" id="telCliente" placeholder="Tu número de contacto (+593...)">
-    <button class="btn" onclick="registrarSolicitud()">Solicitar Contacto</button>
-    <p id="msgOk" style="color:#4ade80; font-weight:bold; margin-top:8px;"></p>
-  </div>
-
-  <div class="footer">
-    🎄 ¡Feliz Navidad y Próspero 2027 al Agro de Pastaza! 🎁<br>© 2026 Núcleo IA Tech • Dirección Técnica: <strong>Equipo Técnico Núcleo IA Tech</strong><br>
-    🎄 Pastaza, Ecuador
-  </div>
+  <div class="footer">© 2026 Directorio Informativo • Pastaza, Ecuador • Uso Libre y Privado</div>
 </div>
 <script>
 const dir = [
   { n: "MAG - Atención al Productor", c: "MTgwMC0yNDcwNjI=" },
-  { n: "Agrocalidad - Sanidad", c: "MTgwMC0yNDcwMDA=" },
-  { n: "Emergencias", c: "OTEx" },
-  { n: "CNEL EP Amazonía", c: "MTgwMC0yNjM1Mzc=" }
+  { n: "Agrocalidad - Sanidad Agropecuaria", c: "MTgwMC0yNDcwMDA=" },
+  { n: "Emergencias Integradas", c: "OTEx" },
+  { n: "CNEL EP - Reporte Eléctrico Amazonía", c: "MTgwMC0yNjM1Mzc=" }
 ];
 function dec(s) { return atob(s); }
 function buscar1800(btn) {
   const q = document.getElementById("q1800").value.trim().toLowerCase();
   const box = document.getElementById("res1800");
   box.innerHTML = "";
-  let r = "";
-  if (btn && !q || /hola|buen|info|ayuda|que hace/.test(q)) {
-    r = "<b>👋 ¡Hola! Somos Núcleo IA Tech:</b> Automatizamos riego desde <b>$18 USD</b> y gestión agrícola <b>100% sin internet</b> en Pastaza. ¿Qué cultivo o acopio manejas? Deja tu número abajo para una demo gratis.";
-  } else if (/precio|costo|riego|esp32|sensor|agua/.test(q)) {
-    r = "<b>💧 Riego y Sensores (Desde $18 USD):</b> Ahorra agua y mano de obra sin pagar internet ni licencias. Incluye plano e instalación. Deja tu contacto abajo para enviarte la proforma.";
-  } else if (/guayusa|cacao|drago|acopio|venta|gad|mag/.test(q)) {
-    r = "<b>🌿 Solución Agrícola e Institucional:</b> Control de entregas, secado y trazabilidad offline lista para fincas, acopios, GADs y MAG. Revisa el folleto o déjanos tu teléfono abajo.";
-  }
-  if (r) box.innerHTML += `<div class="item-tel" style="border-left:4px solid #4ade80;">${r}</div>`;
   const m = dir.filter(x => x.n.toLowerCase().includes(q) || dec(x.c).includes(q));
   m.forEach(x => {
     const t = dec(x.c);
-    box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea protegida: <a href="tel:${t}" style="color:#4ade80;font-weight:bold;">${t}</a></div>`;
+    box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea gratuita oficial: <a href="tel:${t}" style="color:#4ade80;font-weight:bold;">${t}</a></div>`;
   });
-  if (!r && m.length === 0) {
-    box.innerHTML = `<div class="item-tel"><b>💡 Solución a medida para "${q}":</b> Adaptamos nuestros sistemas sin internet y sensores en Pastaza. Deja tu número abajo y te asesoramos hoy mismo.</div>`;
+  if (m.length === 0) {
+    box.innerHTML = `<div class="item-tel">Sin coincidencias directas para "<b>${q}</b>". Prueba buscar: <i>MAG, Agrocalidad, CNEL o 1800</i>.</div>`;
   }
-}
-function registrarSolicitud() {
-  const i = document.getElementById("inst").value.trim();
-  const t = document.getElementById("telCliente").value.trim();
-  if (!i || !t) { alert("Ingresa tu institución y número."); return; }
-  const reg = JSON.parse(localStorage.getItem("solicitudes_nucleo") || "[]");
-  reg.push({ institucion: i, telefono: btoa(t), fecha: new Date().toLocaleDateString() });
-  localStorage.setItem("solicitudes_nucleo", JSON.stringify(reg));
-  document.getElementById("msgOk").textContent = "✅ ¡Recibido! Te contactaremos pronto con tu propuesta.";
-  document.getElementById("inst").value = "";
-  document.getElementById("telCliente").value = "";
 }
 buscar1800(false);
 </script>
