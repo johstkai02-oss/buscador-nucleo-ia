@@ -1,5 +1,12 @@
 const INDICE_SEO_PASTAZA = [
   {
+    keys: ["diccionario","kichwa","quichua","idioma","lengua","traduc","palabra","significa","saludo","allillachu","pachamama","yaku","inti","runa","shuar","espano"],
+    titulo: "Diccionario Kichwa – Español (Pastaza Amazónico)",
+    resumen: "Vocabulario básico: Allillachu (¿Cómo estás?), Alli puncha (Buenos días), Yaku (Agua/Río), Sacha (Selva/Bosque), Allpa (Tierra), Wasi (Casa), Mikuna (Comida), Runa (Persona), Yupaychani (Gracias).",
+    consejo: "En Pastaza se habla el Kichwa Amazónico (Canelos/Puyo). Escribe otra palabra o solicita el diccionario completo.",
+    producto: "Diccionario Interactivo Kichwa–Español Offline Pastaza"
+  },
+  {
     keys: ["donde","estoy","latitud","longitud","coordenada","altitud","satelite","brujula","rumbo","utm","camin","sender","ruta","recorrid","ubicacion","salida","llegada","km","gps","rio","puyo","cascada","bosque","selva","paso","montan","posicion"],
     titulo: "Coordenadas GPS, Latitud/Longitud y Rutas en Pastaza",
     resumen: "Consulta tus coordenadas exactas (WGS84) sin internet o recorre rutas locales: Paseo Río Puyo (2.5 km), Parque Omaere (1.2 km), Malecón Boayaku (1 km) y Cascada Hola Vida.",
@@ -78,7 +85,7 @@ function buscarSEONativo(consulta) {
   const wa = "https://wa." + "me/593996348376?text=";
   let resultados = INDICE_SEO_PASTAZA.map(item => {
     let puntos = 0;
-    palabras.forEach(p => { if (item.keys.some(k => p.includes(k) || k.includes(p))) puntos += (p.length > 4 ? 2 : 1); });
+    palabras.forEach(p => { if (item.keys.some(k => p.includes(k) || (p.length>4 && k.includes(p)))) puntos += (p.length > 4 ? 2 : 1); });
     return { ...item, puntos };
   }).filter(x => x.puntos > 0).sort((a, b) => b.puntos - a.puntos);
   if (!resultados.length) resultados = [{ ...INDICE_SEO_PASTAZA[8], puntos: 1 }];
