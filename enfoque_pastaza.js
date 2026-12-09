@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <div><span id="reloj-enf" style="font-family:monospace;font-size:15px;color:#00ff88;margin-right:8px">25:00</span>
     <button onclick="toggleEnfoque()" id="btn-enf" style="background:#38bdf8;color:#000;border:none;padding:4px 10px;border-radius:6px;font-weight:bold;font-size:12px">Iniciar</button></div>
   </div>
-  <input id="meta-dia" value="${metaGuardada}" oninput="localStorage.setItem('meta_pastaza',this.value)" placeholder="Escribe tu objetivo principal de hoy..." style="width:100%;padding:8px 12px;border-radius:8px;border:1px solid #1f2937;background:#0b0f17;color:#fff;font-size:13px;margin-bottom:8px">
+  <input id="meta-dia" value="${metaGuardada}" oninput="localStorage.setItem('meta_pastaza',this.value)" placeholder="Escribe tu objetivo principal de hoy..." style="box-sizing:border-box;width:100%;padding:8px 12px;border-radius:8px;border:1px solid #1f2937;background:#0b0f17;color:#fff;font-size:13px;margin-bottom:8px">
   <div style="font-size:12px;color:#94a3b8;line-height:1.4">💡 <b>Hábito del día:</b> ${tip}</div>`;
   ref.insertAdjacentElement("afterend", box);
 });

@@ -1,4 +1,4 @@
-const CACHE = "nucleo-buscador-v4";
+const CACHE = "nucleo-buscador-v5";
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "./index.html", "./catalogo.json", "./anuncios_locales.js"])));
