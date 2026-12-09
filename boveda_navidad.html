@@ -30,8 +30,8 @@ body{background:radial-gradient(circle at top,#143325,#060f0b);color:#f8fafc;fon
 <script>
 const sesion = JSON.parse(localStorage.getItem('nucleo_licencia_2026')||'null');
 const esAdmin = location.search.includes("admin=1"); if(!esAdmin && (!sesion || Date.now()/1000 > sesion.exp)){ location.href = "index.html"; }
-document.getElementById('titular').textContent = `👤 Titular: ${sesion.pal} • Plan ${sesion.hrs} • Blindaje Activo`;
-setInterval(()=>{
+if(esAdmin){ document.getElementById('titular').textContent = '👑 MODO SÚPER ADMIN • MATRIZ OS 2026'; document.getElementById('contador').textContent = '♾️ ACCESO MAESTRO ILIMITADO'; } else { document.getElementById('titular').textContent = `👤 Titular: ${sesion.pal} • Plan ${sesion.hrs} • Blindaje Activo`; }
+if(!esAdmin) setInterval(()=>{
   const rest = sesion.exp - Math.floor(Date.now()/1000);
   if(rest <= 0){ localStorage.removeItem('nucleo_licencia_2026'); location.href='index.html'; return; }
   const d = Math.floor(rest/86400), h = Math.floor((rest%86400)/3600), m = Math.floor((rest%3600)/60), s = rest%60;
