@@ -33,7 +33,16 @@ if(!esAdmin) setInterval(()=>{
   document.getElementById('contador').textContent = `${d}d ${h}h ${m}m ${s}s`;
 },1000);
 </script>
-<a class="btn" href="./index.html" style="display:block;text-align:center;margin-bottom:12px;background:#d4af37;color:#000">⬅️ Volver al Buscador Principal</a><input id="filtro-sha" oninput="filtrarSha(this.value)" placeholder="🔍 Buscar entre los 97 módulos (ej. AgroPay, Bio, Kiosco)..." style="width:100%;box-sizing:border-box;background:#06100c;color:#fff;border:1px solid #d4af37;border-radius:10px;padding:10px;margin-bottom:12px"><div id="lista-sha"></div>
+<a class="btn" href="./index.html" style="display:block;text-align:center;margin-bottom:12px;background:#d4af37;color:#000">⬅️ Volver al Buscador Principal</a><input id="filtro-sha" oninput="filtrarSha(this.value)" placeholder="🔍 Buscar entre los 97 módulos (ej. AgroPay, Bio, Kiosco)..." style="width:100%;box-sizing:border-box;background:#06100c;color:#fff;border:1px solid #d4af37;border-radius:10px;padding:10px;margin-bottom:12px"><div id="panel-admin-web" style="display:none;background:#0e2219;border:1px solid #ffd700;border-radius:12px;padding:14px;margin-bottom:14px">
+<b style="color:#ffd700">👑 GENERADOR DE ENLACES MÁGICOS (ECDSA + HMAC)</b>
+<input id="adm-pal" placeholder="Palabra del cliente (ej. SHUSHUFINDI26)" style="width:100%;box-sizing:border-box;background:#06100c;color:#fff;border:1px solid #2c5e43;border-radius:8px;padding:9px;margin:8px 0">
+<select id="adm-hrs" style="width:100%;background:#06100c;color:#fff;border:1px solid #2c5e43;border-radius:8px;padding:9px;margin-bottom:8px">
+  <option value="2">2 Horas</option><option value="6">6 Horas</option><option value="12">12 Horas</option>
+  <option value="24" selected>24 Horas (1 Día)</option><option value="360">15 Días</option><option value="480">20 Días</option><option value="936">39 Días (Fin de Año 2026)</option>
+</select>
+<button onclick="crearLinkWeb()" style="width:100%;background:linear-gradient(90deg,#16a34a,#d4af37);color:#000;font-weight:800;border:none;border-radius:8px;padding:10px;cursor:pointer">✨ GENERAR Y COPIAR ENLACE MÁGICO</button>
+<input id="adm-out" readonly placeholder="Aquí saldrá el enlace..." style="width:100%;box-sizing:border-box;background:#06100c;color:#9ed8ba;border:1px solid #2c5e43;border-radius:8px;padding:8px;margin-top:8px;font-size:.8rem">
+</div><div id="lista-sha"></div>
 <script>
 fetch('catalogo_sha.json').then(r=>r.json()).then(items=>{
   const c = document.getElementById('lista-sha');
@@ -41,4 +50,21 @@ fetch('catalogo_sha.json').then(r=>r.json()).then(items=>{
     c.innerHTML += `<div class="app"><div><b>🔐 ${it.t}</b><br><small>${it.u.split('/').pop().slice(0,18)}...</small></div><a class="btn" href="${it.u}">Abrir</a></div>`;
   });
 });
-</script><script>function filtrarSha(q){ q=q.toLowerCase(); document.querySelectorAll("#lista-sha .app").forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?"flex":"none"); }</script></body></html>
+</script><script>function filtrarSha(q){ q=q.toLowerCase(); document.querySelectorAll("#lista-sha .app").forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?"flex":"none"); }</script><script>
+if(location.search.includes('admin=1')) document.getElementById('panel-admin-web').style.display='block';
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function crearLinkWeb(){
+  const pal = (document.getElementById('adm-pal').value||'VIP2026').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const hrs = parseInt(document.getElementById('adm-hrs').value);
+  const exp = Math.floor(Date.now()/1000) + (hrs * 3600);
+  const payload = `${pal}.${hrs}H.${exp}`;
+  const hKey = await crypto.subtle.importKey("raw",new TextEncoder().encode("NUCLEO_PASTAZA_2026_"+pal),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
+  const hmac = b64u(await crypto.subtle.sign("HMAC",hKey,new TextEncoder().encode(payload))).slice(0,12);
+  const priv = await crypto.subtle.importKey("jwk",{"crv": "P-256", "ext": true, "key_ops": ["sign"], "kty": "EC", "x": "7ITbFo9IvqAZQYjtoJjdtO0urvXxrUbP_cCSvkkLdkQ", "y": "8e0nCl9RsmhjFYaHxJ_zS2RFEhljEke35q81uABoXdI", "d": "WVDGmg5rcgNENynSN2XghOQ4PMxPfpr0lLZWa-UqtaA"},{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+  const sig = b64u(await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},priv,new TextEncoder().encode(payload+"."+hmac)));
+  const url = `${location.origin}${location.pathname.replace('boveda_navidad.html','')}?llave=${payload}.${hmac}.${sig}`;
+  document.getElementById('adm-out').value = url;
+  navigator.clipboard.writeText(url);
+  alert("✅ Enlace Mágico generado y copiado para WhatsApp");
+}
+</script></body></html>
