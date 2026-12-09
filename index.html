@@ -32,9 +32,9 @@
   </div>
 
   <div class="card">
-    <h2>Buscador Rápido de Líneas 1800 y Ayuda (Ecuador)</h2>
-    <p>Consulta líneas gratuitas oficiales para productores y ciudadanía (protegidas contra rastreo automático):</p>
-    <div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="q1800" style="margin-top:0;" placeholder="MAG, Agrocalidad, Emergencia..." onkeyup="buscar1800()"><button type="button" onclick="buscar1800()" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:0 16px;font-size:18px;font-weight:bold;cursor:pointer;" title="Buscar">🧭</button></div>
+    <h2>Asesor Inteligente Offline y Líneas 1800</h2>
+    <p>Pregunta sobre riego, precios, acopio, guayusa, cacao o líneas 1800 y toca la brújula:</p>
+    <div style="display:flex;gap:8px;margin-top:6px;"><input type="text" id="q1800" style="margin-top:0;" placeholder="Ej: Hola, precios riego, acopio, 1800 MAG..." onkeyup="buscar1800()"><button type="button" onclick="buscar1800(true)" style="background:#22c55e;color:#052e16;border:none;border-radius:8px;padding:0 16px;font-size:18px;font-weight:bold;cursor:pointer;" title="Buscar">🧭</button></div>
     <div id="res1800"></div>
   </div>
 
@@ -62,38 +62,47 @@
   </div>
 </div>
 <script>
-const directorio = [
+const dir = [
   { n: "MAG - Atención al Productor", c: "MTgwMC0yNDcwNjI=" },
-  { n: "Agrocalidad - Sanidad Agropecuaria", c: "MTgwMC0yNDcwMDA=" },
-  { n: "Emergencias Integradas", c: "OTEx" },
-  { n: "CNEL EP - Reporte Eléctrico Amazonía", c: "MTgwMC0yNjM1Mzc=" }
+  { n: "Agrocalidad - Sanidad", c: "MTgwMC0yNDcwMDA=" },
+  { n: "Emergencias", c: "OTEx" },
+  { n: "CNEL EP Amazonía", c: "MTgwMC0yNjM1Mzc=" }
 ];
-
 function dec(s) { return atob(s); }
-
-function buscar1800() {
-  const q = document.getElementById("q1800").value.toLowerCase();
+function buscar1800(btn) {
+  const q = document.getElementById("q1800").value.trim().toLowerCase();
   const box = document.getElementById("res1800");
   box.innerHTML = "";
-  directorio.filter(x => x.n.toLowerCase().includes(q) || dec(x.c).includes(q)).forEach(x => {
-    const tel = dec(x.c);
-    box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea protegida: <a href="tel:${tel}" style="color:#4ade80;font-weight:bold;">${tel}</a></div>`;
+  let r = "";
+  if (btn && !q || /hola|buen|info|ayuda|que hace/.test(q)) {
+    r = "<b>👋 ¡Hola! Somos Núcleo IA Tech:</b> Automatizamos riego desde <b>$18 USD</b> y gestión agrícola <b>100% sin internet</b> en Shushufindi y Pastaza. ¿Qué cultivo o acopio manejas? Deja tu número abajo para una demo gratis.";
+  } else if (/precio|costo|riego|esp32|sensor|agua/.test(q)) {
+    r = "<b>💧 Riego y Sensores (Desde $18 USD):</b> Ahorra agua y mano de obra sin pagar internet ni licencias. Incluye plano e instalación. Deja tu contacto abajo para enviarte la proforma.";
+  } else if (/guayusa|cacao|drago|acopio|venta|gad|mag/.test(q)) {
+    r = "<b>🌿 Solución Agrícola e Institucional:</b> Control de entregas, secado y trazabilidad offline lista para fincas, acopios, GADs y MAG. Revisa el folleto o déjanos tu teléfono abajo.";
+  }
+  if (r) box.innerHTML += `<div class="item-tel" style="border-left:4px solid #4ade80;">${r}</div>`;
+  const m = dir.filter(x => x.n.toLowerCase().includes(q) || dec(x.c).includes(q));
+  m.forEach(x => {
+    const t = dec(x.c);
+    box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea protegida: <a href="tel:${t}" style="color:#4ade80;font-weight:bold;">${t}</a></div>`;
   });
+  if (!r && m.length === 0) {
+    box.innerHTML = `<div class="item-tel"><b>💡 Solución a medida para "${q}":</b> Adaptamos nuestros sistemas sin internet y sensores en Shushufindi y Pastaza. Deja tu número abajo y te asesoramos hoy mismo.</div>`;
+  }
 }
-
 function registrarSolicitud() {
   const i = document.getElementById("inst").value.trim();
   const t = document.getElementById("telCliente").value.trim();
-  if (!i || !t) { alert("Por favor ingresa tu institución y número."); return; }
+  if (!i || !t) { alert("Ingresa tu institución y número."); return; }
   const reg = JSON.parse(localStorage.getItem("solicitudes_nucleo") || "[]");
   reg.push({ institucion: i, telefono: btoa(t), fecha: new Date().toLocaleDateString() });
   localStorage.setItem("solicitudes_nucleo", JSON.stringify(reg));
-  document.getElementById("msgOk").textContent = "Solicitud registrada de forma privada. Nos comunicaremos pronto.";
+  document.getElementById("msgOk").textContent = "✅ ¡Recibido! Te contactaremos pronto con tu propuesta.";
   document.getElementById("inst").value = "";
   document.getElementById("telCliente").value = "";
 }
-
-buscar1800();
+buscar1800(false);
 </script>
 </body>
 </html>
