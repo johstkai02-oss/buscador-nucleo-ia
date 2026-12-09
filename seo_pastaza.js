@@ -78,7 +78,7 @@ const INDICE_SEO_PASTAZA = [
     producto: "Pack Completo Productividad & IA Pastaza"
   }
   ,{
-    keys: ["emergencia","hospital","policia","bombero","emergencia","salud","clinica","farmacia","urgencia","auxilio"],
+    keys: ["emergencia","emergencias","hospital","hospitales","policia","bombero","emergencia","salud","clinica","farmacia","urgencia","auxilio"],
     titulo: "Emergencias y Salud en Pastaza",
     resumen: "Línea única de emergencias: 9-1-1. Hospital General Puyo (Av. 9 de Octubre), Hospital Básico del IESS Puyo y Cuerpo de Bomberos.",
     consejo: "En zonas rurales sin señal móvil, guarda previamente las coordenadas GPS del punto de encuentro.",
