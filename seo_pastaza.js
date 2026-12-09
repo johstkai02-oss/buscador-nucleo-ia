@@ -1,5 +1,12 @@
 const INDICE_SEO_PASTAZA = [
   {
+    keys: ["cuanto","paga","pagar","vale","cuesta","precio","costo","porque","para","beneficio","ventaja","licencia","comprar","adquirir","plan","planes","paquete"],
+    titulo: "Licencias, Precios y Beneficios • Núcleo IA Tech",
+    resumen: "¿Para qué sirve? Accedes a herramientas profesionales 100% offline (sin gastar datos ni depender de internet en finca, selva o carretera). ¿Cuánto se paga? Pago único accesible por aplicación individual o paquete completo según tu necesidad, sin mensualidades ocultas.",
+    consejo: "¿Por qué elegirnos? Tus datos quedan en tu teléfono con privacidad total y soporte técnico directo en Ecuador.",
+    producto: "Catálogo de Licencias y Precios Oficiales"
+  },
+  {
     keys: ["diccionario","kichwa","quichua","idioma","lengua","traduc","palabra","significa","saludo","allillachu","pachamama","yaku","inti","runa","shuar","espano"],
     titulo: "Diccionario Kichwa – Español (Pastaza Amazónico)",
     resumen: "Kichwa Amazónico: Allillachu (¿Cómo estás?), Alli puncha (Buenos días), Alli tuta (Buenas noches), Yaku (Agua/Río), Sacha (Selva), Allpa (Tierra), Wasi (Casa), Mikuna (Comida), Killa (Luna), Inti (Sol), Mama (Madre), Yaya (Padre), Shuk/Ishkay/Kimsa (1, 2, 3), Yupaychani (Gracias). • Shuar: Penker (Bien/Bueno), Yuminsajme (Gracias), Entsa (Río/Agua), Nunka (Tierra), Jea (Casa).",
