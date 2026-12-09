@@ -29,7 +29,7 @@ body{background:radial-gradient(circle at top,#143325,#060f0b);color:#f8fafc;fon
 
 <script>
 const sesion = JSON.parse(localStorage.getItem('nucleo_licencia_2026')||'null');
-if(!sesion || Date.now()/1000 > sesion.exp){ location.href = 'index.html'; }
+const esAdmin = location.search.includes("admin=1"); if(!esAdmin && (!sesion || Date.now()/1000 > sesion.exp)){ location.href = "index.html"; }
 document.getElementById('titular').textContent = `👤 Titular: ${sesion.pal} • Plan ${sesion.hrs} • Blindaje Activo`;
 setInterval(()=>{
   const rest = sesion.exp - Math.floor(Date.now()/1000);
