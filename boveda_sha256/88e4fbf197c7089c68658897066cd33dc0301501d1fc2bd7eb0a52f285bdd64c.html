@@ -24,12 +24,12 @@
   <div><label>6. Pueblo</label><input id="pueblo" placeholder="Ej. Shell"></div>
 </div>
 <div class="grid">
-  <div><label>7. Comunidad</label><input id="comunidad" placeholder="Ej. Pindu Yaku"></div>
-  <div><label>8. Aldea (Offline / Indígena)</label><input id="aldea" placeholder="Hasta 80 hab."></div>
+  <div><label>7. Comunidad (Opcional)</label><input id="comunidad" placeholder="Opcional"></div>
+  <div><label>8. Aldea (Opcional)</label><input id="aldea" placeholder="Opcional"></div>
 </div>
 <div class="grid">
-  <div><label>9. Nacionalidad / Etnia</label><select id="etnia"></select></div>
-  <div><label>10. Tribu (15–30 hab.)</label><input id="tribu" placeholder="Nombre de tribu"></div>
+  <div><label>9. Etnia (Opcional)</label><select id="etnia"></select></div>
+  <div><label>10. Tribu (Opcional)</label><input id="tribu" placeholder="Opcional"></div>
 </div>
 <div class="grid">
   <div><label>Habitantes (Escalera 1–10)</label><input id="hab" type="number" value="5001" oninput="calcNivel()"></div>
@@ -89,7 +89,7 @@ init();
 (function(){
   const PROVS=["Pastaza","Morona Santiago","Napo","Orellana","Sucumbíos","Zamora Chinchipe","Azuay","Bolívar","Cañar","Carchi","Chimborazo","Cotopaxi","El Oro","Esmeraldas","Galápagos","Guayas","Imbabura","Loja","Los Ríos","Manabí","Pichincha","Santa Elena","Santo Domingo","Tungurahua"];
   const CANTS={"Pastaza":["Pastaza (Puyo)","Mera","Santa Clara","Arajuno"],"Morona Santiago":["Morona","Gualaquiza","Sucúa","Palora"],"Napo":["Tena","Archidona","El Chaco","Quijos"],"Orellana":["Francisco de Orellana","Joya de los Sachas","Loreto"],"Tungurahua":["Ambato","Baños","Pelileo","Píllaro"],"Pichincha":["Quito","Cayambe","Mejía","Rumiñahui"],"Guayas":["Guayaquil","Durán","Daule","Samborondón"]};
-  const ETNIAS=["Kichwa","Shuar","Achuar","Waorani","Shiwiar","Andwa","Sápara","Mestizo / Colono","Afroecuatoriano","Montubio"];
+  const ETNIAS=["No aplica / Mestizo","Kichwa","Shuar","Achuar","Waorani","Shiwiar","Andwa","Sápara","Mestizo / Colono","Afroecuatoriano","Montubio"];
   const p=document.getElementById("prov"),c=document.getElementById("cant"),e=document.getElementById("etnia");
   if(p){p.innerHTML=PROVS.map(x=>`<option value="${x}">${x}</option>`).join("");p.onchange=()=>{const l=CANTS[p.value]||[p.value+" (Cabecera)"];c.innerHTML=l.map(x=>`<option value="${x}">${x}</option>`).join("");};p.onchange();}
   if(e){e.innerHTML=ETNIAS.map(x=>`<option value="${x}">${x}</option>`).join("");}
