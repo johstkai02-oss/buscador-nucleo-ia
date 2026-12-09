@@ -16,7 +16,7 @@ MATRIZ_OS.verificarAccesoAdmin = function() {
   const btn = Array.from(document.querySelectorAll("button")).find(b => b.textContent.includes("Acceder"));
   if (!inp || !btn) return;
   btn.addEventListener("click", e => {
-    if ((inp.value || "").trim().toUpperCase() === "MATRIZ2026") {
+    if ((inp.value || "").trim().toUpperCase() === "MATRIZ2026" || (inp.value || "").trim().toUpperCase() === "MATRIZ.OS" || (inp.value || "").trim().toUpperCase() === "MATRIZ.OS") {
       e.stopImmediatePropagation();
       this.abrirVentanaInterna("boveda_navidad.html?admin=1", "Súper Admin • Matriz OS 2026");
     }
