@@ -80,7 +80,7 @@ const INDICE_SEO_PASTAZA = [
   ,{
     keys: ["emergencia","hospital","policia","bombero","emergencia","salud","clinica","farmacia","urgencia","auxilio"],
     titulo: "Emergencias y Salud en Pastaza",
-    resumen: "Línea única de emergencias: emergency services. Hospital General Puyo (Av. 9 de Octubre), Hospital Básico del IESS Puyo y Cuerpo de Bomberos.",
+    resumen: "Línea única de emergencias: 9-1-1. Hospital General Puyo (Av. 9 de Octubre), Hospital Básico del IESS Puyo y Cuerpo de Bomberos.",
     consejo: "En zonas rurales sin señal móvil, guarda previamente las coordenadas GPS del punto de encuentro.",
     producto: "Directorio Offline de Emergencias & Primeros Auxilios"
   },
