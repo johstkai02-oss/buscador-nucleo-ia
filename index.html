@@ -54,7 +54,14 @@ async function verMisApps(){
     const h=await sha256(k);
     html+=`<a class="card-ok" href="boveda_sha256/${h}.html"><div><b>🔓 Licencia Activa: ${k}</b><br><small style="color:#a7f3d0">Toca para abrir aplicación</small></div><span>→</span></a>`;
   }
+  html+=`<button onclick="bloquearBoveda()" style="width:100%;padding:10px;background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:10px;font-weight:bold;font-size:13px;margin-top:4px">🔒 Bloquear Bóveda (Cerrar Sesión)</button>`;
   box.innerHTML=html;
+}
+function bloquearBoveda(){
+  localStorage.removeItem("mis_llaves");
+  document.getElementById("q").value="";
+  document.getElementById("res-boveda").innerHTML="";
+  history.replaceState(null,"",location.pathname);
 }
 const uk=new URLSearchParams(location.search).get("k");if(uk){document.getElementById("q").value=uk;abrirBoveda();}else{verMisApps();}
 </script>
