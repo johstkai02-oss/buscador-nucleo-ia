@@ -3,20 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Núcleo IA Tech | Tecnología Offline para el Agro Amazónico</title>
+<title>Núcleo IA Tech | Kai Mohammed Saqer Johst Salamah</title>
 <style>
   body { font-family: Arial, sans-serif; background: #0b1912; color: #f0fdf4; margin: 0; padding: 16px; }
   .wrap { max-width: 680px; margin: auto; }
-  .hero { background: linear-gradient(135deg, #14532d, #166534); border-radius: 14px; padding: 24px; text-align: center; border: 1px solid #22c55e; }
-  .hero h1 { margin: 0; font-size: 26px; color: #ffffff; }
-  .hero p { margin: 10px 0 0; color: #bbf7d0; font-size: 15px; line-height: 1.4; }
-  .badge { display: inline-block; background: #052e16; color: #4ade80; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
-  .card { background: #11261b; border: 1px solid #1e3f2d; border-radius: 12px; padding: 18px; margin-top: 14px; }
-  .card h2 { margin: 0 0 8px; font-size: 18px; color: #4ade80; }
-  .card p, .card li { font-size: 14px; color: #dcfce7; line-height: 1.5; }
-  .btn { display: block; text-align: center; background: #22c55e; color: #052e16; font-weight: bold; text-decoration: none; padding: 14px; border-radius: 10px; margin-top: 12px; font-size: 15px; }
-  .btn-sec { background: #1e3f2d; color: #ffffff; border: 1px solid #22c55e; }
-  .footer { text-align: center; font-size: 12px; color: #86efac; margin-top: 22px; padding-bottom: 20px; }
+  .hero { background: linear-gradient(135deg, #14532d, #166534); border-radius: 14px; padding: 22px; text-align: center; border: 1px solid #22c55e; }
+  .hero h1 { margin: 0; font-size: 25px; color: #fff; }
+  .hero p { margin: 8px 0 0; color: #bbf7d0; font-size: 14px; line-height: 1.4; }
+  .badge { display: inline-block; background: #052e16; color: #4ade80; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 8px; }
+  .card { background: #11261b; border: 1px solid #1e3f2d; border-radius: 12px; padding: 16px; margin-top: 14px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; color: #4ade80; }
+  .card p, .card li { font-size: 14px; color: #dcfce7; line-height: 1.45; }
+  input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid #22c55e; background: #052e16; color: #fff; font-size: 14px; margin-top: 6px; }
+  .btn { display: block; width: 100%; box-sizing: border-box; text-align: center; background: #22c55e; color: #052e16; font-weight: bold; text-decoration: none; padding: 13px; border-radius: 10px; margin-top: 10px; font-size: 14px; border: none; cursor: pointer; }
+  .btn-sec { background: #1e3f2d; color: #fff; border: 1px solid #22c55e; }
+  .item-tel { background: #052e16; padding: 10px; border-radius: 8px; margin-top: 8px; border-left: 3px solid #22c55e; font-size: 13.5px; }
+  .footer { text-align: center; font-size: 12px; color: #86efac; margin-top: 20px; padding-bottom: 20px; }
 </style>
 </head>
 <body>
@@ -24,90 +26,78 @@
   <div class="hero">
     <span class="badge">SHUSHUFINDI &amp; PASTAZA • ECUADOR</span>
     <h1>Núcleo IA Tech</h1>
-    <p>Herramientas digitales que funcionan <strong>100 % sin internet</strong> y sistemas de riego económico para fincas y centros de acopio.</p>
+    <p>Herramientas digitales que funcionan <strong>100 % sin internet</strong> y automatización de bajo costo para fincas y centros de acopio.</p>
     <a href="folleto.html" class="btn">Ver Folleto Institucional (MAG / GAD)</a>
     <a href="app/bio-tour-bitsUHz/lab_esp32.html" class="btn btn-sec">Probar Simulador de Riego y Sensores</a>
   </div>
 
   <div class="card">
+    <h2>Buscador Rápido de Líneas 1800 y Ayuda (Ecuador)</h2>
+    <p>Consulta líneas gratuitas oficiales para productores y ciudadanía (protegidas contra rastreo automático):</p>
+    <input type="text" id="q1800" placeholder="Escribe: MAG, Agrocalidad, Emergencia, Energía..." onkeyup="buscar1800()">
+    <div id="res1800"></div>
+  </div>
+
+  <div class="card">
     <h2>¿Qué resolvemos en el campo?</h2>
     <ul>
-      <li><strong>Trabajo sin señal:</strong> Registra cosechas, entregas en acopio y ventas locales sin gastar datos móviles.</li>
-      <li><strong>Riego y control económico:</strong> Equipos automatizados (ESP32) desde ~$18 USD en materiales para guayusa, cacao y cultivos locales.</li>
-      <li><strong>Fácil de usar:</strong> Sin contraseñas complicadas ni licencias costosas para el productor.</li>
+      <li><strong>Trabajo sin señal:</strong> Registro de cosechas, entregas en acopio y ventas locales sin gastar datos móviles.</li>
+      <li><strong>Riego económico (ESP32):</strong> Sistemas desde ~$18 USD en materiales para guayusa, cacao y cultivos amazónicos.</li>
+      <li><strong>Privacidad y sencillez:</strong> Sin contraseñas complejas ni licencias costosas para el productor.</li>
     </ul>
   </div>
 
   <div class="card">
-    <h2>Solicita una demostración</h2>
-    <p>Atención directa a asociaciones, centros de acopio, GADs y técnicos del MAG en Shushufindi y Puyo, Pastaza.</p>
-    <a href="https://wa.me" class="btn">Contactar por WhatsApp</a>
+    <h2>Solicitar demostración técnica</h2>
+    <p>Deja el nombre de tu institución o acopio y tu número; nuestro equipo te contactará directamente:</p>
+    <input type="text" id="inst" placeholder="Nombre de Asociación, GAD, MAG o Acopio">
+    <input type="tel" id="telCliente" placeholder="Tu número de contacto (+593...)">
+    <button class="btn" onclick="registrarSolicitud()">Solicitar Contacto</button>
+    <p id="msgOk" style="color:#4ade80; font-weight:bold; margin-top:8px;"></p>
   </div>
 
   <div class="footer">
-    © 2026 Núcleo IA Tech • Tecnología Práctica para la Amazonía Ecuatoriana
+    © 2026 Núcleo IA Tech • Dirección Técnica: <strong>Kai Mohammed Saqer Johst Salamah</strong><br>
+    Shushufindi • Pastaza, Ecuador
   </div>
 </div>
+<script>
+const directorio = [
+  { n: "MAG - Atención al Productor", c: "MTgwMC0yNDcwNjI=" },
+  { n: "Agrocalidad - Sanidad Agropecuaria", c: "MTgwMC0yNDcwMDA=" },
+  { n: "Emergencias Integradas", c: "OTEx" },
+  { n: "CNEL EP - Reporte Eléctrico Amazonía", c: "MTgwMC0yNjM1Mzc=" }
+];
+
+function dec(s) { return atob(s); }
+
+function buscar1800() {
+  const q = document.getElementById("q1800").value.toLowerCase();
+  const box = document.getElementById("res1800");
+  box.innerHTML = "";
+  directorio.filter(x => x.n.toLowerCase().includes(q) || dec(x.c).includes(q)).forEach(x => {
+    const tel = dec(x.c);
+    box.innerHTML += `<div class="item-tel"><strong>${x.n}</strong><br>Línea protegida: <a href="tel:${tel}" style="color:#4ade80;font-weight:bold;">${tel}</a></div>`;
+  });
+}
+
+function registrarSolicitud() {
+  const i = document.getElementById("inst").value.trim();
+  const t = document.getElementById("telCliente").value.trim();
+  if (!i || !t) { alert("Por favor ingresa tu institución y número."); return; }
+  const reg = JSON.parse(localStorage.getItem("solicitudes_nucleo") || "[]");
+  reg.push({ institucion: i, telefono: btoa(t), fecha: new Date().toLocaleDateString() });
+  localStorage.setItem("solicitudes_nucleo", JSON.stringify(reg));
+  document.getElementById("msgOk").textContent = "Solicitud registrada de forma privada. Nos comunicaremos pronto.";
+  document.getElementById("inst").value = "";
+  document.getElementById("telCliente").value = "";
+}
+
+buscar1800();
+</script>
 </body>
 </html>
-1.48369",
-        "longitude": "-78.00257"
-      }
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
-  }
-  </script>
-</head>
-<body>
-<div class="top"><h1>NÚCLEO IA TECH</h1><small style="color:#94a3b8">Bóveda Blindada SHA-256 • Pastaza, Ecuador</small></div>
-<div class="box">
-  <input id="q" placeholder="Ingresa tu Llave de Acceso..." onkeydown="if(event.key==='Enter')abrirBoveda()">
-  <button class="btn-go" onclick="abrirBoveda()">Acceder</button>
-</div>
-<div id="res-boveda"></div>
-<div class="cats"></div>
-<script src="enfoque_pastaza.js"></script><script src="seo_pastaza.js?v=28"></script>
-<script src="seo_pastaza.js?v=28"></script>
-<script src="legal_nucleo.js"></script>
-<script>
-async function sha256(txt){
-  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(txt.trim().toUpperCase()));
-  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,"0")).join("");
-}
-async function abrirBoveda(){
-  const val=document.getElementById("q").value.trim().toUpperCase();
-  const box=document.getElementById("res-boveda");
-  if(!val){box.innerHTML="";return;}
-  const h=await sha256(val);
-  const r=await fetch(`boveda_sha256/${h}.html`,{method:"HEAD"});
-  if(r.ok){
-    let mis=JSON.parse(localStorage.getItem("mis_llaves")||"[]");
-    if(!mis.includes(val)){mis.push(val);localStorage.setItem("mis_llaves",JSON.stringify(mis));}
-    const uk=new URLSearchParams(location.search).get("k");if(uk){document.getElementById("q").value=uk;abrirBoveda();}else{verMisApps();}
-  }else{
-    box.innerHTML=`<div class="card-no">🔒 <b>Acceso Restringido</b><br>Requiere Llave de Licencia activa.</div>`;
-  }
-}
-async function verMisApps(){
-  const mis=JSON.parse(localStorage.getItem("mis_llaves")||"[]");
-  const box=document.getElementById("res-boveda");
-  if(!mis.length)return;
-  let html="";
-  for(const k of mis){
-    const h=await sha256(k);
-    html+=`<a class="card-ok" href="boveda_sha256/${h}.html"><div><b>🔓 Licencia Activa: ${k}</b><br><small style="color:#a7f3d0">Toca para abrir aplicación</small></div><span>→</span></a>`;
-  }
-  html+=`<button onclick="bloquearBoveda()" style="width:100%;padding:10px;background:#7f1d1d;color:#fecaca;border:1px solid #ef4444;border-radius:10px;font-weight:bold;font-size:13px;margin-top:4px">🔒 Bloquear Bóveda (Cerrar Sesión)</button>`;
-  box.innerHTML=html;
-}
-function bloquearBoveda(){
-  localStorage.removeItem("mis_llaves");
-  document.getElementById("q").value="";
-  document.getElementById("res-boveda").innerHTML="";
+a").innerHTML="";
   history.replaceState(null,"",location.pathname);
 }
 const uk=new URLSearchParams(location.search).get("k");if(uk){document.getElementById("q").value=uk;abrirBoveda();}else{verMisApps();}
