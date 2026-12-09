@@ -57,14 +57,14 @@ const INDICE_SEO_PASTAZA = [
     producto: "Guía Turística Offline & Directorio Local Pastaza"
   },
   {
-    keys: ["clima","lluvia","tiempo","crecida","alerta","inundacion","sol","temperatura","humedad","pronostico","ambiente"],
+    keys: ["clima","lluvia","crecida","alerta","inundacion","sol","temperatura","humedad","pronostico","ambiente"],
     titulo: "Clima Amazónico, Nivel de Ríos y Prevención",
     resumen: "Clima cálido-húmedo en Puyo, Shell y Mera con lluvias frecuentes en tardes y noches. Precaución en balnearios de los ríos Puyo, Pastaza y Anzu.",
     consejo: "Si observas agua turbia o palizada en cabecera (Mera/Shell), aléjate de las orillas.",
     producto: "Monitor Ambiental, Pluviómetro y Alertas Río Pastaza"
   },
   {
-    keys: ["quien","funciona","eres","recomiend","ayuda","hacer","hoy","ia","inteligencia","estudio","aprender","negocio","inventario","factura","contabilidad","sistema","programa","pastaza"],
+    keys: ["entiendo","explica","quien","funciona","eres","recomiend","ayuda","hacer","hoy","ia","inteligencia","estudio","aprender","negocio","inventario","factura","contabilidad","sistema","programa","pastaza"],
     titulo: "Recomendación Productiva • Núcleo IA Pastaza",
     resumen: "Somos Núcleo IA Tech (Pastaza, Ecuador): 1) Usa este Consultor para guías locales y GPS. 2) Activa el reloj de 25 min para enfocarte. 3) Ingresa una Llave arriba para abrir tus apps privadas.",
     consejo: "Prueba preguntar por 'latitud y longitud', 'panaderías Shell', 'mercados Puyo' o 'clima ríos'.",
@@ -88,6 +88,6 @@ function buscarSEONativo(consulta) {
     palabras.forEach(p => { if (item.keys.some(k => p.includes(k) || (p.length>4 && k.includes(p)))) puntos += (p.length > 4 ? 2 : 1); });
     return { ...item, puntos };
   }).filter(x => x.puntos > 0).sort((a, b) => b.puntos - a.puntos);
-  if (!resultados.length) resultados = [{ ...INDICE_SEO_PASTAZA[8], puntos: 1 }];
+  if (!resultados.length) resultados = [{ ...INDICE_SEO_PASTAZA[INDICE_SEO_PASTAZA.length-1], puntos: 1 }];
   return resultados.map((r, idx) => `<div style="background:#0b0f17;border:1px solid ${idx===0?'#00ff88':'#2d3748'};border-radius:10px;padding:10px;margin-bottom:8px;text-align:left"><div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#00ff88;font-weight:bold;font-size:13px">${idx===0?'★ ':''}${r.titulo}</span><span style="background:#1e293b;color:#38bdf8;padding:2px 6px;border-radius:8px;font-size:10px">${r.puntos} pts</span></div><p style="margin:0 0 6px;font-size:12px;color:#e2e8f0;line-height:1.4">${r.resumen}</p>${r.esGPS?`<div style="margin-bottom:8px"><button onclick="leerCoordenadasAhora()" style="width:100%;padding:7px;background:#0284c7;color:#fff;border:none;border-radius:6px;font-weight:bold;font-size:12px">📍 Calcular mi Latitud y Longitud Exactas</button><div id="gps-live-out" style="font-size:11px;color:#38bdf8;font-family:monospace;margin-top:5px"></div></div>`:''}<div style="font-size:11px;color:#94a3b8;margin-bottom:8px">🧭 ${r.consejo}</div><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><small style="color:#fbbf24;font-size:11px">🔒 ${r.producto}</small><a href="${wa}${encodeURIComponent('Hola, deseo llave para: ' + r.producto)}" style="background:#00ff88;color:#000;padding:5px 10px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:11px;white-space:nowrap">Adquirir Llave</a></div></div>`).join("");
 }
