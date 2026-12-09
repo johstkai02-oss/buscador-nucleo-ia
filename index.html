@@ -1,54 +1,56 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Núcleo IA Tech | Bóveda Tecnológica</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Núcleo IA Tech | Tecnología Offline para el Agro Amazónico</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#0b0f17;color:#fff}
-.top{text-align:center;padding:28px 12px 14px;background:#131b2e;border-bottom:1px solid #1f2937}
-h1{margin:0;font-size:22px;color:#00ff88;letter-spacing:1px}
-.box{max-width:576px;margin:18px auto 8px;padding:0 12px;display:flex;gap:8px}
-input{width:100%;box-sizing:border-box;padding:13px 16px;border-radius:12px;border:1px solid #2d3748;background:#161e2e;color:#fff;font-size:15px}
-.btn-go{background:#00ff88;color:#000;border:none;padding:0 18px;border-radius:12px;font-weight:bold;font-size:14px}
-.cats{display:none}
-#res-boveda{max-width:576px;margin:10px auto;padding:0 12px}
-.card-ok{background:#064e3b;border:1px solid #00ff88;padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#fff;margin-bottom:8px}
-.card-no{background:#161e2e;border:1px solid #374151;padding:14px;border-radius:12px;text-align:center;font-size:13px;color:#cbd5e1}
+  body { font-family: Arial, sans-serif; background: #0b1912; color: #f0fdf4; margin: 0; padding: 16px; }
+  .wrap { max-width: 680px; margin: auto; }
+  .hero { background: linear-gradient(135deg, #14532d, #166534); border-radius: 14px; padding: 24px; text-align: center; border: 1px solid #22c55e; }
+  .hero h1 { margin: 0; font-size: 26px; color: #ffffff; }
+  .hero p { margin: 10px 0 0; color: #bbf7d0; font-size: 15px; line-height: 1.4; }
+  .badge { display: inline-block; background: #052e16; color: #4ade80; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+  .card { background: #11261b; border: 1px solid #1e3f2d; border-radius: 12px; padding: 18px; margin-top: 14px; }
+  .card h2 { margin: 0 0 8px; font-size: 18px; color: #4ade80; }
+  .card p, .card li { font-size: 14px; color: #dcfce7; line-height: 1.5; }
+  .btn { display: block; text-align: center; background: #22c55e; color: #052e16; font-weight: bold; text-decoration: none; padding: 14px; border-radius: 10px; margin-top: 12px; font-size: 15px; }
+  .btn-sec { background: #1e3f2d; color: #ffffff; border: 1px solid #22c55e; }
+  .footer { text-align: center; font-size: 12px; color: #86efac; margin-top: 22px; padding-bottom: 20px; }
 </style>
-  <!-- SEO Básico y Local -->
-  <meta name="description" content="Núcleo IA Tech: Bóveda Blindada SHA-256, Modo Enfoque (25 min) y Consultor IA local para Puyo, Shell y Pastaza, Ecuador.">
-  <meta name="keywords" content="IA Pastaza, Núcleo IA Tech, Productividad Puyo, Bóveda SHA-256, Consultor Pastaza, Tecnología Ecuador">
-  <meta name="author" content="Núcleo IA Tech">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://johstkai02-oss.github.io/buscador-nucleo-ia">
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">SHUSHUFINDI &amp; PASTAZA • ECUADOR</span>
+    <h1>Núcleo IA Tech</h1>
+    <p>Herramientas digitales que funcionan <strong>100 % sin internet</strong> y sistemas de riego económico para fincas y centros de acopio.</p>
+    <a href="folleto.html" class="btn">Ver Folleto Institucional (MAG / GAD)</a>
+    <a href="app/bio-tour-bitsUHz/lab_esp32.html" class="btn btn-sec">Probar Simulador de Riego y Sensores</a>
+  </div>
 
-  <!-- Geolocalización (Ecuador / Pastaza) -->
-  <meta name="geo.region" content="EC-Y">
-  <meta name="geo.placename" content="Puyo, Pastaza">
-  <meta name="geo.position" content="-1.48369;-78.00257">
-  <meta name="ICBM" content="-1.48369, -78.00257">
+  <div class="card">
+    <h2>¿Qué resolvemos en el campo?</h2>
+    <ul>
+      <li><strong>Trabajo sin señal:</strong> Registra cosechas, entregas en acopio y ventas locales sin gastar datos móviles.</li>
+      <li><strong>Riego y control económico:</strong> Equipos automatizados (ESP32) desde ~$18 USD en materiales para guayusa, cacao y cultivos locales.</li>
+      <li><strong>Fácil de usar:</strong> Sin contraseñas complicadas ni licencias costosas para el productor.</li>
+    </ul>
+  </div>
 
-  <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="NÚCLEO IA TECH • Bóveda Blindada & Consultor Pastaza">
-  <meta property="og:description" content="Herramientas de productividad, enfoque y consultoría local inteligente en Puyo, Pastaza.">
-  <meta property="og:locale" content="es_EC">
+  <div class="card">
+    <h2>Solicita una demostración</h2>
+    <p>Atención directa a asociaciones, centros de acopio, GADs y técnicos del MAG en Shushufindi y Puyo, Pastaza.</p>
+    <a href="https://wa.me" class="btn">Contactar por WhatsApp</a>
+  </div>
 
-  <!-- Datos Estructurados JSON-LD -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "NÚCLEO IA TECH",
-    "operatingSystem": "Web, iOS, Android",
-    "applicationCategory": "ProductivityApplication",
-    "description": "Bóveda Blindada SHA-256, Consultor Local y Modo Enfoque con IA en Puyo, Pastaza, Ecuador.",
-    "areaServed": {
-      "@type": "Place",
-      "name": "Puyo, Pastaza, Ecuador",
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "-1.48369",
+  <div class="footer">
+    © 2026 Núcleo IA Tech • Tecnología Práctica para la Amazonía Ecuatoriana
+  </div>
+</div>
+</body>
+</html>
+1.48369",
         "longitude": "-78.00257"
       }
     },

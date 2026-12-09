@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folleto Institucional - Núcleo IA Tech</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f6f5; color: #1a2e22; margin: 0; padding: 20px; }
+  .hoja { max-width: 850px; margin: auto; background: #fff; border: 2px solid #1b5e20; border-radius: 10px; padding: 24px; }
+  .header { background: #1b5e20; color: #fff; padding: 20px; border-radius: 8px; text-align: center; }
+  .header h1 { margin: 0; font-size: 24px; }
+  .header p { margin: 6px 0 0; color: #c8e6c9; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 18px; }
+  .card { border: 1px solid #c8e6c9; background: #f9fbf9; border-radius: 8px; padding: 14px; }
+  .card h3 { margin-top: 0; color: #1b5e20; font-size: 15px; border-bottom: 1px solid #dcedc8; padding-bottom: 5px; }
+  ul { padding-left: 18px; margin: 8px 0; line-height: 1.45; font-size: 13.5px; }
+  .destacado { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 12px; margin-top: 18px; font-size: 13.5px; }
+  .footer { margin-top: 18px; text-align: center; font-size: 13px; border-top: 1px solid #cfd8dc; padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <div class="header">
+    <h1>NÚCLEO IA TECH</h1>
+    <p>Tecnología Offline y Automatización Agrícola • Shushufindi &amp; Pastaza, Ecuador</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>1. Utilidad Real en Campo</h3>
+      <ul>
+        <li><strong>100 % Offline:</strong> Funciona en fincas y acopios sin señal celular ni internet.</li>
+        <li><strong>Bajo Costo:</strong> Nodos electrónicos ESP32 desde ~$18 USD en componentes.</li>
+        <li><strong>Fácil Adopción:</strong> Pensado para productores, técnicos y centros de acopio.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2. Soluciones Disponibles</h3>
+      <ul>
+        <li><strong>Riego Inteligente:</strong> Control automatizado de bombas y electroválvulas.</li>
+        <li><strong>Agro-Procesos:</strong> Monitoreo térmico para guayusa, cacao y sangre de drago.</li>
+        <li><strong>Trazabilidad Local:</strong> Registro de entregas y acopio sin conexión.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3. Garantía Técnica</h3>
+      <ul>
+        <li>Planos eléctricos interactivos y simulación previa antes de invertir.</li>
+        <li>Código abierto estándar (Arduino / ESP32) sin licencias costosas.</li>
+        <li>Soporte técnico local en la Amazonía ecuatoriana.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="destacado">
+    <strong>Compromiso Fin de Año 2026:</strong> Herramientas abiertas al servicio de asociaciones, centros de acopio, GADs y técnicos del MAG en Shushufindi y Pastaza.
+  </div>
+  <div class="footer">
+    <strong>Contacto para demostraciones:</strong> [TU NOMBRE COMPLETO] • WhatsApp: [TU NÚMERO +593]<br>
+    Portal Demo: <strong id="url"></strong>
+  </div>
+</div>
+<script>document.getElementById("url").textContent = "https://" + "johstkai02-oss" + ".github.io";</script>
+</body>
+</html>
