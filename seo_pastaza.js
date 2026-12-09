@@ -1,6 +1,6 @@
 const INDICE_SEO_PASTAZA = [
   {
-    keys: ["latitud","longitud","coordenada","altitud","satelite","brujula","rumbo","utm","camin","sender","ruta","recorrid","ubicacion","salida","llegada","km","gps","rio","puyo","cascada","bosque","selva","paso","montan","posicion"],
+    keys: ["donde","estoy","latitud","longitud","coordenada","altitud","satelite","brujula","rumbo","utm","camin","sender","ruta","recorrid","ubicacion","salida","llegada","km","gps","rio","puyo","cascada","bosque","selva","paso","montan","posicion"],
     titulo: "Coordenadas GPS, Latitud/Longitud y Rutas en Pastaza",
     resumen: "Consulta tus coordenadas exactas (WGS84) sin internet o recorre rutas locales: Paseo Río Puyo (2.5 km), Parque Omaere (1.2 km), Malecón Boayaku (1 km) y Cascada Hola Vida.",
     consejo: "Activa el permiso de Ubicación en Safari para leer latitud, longitud y altitud al instante.",
@@ -57,9 +57,9 @@ const INDICE_SEO_PASTAZA = [
     producto: "Monitor Ambiental, Pluviómetro y Alertas Río Pastaza"
   },
   {
-    keys: ["recomiend","ayuda","hacer","hoy","ia","inteligencia","estudio","aprender","negocio","inventario","factura","contabilidad","sistema","programa","pastaza"],
+    keys: ["quien","funciona","eres","recomiend","ayuda","hacer","hoy","ia","inteligencia","estudio","aprender","negocio","inventario","factura","contabilidad","sistema","programa","pastaza"],
     titulo: "Recomendación Productiva • Núcleo IA Pastaza",
-    resumen: "Sugerencias para hoy: 1) Activa el temporizador de 25 min sin distracciones. 2) Registra tu actividad en campo o comercio. 3) Usa nuestras herramientas offline.",
+    resumen: "Somos Núcleo IA Tech (Pastaza, Ecuador): 1) Usa este Consultor para guías locales y GPS. 2) Activa el reloj de 25 min para enfocarte. 3) Ingresa una Llave arriba para abrir tus apps privadas.",
     consejo: "Prueba preguntar por 'latitud y longitud', 'panaderías Shell', 'mercados Puyo' o 'clima ríos'.",
     producto: "Pack Completo Productividad & IA Pastaza"
   }
